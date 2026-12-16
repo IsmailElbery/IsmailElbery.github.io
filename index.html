@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
 <script>try{var t=localStorage.getItem("theme");if(t==="dark"||t==="light"){document.documentElement.setAttribute("data-theme",t);}}catch(e){}</script>
-<meta name="description" content="Ismail Elbery — Senior Backend / Full Stack Software Engineer in Riyadh. 6+ years PHP/Laravel, enterprise platforms for 5,000+ users, bilingual Arabic/English systems. | إسماعيل البرّي — مهندس برمجيات أول في الرياض">
+<meta name="description" content="Ismail Elbery — Senior Backend / Full Stack Software Engineer in Riyadh. 6+ years PHP/Laravel, enterprise platforms for 5,000+ users, payment gateway integrations (HyperPay, Amazon Payment Services, Fawaterk, Fawry, Paymob), government system integrations, bilingual Arabic/English systems. | إسماعيل البرّي — مهندس برمجيات أول في الرياض">
 <meta property="og:title" content="Ismail Elbery — Senior Backend / Full Stack Engineer">
 <meta property="og:description" content="6+ years PHP/Laravel · 5,000+ users · 30% faster APIs · 6 open-source projects">
 <meta property="og:type" content="profile">
@@ -271,7 +271,9 @@ html[dir="rtl"] .proj h3{text-align:right}
 .job li{margin-bottom:7px}
 .job li b{color:var(--ink)}
 /* stack */
-.stack-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:16px}
+.stack-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+@media(max-width:860px){.stack-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.stack-grid{grid-template-columns:1fr}}
 .stack{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:20px;box-shadow:var(--shadow-sm)}
 .stack h3{margin:0 0 14px;font-size:.95rem}
 .stack ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:7px}
@@ -318,8 +320,8 @@ footer p{color:var(--muted);max-width:40em}
         <div class="loc" data-en="// Riyadh, Saudi Arabia" data-ar="// الرياض، السعودية">// Riyadh, Saudi Arabia</div>
         <h1 data-en="Ismail Elbery" data-ar="إسماعيل البرّي">Ismail Elbery</h1>
         <p class="role" data-en="Senior Backend / Full Stack Software Engineer" data-ar="مهندس برمجيات أول — Backend / Full Stack">Senior Backend / Full Stack Software Engineer</p>
-        <p class="lede" data-en="I build enterprise platforms in PHP and Laravel that governments and large organizations actually run on — Hajj &amp; Umrah logistics, approval workflows, and bilingual Arabic/English systems serving thousands of users every day."
-           data-ar="أبني منصّات مؤسسية بـ PHP وLaravel تعتمد عليها جهات حكومية ومنظمات كبيرة فعليًا — لوجستيات الحج والعمرة، وسير عمل الاعتمادات، وأنظمة ثنائية اللغة بالعربية والإنجليزية تخدم آلاف المستخدمين يوميًا.">I build enterprise platforms in PHP and Laravel that governments and large organizations actually run on — Hajj &amp; Umrah logistics, approval workflows, and bilingual Arabic/English systems serving thousands of users every day.</p>
+        <p class="lede" data-en="I build enterprise platforms in PHP and Laravel that governments and large organizations actually run on — Hajj &amp; Umrah logistics, approval workflows, payment gateways, government system integrations, and bilingual Arabic/English systems serving thousands of users every day."
+           data-ar="أبني منصّات مؤسسية بـ PHP وLaravel تعتمد عليها جهات حكومية ومنظمات كبيرة فعليًا — لوجستيات الحج والعمرة، وسير عمل الاعتمادات، وبوابات الدفع، وتكاملات الأنظمة الحكومية، وأنظمة ثنائية اللغة بالعربية والإنجليزية تخدم آلاف المستخدمين يوميًا.">I build enterprise platforms in PHP and Laravel that governments and large organizations actually run on — Hajj &amp; Umrah logistics, approval workflows, payment gateways, government system integrations, and bilingual Arabic/English systems serving thousands of users every day.</p>
         <div class="ctas">
           <a class="btn primary" href="mailto:ismail.bery@gmail.com" data-en="Email me" data-ar="راسلني">Email me</a>
           <a class="btn" href="https://github.com/IsmailElbery" target="_blank" rel="noopener">GitHub</a>
@@ -364,7 +366,7 @@ footer p{color:var(--muted);max-width:40em}
         <div class="ba">
           <div class="box"><span class="tag" data-en="Before" data-ar="قبل">Before</span><span data-en="Seasonal operations coordinated manually — spreadsheets, calls, and scattered records across teams." data-ar="عمليات موسمية تُنسَّق يدويًا — جداول بيانات ومكالمات وسجلات متفرقة بين الفرق.">Seasonal operations coordinated manually — spreadsheets, calls, and scattered records across teams.</span></div>
           <div class="arrow" aria-hidden="true">→</div>
-          <div class="box after"><span class="tag" data-en="After" data-ar="بعد">After</span><span data-en="One Laravel platform running logistics and meeting management for 5,000+ users, with payments and SMS built in." data-ar="منصّة Laravel واحدة تدير اللوجستيات والاجتماعات لأكثر من 5,000 مستخدم، مع مدفوعات ورسائل SMS مدمجة.">One Laravel platform running logistics and meeting management for 5,000+ users, with payments and SMS built in.</span></div>
+          <div class="box after"><span class="tag" data-en="After" data-ar="بعد">After</span><span data-en="One Laravel platform running logistics and meeting management for 5,000+ users, with payment-gateway and SMS integrations built in." data-ar="منصّة Laravel واحدة تدير اللوجستيات والاجتماعات لأكثر من 5,000 مستخدم، مع تكاملات بوابات دفع ورسائل SMS مدمجة.">One Laravel platform running logistics and meeting management for 5,000+ users, with payment-gateway and SMS integrations built in.</span></div>
         </div>
         <div class="chart" role="img" aria-label="Before: scattered records. After: one platform serving more than 5,000 users. Illustrative diagram.">
           <div class="chart-head">
@@ -377,7 +379,7 @@ footer p{color:var(--muted);max-width:40em}
           <div class="unified">
             <div class="dotgrid" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
             <div class="big">5,000<em>+</em></div>
-            <div class="cap" data-en="users on one Laravel platform — logistics, meetings, payments, SMS" data-ar="مستخدم على منصّة Laravel واحدة — لوجستيات واجتماعات ومدفوعات ورسائل SMS">users on one Laravel platform — logistics, meetings, payments, SMS</div>
+            <div class="cap" data-en="users on one Laravel platform — logistics, meetings, payment gateways, SMS" data-ar="مستخدم على منصّة Laravel واحدة — لوجستيات واجتماعات وبوابات دفع ورسائل SMS">users on one Laravel platform — logistics, meetings, payment gateways, SMS</div>
           </div></div>
         </div>
         <p class="impact" data-en="Impact: <b>5,000+ users</b> on a single system of record instead of manual coordination." data-ar="الأثر: <b>أكثر من 5,000 مستخدم</b> على نظام واحد مرجعي بدل التنسيق اليدوي.">Impact: <b>5,000+ users</b> on a single system of record instead of manual coordination.</p>
@@ -590,8 +592,8 @@ footer p{color:var(--muted);max-width:40em}
   <!-- EXPERIENCE -->
   <section id="experience">
     <div class="sec-head"><span class="no">03</span><h2 data-en="Experience" data-ar="الخبرة">Experience</h2></div>
-    <p class="sec-sub" data-en="Six-plus years across government and enterprise systems in Saudi Arabia."
-       data-ar="أكثر من ست سنوات في أنظمة حكومية ومؤسسية في السعودية.">Six-plus years across government and enterprise systems in Saudi Arabia.</p>
+    <p class="sec-sub" data-en="Six-plus years across government and enterprise systems in Saudi Arabia — including payment gateway integrations with HyperPay, Amazon Payment Services, Fawaterk, Fawry, and Paymob, plus government system integrations."
+       data-ar="أكثر من ست سنوات في أنظمة حكومية ومؤسسية في السعودية — تشمل تكاملات بوابات دفع مع HyperPay وAmazon Payment Services وFawaterk وFawry وPaymob، إلى جانب تكاملات أنظمة حكومية.">Six-plus years across government and enterprise systems in Saudi Arabia — including payment gateway integrations with HyperPay, Amazon Payment Services, Fawaterk, Fawry, and Paymob, plus government system integrations.</p>
 
     <div class="job">
       <div class="when">2025-02 — <span class="now" data-en="present" data-ar="حتى الآن">present</span></div>
@@ -601,7 +603,7 @@ footer p{color:var(--muted);max-width:40em}
         <ul>
           <li data-en="Built Hajj &amp; Umrah logistics and meeting-management platforms serving <b>5,000+ users</b>." data-ar="بنيت منصّات لوجستيات الحج والعمرة وإدارة الاجتماعات تخدم <b>أكثر من 5,000 مستخدم</b>.">Built Hajj &amp; Umrah logistics and meeting-management platforms serving <b>5,000+ users</b>.</li>
           <li data-en="Cut API response times by <b>30%</b> through eager loading, caching, and query optimization." data-ar="خفضت زمن استجابة الـ APIs بنسبة <b>30%</b> عبر eager loading والتخزين المؤقت وتحسين الاستعلامات.">Cut API response times by <b>30%</b> through eager loading, caching, and query optimization.</li>
-          <li data-en="Integrated LDAP (OU-scoped), Exchange EWS, OAuth 2.0, SMS, and payments; shipped bilingual Arabic RTL/English APIs to DGA standards with Vue/Vuetify." data-ar="دمجت LDAP (بنطاق الوحدة التنظيمية) وExchange EWS وOAuth 2.0 والرسائل والمدفوعات؛ وأطلقت APIs ثنائية اللغة عربي RTL/إنجليزي وفق معايير DGA مع Vue/Vuetify.">Integrated LDAP (OU-scoped), Exchange EWS, OAuth 2.0, SMS, and payments; shipped bilingual Arabic RTL/English APIs to DGA standards with Vue/Vuetify.</li>
+          <li data-en="Integrated LDAP (OU-scoped), Exchange EWS, OAuth 2.0, SMS, payment gateways, and government systems; shipped bilingual Arabic RTL/English APIs to DGA standards with Vue/Vuetify." data-ar="دمجت LDAP (بنطاق الوحدة التنظيمية) وExchange EWS وOAuth 2.0 والرسائل وبوابات الدفع والأنظمة الحكومية؛ وأطلقت APIs ثنائية اللغة عربي RTL/إنجليزي وفق معايير DGA مع Vue/Vuetify.">Integrated LDAP (OU-scoped), Exchange EWS, OAuth 2.0, SMS, payment gateways, and government systems; shipped bilingual Arabic RTL/English APIs to DGA standards with Vue/Vuetify.</li>
         </ul>
       </div>
     </div>
@@ -634,8 +636,8 @@ footer p{color:var(--muted);max-width:40em}
   <!-- STACK -->
   <section id="stack">
     <div class="sec-head"><span class="no">04</span><h2 data-en="Stack" data-ar="التقنيات">Stack</h2></div>
-    <p class="sec-sub" data-en="What I reach for in production — grouped by where it sits in the system."
-       data-ar="ما أعتمد عليه في الإنتاج — مجمّعًا بحسب موقعه في النظام.">What I reach for in production — grouped by where it sits in the system.</p>
+    <p class="sec-sub" data-en="What I reach for in production — including the payment gateways and government systems I've integrated — grouped by where it sits in the system."
+       data-ar="ما أعتمد عليه في الإنتاج — بما فيه بوابات الدفع والأنظمة الحكومية التي دمجتها — مجمّعًا بحسب موقعه في النظام.">What I reach for in production — including the payment gateways and government systems I've integrated — grouped by where it sits in the system.</p>
     <div class="stack-grid">
       <div class="stack"><h3 data-en="Backend" data-ar="الخلفية">Backend</h3>
         <ul><li>PHP</li><li>Laravel</li><li>C#</li><li>REST</li><li>GraphQL</li></ul></div>
@@ -644,7 +646,9 @@ footer p{color:var(--muted);max-width:40em}
       <div class="stack"><h3 data-en="Data" data-ar="البيانات">Data</h3>
         <ul><li>MySQL</li><li>SQL Server</li></ul></div>
       <div class="stack"><h3 data-en="Integrations" data-ar="التكاملات">Integrations</h3>
-        <ul><li>LDAP</li><li>OAuth 2.0</li><li>Exchange EWS</li><li>SMS</li><li data-en="Payments" data-ar="المدفوعات">Payments</li></ul></div>
+        <ul><li>LDAP</li><li>OAuth 2.0</li><li>Exchange EWS</li><li>SMS</li><li data-en="Government systems" data-ar="أنظمة حكومية">Government systems</li></ul></div>
+      <div class="stack"><h3 data-en="Payment gateways" data-ar="بوابات الدفع">Payment gateways</h3>
+        <ul><li>HyperPay</li><li>Amazon Payment Services</li><li>Fawaterk</li><li>Fawry</li><li>Paymob</li></ul></div>
       <div class="stack"><h3 data-en="DevOps" data-ar="التشغيل">DevOps</h3>
         <ul><li>Docker</li><li>Azure</li></ul></div>
     </div>
