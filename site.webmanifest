@@ -1,0 +1,17 @@
+{
+  "name": "Ismail Elbery — Senior Backend Engineer",
+  "short_name": "Ismail Elbery",
+  "description": "Senior Backend Engineer in Riyadh with 6+ years of experience in PHP, Laravel, enterprise APIs, payment integrations, Angular and Vue.js.",
+  "lang": "en",
+  "dir": "ltr",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#0d1424",
+  "theme_color": "#0d1424",
+  "icons": [
+    { "src": "assets/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "assets/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "assets/apple-touch-icon.png", "sizes": "180x180", "type": "image/png" }
+  ]
+}
