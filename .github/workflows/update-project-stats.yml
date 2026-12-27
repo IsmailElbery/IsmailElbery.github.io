@@ -1,0 +1,48 @@
+name: Update project statistics
+
+# Refreshes data/project-stats.json from the GitHub and Packagist APIs so the
+# portfolio page never calls external APIs at visit time.
+# Commits made with GITHUB_TOKEN do not trigger other workflows, and the
+# commit message carries [skip ci], so this cannot recurse.
+
+on:
+  schedule:
+    - cron: "17 */12 * * *" # every 12 hours
+  workflow_dispatch:
+
+permissions:
+  contents: write # only what's needed to commit the refreshed JSON
+
+concurrency:
+  group: update-project-stats
+  cancel-in-progress: false
+
+jobs:
+  update-stats:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Fetch GitHub + Packagist statistics
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: node scripts/update-project-stats.js
+
+      - name: Commit only if statistics changed
+        run: |
+          if git diff --quiet -- data/project-stats.json; then
+            echo "Statistics unchanged — nothing to commit."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/project-stats.json
+          git commit -m "chore: update project statistics [skip ci]"
+          git push
