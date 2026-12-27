@@ -1,75 +1,75 @@
 {
-  "lastUpdated": "2026-12-27T10:20:51Z",
+  "lastUpdated": "2026-12-27T18:05:18.427Z",
   "projects": {
     "transaction-guard": {
-      "stars": null,
-      "forks": null,
+      "stars": 0,
+      "forks": 0,
       "downloads": 12,
       "monthlyDownloads": 12,
       "latestVersion": "v0.2.0",
       "license": "MIT",
       "ciStatus": "passing",
-      "lastCommit": null
+      "lastCommit": "2026-12-20T20:14:22Z"
     },
     "arabic-search": {
-      "stars": null,
-      "forks": null,
+      "stars": 0,
+      "forks": 0,
       "downloads": 0,
       "monthlyDownloads": 0,
       "latestVersion": "v1.0.0",
       "license": "MIT",
-      "ciStatus": null,
-      "lastCommit": null
+      "ciStatus": "passing",
+      "lastCommit": "2026-07-03T13:10:08Z"
     },
     "arabic-name-translit": {
-      "stars": null,
-      "forks": null,
+      "stars": 1,
+      "forks": 0,
       "downloads": 23,
       "monthlyDownloads": 9,
       "latestVersion": "v1.3.0",
       "license": "MIT",
-      "ciStatus": null,
-      "lastCommit": null
+      "ciStatus": "passing",
+      "lastCommit": "2026-07-03T17:06:17Z"
     },
     "api-performance-analyzer": {
-      "stars": null,
-      "forks": null,
+      "stars": 0,
+      "forks": 0,
       "downloads": 0,
       "monthlyDownloads": 0,
       "latestVersion": null,
       "license": "MIT",
-      "ciStatus": null,
-      "lastCommit": null
+      "ciStatus": "failing",
+      "lastCommit": "2026-06-24T19:50:14Z"
     },
     "laravel-ldap-sync": {
-      "stars": null,
-      "forks": null,
+      "stars": 0,
+      "forks": 0,
       "downloads": 0,
       "monthlyDownloads": 0,
       "latestVersion": "v1.0.0",
       "license": "MIT",
-      "ciStatus": null,
-      "lastCommit": null
+      "ciStatus": "passing",
+      "lastCommit": "2026-06-10T19:10:55Z"
     },
     "pdf-watermark-service": {
-      "stars": null,
-      "forks": null,
+      "stars": 0,
+      "forks": 0,
       "downloads": null,
       "monthlyDownloads": null,
       "latestVersion": null,
-      "license": null,
-      "ciStatus": null,
-      "lastCommit": null
+      "license": "MIT",
+      "ciStatus": "passing",
+      "lastCommit": "2026-06-11T21:51:03Z"
     },
     "pdf-question-generator": {
-      "stars": null,
-      "forks": null,
+      "stars": 0,
+      "forks": 0,
       "downloads": null,
       "monthlyDownloads": null,
       "latestVersion": null,
-      "license": null,
+      "license": "MIT",
       "ciStatus": null,
-      "lastCommit": null
+      "lastCommit": "2026-01-11T11:15:14Z"
     }
   }
 }
