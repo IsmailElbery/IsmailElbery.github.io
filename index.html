@@ -39,9 +39,9 @@
 :root{
   color-scheme:light;
   --bg:#edf1f7; --surface:#ffffff; --surface2:#e2e8f2; --ink:#101827; --muted:#55627a;
-  --line:#ccd6e6; --accent:#e8261a; --accent-ink:#c81e12; --php:#5b5ea6; --ok:#0e7a5f;
+  --line:#ccd6e6; --accent:#e8261a; --accent-ink:#c81e12; --php:#5b5ea6; --ok:#0b6e54;
   --fill-accent:#c81e12; --fill-accent-hover:#a9180e; --on-accent:#ffffff;
-  --fill-ok:#0e7a5f; --on-ok:#ffffff; --fill-neutral:#55627a; --on-neutral:#ffffff;
+  --fill-ok:#0b6e54; --on-ok:#ffffff; --fill-neutral:#55627a; --on-neutral:#ffffff;
   --code-bg:#0d1424; --code-ink:#dbe4f5; --chip:#e7e8f4;
   --shadow:0 18px 44px rgba(16,24,39,.10);
   --shadow-sm:0 1px 2px rgba(16,24,39,.05),0 10px 28px rgba(16,24,39,.06);
@@ -1107,7 +1107,7 @@ html[lang="ar"] .sim-log{direction:rtl;text-align:right}
 
 
 /* ===== Phase 6: performance, SEO, accessibility & final polish ===== */
-:root{--warn:#b45309}
+:root{--warn:#9a4a08}
 :root[data-theme="dark"]{--warn:#f0a04b}
 body{overflow-x:clip}
 img,svg,video{max-width:100%}
@@ -1203,6 +1203,31 @@ html:not(.js) .case-sim-btn,html:not(.js) .sim-badge{display:none}
 .key-decision h4{font-size:1.02rem;margin:4px 0 6px}
 .tech-wrap{padding-top:12px}
 .sim-badge{margin:10px 0 8px}
+
+/* small-defect fixes: hero CTA wrap, contrast, touch targets */
+/* a little more room for the copy column so all five CTAs share one row
+   on desktop; flex-grow keeps any wrap balanced instead of leaving the
+   last button alone at its natural width */
+.hero-grid{grid-template-columns:1.28fr .82fr}
+@media(max-width:880px){.hero-grid{grid-template-columns:1fr}}
+.ctas{gap:8px}
+.ctas .btn{flex:1 1 auto;justify-content:center;padding-inline:15px}
+/* contrast: code comments and dimmed secondary text stay readable */
+.c-com{color:#7d8dab}
+.sim-steps li{opacity:.92}
+.sk-arch-note{color:rgba(247,243,236,.78)}
+.sk-stat>span{color:rgba(247,243,236,.85)}
+.tabbar a{font-size:.72rem}
+/* comfortable touch targets (44px) for compact controls and text links */
+.brand,nav a{min-height:44px}
+nav a{display:inline-flex;align-items:center}
+.ba-switch button,.chip,.stack-filters button,.code-tabbar button,.code-copy,
+.sim-controls .seg button,.btn.small,.replay-btn,.wf-outcome button,
+.ach-more summary,.case-permalink{min-height:44px}
+.sk-gallery-controls button{width:44px;height:44px}
+.feat-badges a{display:inline-flex;align-items:center;min-height:40px}
+.proj a,.proj-actions button,.job-link,.ach-rel a,.rel-link,.proj-more a,.fine a{
+  display:inline-flex;align-items:center;min-height:44px}
 </style>
 <script type="application/ld+json">
 {
@@ -1390,11 +1415,6 @@ html:not(.js) .case-sim-btn,html:not(.js) .sim-badge{display:none}
         <h3 data-en="Enterprise Hajj &amp; Umrah Logistics Platform" data-ar="منصّة لوجستيات حج وعمرة مؤسسية">Enterprise Hajj &amp; Umrah Logistics Platform</h3>
         <p class="where">TVIS · <span data-en="Riyadh" data-ar="الرياض">Riyadh</span></p>
         <p class="ach-scope" data-en="My scope: backend build, payment &amp; SMS integrations." data-ar="نطاق مسؤوليتي: بناء الـ Backend وتكاملات الدفع والرسائل.">My scope: backend build, payment &amp; SMS integrations.</p>
-        <div class="ba">
-          <div class="box"><span class="tag" data-en="Before" data-ar="قبل">Before</span><span data-en="Seasonal operations relied on spreadsheets, phone calls, and scattered records across multiple teams." data-ar="العمليات الموسمية تعتمد على جداول ومكالمات هاتفية وسجلات متفرقة بين فرق متعددة.">Seasonal operations relied on spreadsheets, phone calls, and scattered records across multiple teams.</span></div>
-          <div class="arrow" aria-hidden="true">→</div>
-          <div class="box after"><span class="tag" data-en="After" data-ar="بعد">After</span><span data-en="I developed a centralized Laravel platform integrating logistics management, payment processing, and SMS communication." data-ar="طوّرت منصّة Laravel مركزية تدمج إدارة اللوجستيات ومعالجة الدفع ورسائل SMS.">I developed a centralized Laravel platform integrating logistics management, payment processing, and SMS communication.</span></div>
-        </div>
         <div class="chart" role="img" aria-label="Before: scattered records. After: one Hajj platform serving more than 5,000 users. Illustrative diagram.">
           <div class="chart-head">
             <span class="chart-title" data-en="SCATTERED RECORDS → ONE PLATFORM" data-ar="سجلات متفرقة ← منصّة واحدة">SCATTERED RECORDS → ONE PLATFORM</span>
@@ -1409,18 +1429,13 @@ html:not(.js) .case-sim-btn,html:not(.js) .sim-badge{display:none}
             <div class="cap" data-en="users on the Hajj platform — logistics, payment gateways, SMS" data-ar="مستخدم على منصّة الحج — لوجستيات وبوابات دفع ورسائل SMS">users on the Hajj platform — logistics, payment gateways, SMS</div>
           </div></div>
         </div>
-        <p class="impact" data-en="Impact: centralized operational records and <b>reduced reliance on fragmented manual coordination</b> — 5,000+ users." data-ar="الأثر: سجلات تشغيل مركزية و<b>اعتماد أقل على التنسيق اليدوي المتفرق</b> — أكثر من 5,000 مستخدم.">Impact: centralized operational records and <b>reduced reliance on fragmented manual coordination</b> — 5,000+ users.</p>
+        <p class="impact" data-en="Impact: one system of record for <b>5,000+ users</b>, replacing fragmented manual coordination." data-ar="الأثر: نظام مرجعي واحد لأكثر من <b>5,000 مستخدم</b> بدل التنسيق اليدوي المتفرق.">Impact: one system of record for <b>5,000+ users</b>, replacing fragmented manual coordination.</p>
       <p class="ach-rel"><a href="#case-payment" data-en="Related: Payment Gateway Integrations →" data-ar="مرتبط: تكاملات بوابات الدفع ←">Related: Payment Gateway Integrations →</a></p>
       </article>
 <article class="ach" id="ach-performance">
         <h3 data-en="API Performance Optimization" data-ar="تحسين أداء الـ APIs">API Performance Optimization</h3>
         <p class="where">TVIS</p>
         <p class="ach-scope" data-en="My scope: profiling and optimizing the flagged endpoints." data-ar="نطاق مسؤوليتي: تحليل أداء الـ endpoints المحددة وتحسينها.">My scope: profiling and optimizing the flagged endpoints.</p>
-        <div class="ba">
-          <div class="box"><span class="tag" data-en="Before" data-ar="قبل">Before</span><span data-en="Slow API endpoints affected responsiveness — inefficient database queries, N+1 problems, and unnecessary data retrieval." data-ar="Endpoints بطيئة أثّرت على سرعة الاستجابة — استعلامات غير فعّالة ومشكلات N+1 واسترجاع بيانات غير ضروري.">Slow API endpoints affected responsiveness — inefficient database queries, N+1 problems, and unnecessary data retrieval.</span></div>
-          <div class="arrow" aria-hidden="true">→</div>
-          <div class="box after"><span class="tag" data-en="After" data-ar="بعد">After</span><span data-en="I applied query profiling, eager loading, indexing, and caching to the identified bottlenecks." data-ar="طبّقت تحليل الاستعلامات والـ eager loading والفهرسة والتخزين المؤقت على نقاط الاختناق المحددة.">I applied query profiling, eager loading, indexing, and caching to the identified bottlenecks.</span></div>
-        </div>
         <div class="chart" id="api-chart">
           <div class="chart-head">
             <span class="chart-title" data-en="API RESPONSE TIME (INDEXED) — BEFORE 100 vs AFTER 70" data-ar="زمن استجابة الـ API (مؤشر) — قبل 100 مقابل بعد 70">API RESPONSE TIME (INDEXED) — BEFORE 100 vs AFTER 70</span>
@@ -1464,18 +1479,13 @@ html:not(.js) .case-sim-btn,html:not(.js) .sim-badge{display:none}
           </div>
           <p class="chart-note ach-note" style="margin:10px 0 0" data-en="Illustrative comparison based on the measured relative improvement. Before optimization is indexed at 100, after at 70 — animation durations are illustrative, not measured response times." data-ar="مقارنة توضيحية مبنية على التحسّن النسبي المقاس. قبل التحسين مؤشره 100 وبعده 70 — مدد الأنيميشن توضيحية وليست أزمنة استجابة مقاسة.">Illustrative comparison based on the measured relative improvement. Before optimization is indexed at 100, after at 70 — animation durations are illustrative, not measured response times.</p>
         </div>
-        <p class="impact" data-en="Impact: <b>~30% lower response time</b> on optimized endpoints and fewer unnecessary database operations." data-ar="الأثر: <b>انخفاض زمن الاستجابة بنحو 30%</b> في الـ endpoints المحسّنة وعمليات قاعدة بيانات غير ضرورية أقل.">Impact: <b>~30% lower response time</b> on optimized endpoints and fewer unnecessary database operations.</p>
+        <p class="impact" data-en="Impact: <b>~30% lower response time</b> on optimized endpoints." data-ar="الأثر: <b>انخفاض زمن الاستجابة بنحو 30%</b> في الـ endpoints المحسّنة.">Impact: <b>~30% lower response time</b> on optimized endpoints.</p>
       <p class="ach-rel"><a href="#expertise-practices" data-en="Related: Engineering Practices →" data-ar="مرتبط: الممارسات الهندسية ←">Related: Engineering Practices →</a></p>
       </article>
 <article class="ach ach-anim" id="ach-payment">
         <h3 data-en="Reliable Multi-Gateway Payment Processing" data-ar="معالجة دفع موثوقة متعددة البوابات">Reliable Multi-Gateway Payment Processing</h3>
         <p class="where">TVIS</p>
         <p class="ach-scope" data-en="My scope: gateway integrations and idempotent webhook processing." data-ar="نطاق مسؤوليتي: تكاملات البوابات ومعالجة الـ webhooks بصورة idempotent.">My scope: gateway integrations and idempotent webhook processing.</p>
-        <div class="ba">
-          <div class="box"><span class="tag" data-en="Before" data-ar="قبل">Before</span><span data-en="Different gateway APIs, callback formats, and repeated payment confirmations introduced integration complexity and payment consistency risks." data-ar="واجهات بوابات وصيغ إشعارات مختلفة وتأكيدات دفع مكررة — تعقيد في التكامل ومخاطر على اتساق الدفع.">Different gateway APIs, callback formats, and repeated payment confirmations introduced integration complexity and payment consistency risks.</span></div>
-          <div class="arrow" aria-hidden="true">→</div>
-          <div class="box after"><span class="tag" data-en="After" data-ar="بعد">After</span><span data-en="I implemented a common integration approach with idempotent webhook processing, transaction validation, database locking, and duplicate prevention." data-ar="نفّذت نهج تكامل موحدًا مع معالجة webhooks بصورة idempotent والتحقق من المعاملات وقفل قاعدة البيانات ومنع التكرار.">I implemented a common integration approach with idempotent webhook processing, transaction validation, database locking, and duplicate prevention.</span></div>
-        </div>
         <div class="chart" role="img" aria-label="Before: five different gateway integrations. After: one common interface with idempotent processing across 5 payment gateways. Illustrative diagram.">
           <div class="chart-head">
             <span class="chart-title" data-en="FIVE GATEWAYS → ONE INTERFACE" data-ar="خمس بوابات ← واجهة واحدة">FIVE GATEWAYS → ONE INTERFACE</span>
@@ -1492,18 +1502,13 @@ html:not(.js) .case-sim-btn,html:not(.js) .sim-badge{display:none}
             <div class="step done"><span data-en="Paid once ✓" data-ar="مدفوع مرة واحدة ✓">Paid once ✓</span><small data-en="5 gateways" data-ar="5 بوابات">5 gateways</small></div>
           </div></div>
         </div>
-        <p class="impact" data-en="Impact: <b>5 payment gateways</b> with better payment consistency and simpler provider maintenance." data-ar="الأثر: <b>5 بوابات دفع</b> باتساق أعلى وصيانة أسهل للمزوّدين.">Impact: <b>5 payment gateways</b> with better payment consistency and simpler provider maintenance.</p>
+        <p class="impact" data-en="Impact: <b>5 gateways</b>, one interface — consistent, duplicate-safe confirmation." data-ar="الأثر: <b>5 بوابات</b> بواجهة واحدة — تأكيد متسق وآمن مع التكرار.">Impact: <b>5 gateways</b>, one interface — consistent, duplicate-safe confirmation.</p>
         <p class="ach-rel"><a href="#case-payment" data-en="Related: Payment Gateway Integrations →" data-ar="مرتبط: تكاملات بوابات الدفع ←">Related: Payment Gateway Integrations →</a><a href="#case-payment" data-en="Try the webhook simulator →" data-ar="جرّب محاكي الـ Webhook ←">Try the webhook simulator →</a></p>
       </article>
 <article class="ach ach-anim" id="ach-workflows">
         <h3 data-en="Configurable Multi-Stage Approval Workflows" data-ar="مسارات موافقة متعددة المراحل قابلة للتهيئة">Configurable Multi-Stage Approval Workflows</h3>
         <p class="where">TVIS · CPTIT</p>
         <p class="ach-scope" data-en="My scope: workflow engine, RBAC, and audit trail." data-ar="نطاق مسؤوليتي: محرك المسارات والصلاحيات وسجل التدقيق.">My scope: workflow engine, RBAC, and audit trail.</p>
-        <div class="ba">
-          <div class="box"><span class="tag" data-en="Before" data-ar="قبل">Before</span><span data-en="Approval processes depended on paper forms, email chains, and manual follow-ups — responsibilities and progress were hard to track." data-ar="عمليات الموافقة تعتمد على نماذج ورقية وسلاسل بريد ومتابعة يدوية — فيصعب تتبع المسؤوليات والتقدّم.">Approval processes depended on paper forms, email chains, and manual follow-ups — responsibilities and progress were hard to track.</span></div>
-          <div class="arrow" aria-hidden="true">→</div>
-          <div class="box after"><span class="tag" data-en="After" data-ar="بعد">After</span><span data-en="I implemented configurable approval workflows with role-based access control, explicit responsibilities, and traceable request histories." data-ar="نفّذت مسارات موافقة قابلة للتهيئة مع تحكم بالصلاحيات مبني على الأدوار ومسؤوليات واضحة وسجلات طلبات قابلة للتتبع.">I implemented configurable approval workflows with role-based access control, explicit responsibilities, and traceable request histories.</span></div>
-        </div>
         <div class="chart" role="img" aria-label="Before: paper form to email chain to lost. After: assigned, approved, audited steps. Illustrative diagram.">
           <div class="chart-head">
             <span class="chart-title" data-en="APPROVAL PATH" data-ar="مسار الاعتماد">APPROVAL PATH</span>
@@ -1526,19 +1531,13 @@ html:not(.js) .case-sim-btn,html:not(.js) .sim-badge{display:none}
             <div class="step done"><span data-en="Audited ✓" data-ar="موثّق ✓">Audited ✓</span><small data-en="full trail" data-ar="سجل كامل">full trail</small></div>
           </div></div>
         </div>
-        <p class="audit-note" data-en="Audit trail recorded for every stage — who acted, and when." data-ar="سجل تدقيق موثّق لكل مرحلة — من تصرّف ومتى.">Audit trail recorded for every stage — who acted, and when.</p>
-        <p class="impact" data-en="Impact: better operational visibility, and approval configuration changes <b>without application redeployment</b>." data-ar="الأثر: رؤية تشغيلية أوضح، وتغيير إعدادات الموافقة <b>دون إعادة نشر التطبيق</b>.">Impact: better operational visibility, and approval configuration changes <b>without application redeployment</b>.</p>
+        <p class="impact" data-en="Impact: visible approval progress; rule changes <b>without redeployment</b>." data-ar="الأثر: تقدّم موافقة ظاهر، وتغيير القواعد <b>دون إعادة نشر</b>.">Impact: visible approval progress; rule changes <b>without redeployment</b>.</p>
       <p class="ach-rel"><a href="#case-massar" data-en="Related: Massar →" data-ar="مرتبط: مسار ←">Related: Massar →</a><a href="#case-meeting" data-en="Related: Meeting Management →" data-ar="مرتبط: إدارة الاجتماعات ←">Related: Meeting Management →</a></p>
       </article>
 <article class="ach ach-anim" id="ach-integrations">
         <h3 data-en="Enterprise Identity &amp; Calendar Integrations" data-ar="تكاملات الهوية والتقويم المؤسسية">Enterprise Identity &amp; Calendar Integrations</h3>
         <p class="where">TVIS · <span data-en="Saudi Electronic University" data-ar="الجامعة السعودية الإلكترونية">Saudi Electronic University</span></p>
         <p class="ach-scope" data-en="My scope: the LDAP/AD, Exchange EWS, OAuth 2.0, and WSO2 integrations." data-ar="نطاق مسؤوليتي: تكاملات LDAP/AD وExchange EWS وOAuth 2.0 وWSO2.">My scope: the LDAP/AD, Exchange EWS, OAuth 2.0, and WSO2 integrations.</p>
-        <div class="ba">
-          <div class="box"><span class="tag" data-en="Before" data-ar="قبل">Before</span><span data-en="Separate user accounts and disconnected enterprise services required extra administrative effort and manual coordination." data-ar="حسابات منفصلة وخدمات مؤسسية غير مترابطة تتطلب جهدًا إداريًا إضافيًا وتنسيقًا يدويًا.">Separate user accounts and disconnected enterprise services required extra administrative effort and manual coordination.</span></div>
-          <div class="arrow" aria-hidden="true">→</div>
-          <div class="box after"><span class="tag" data-en="After" data-ar="بعد">After</span><span data-en="Each integration with a clear job: LDAP / Active Directory for the directory and user management, scoped by organizational unit; Exchange EWS for mail and calendar; OAuth 2.0 for authorization — enterprise directory, mail &amp; authorization integrations." data-ar="كل تكامل له دور واضح: LDAP / Active Directory لإدارة الدليل والمستخدمين بنطاق الوحدة التنظيمية، وExchange EWS للبريد والتقويم، وOAuth 2.0 للتفويض — تكاملات مؤسسية للدليل والبريد والتفويض.">Each integration with a clear job: LDAP / Active Directory for the directory and user management, scoped by organizational unit; Exchange EWS for mail and calendar; OAuth 2.0 for authorization — enterprise directory, mail &amp; authorization integrations.</span></div>
-        </div>
         <div class="chart" role="img" aria-label="Enterprise directory, mail and authorization integrations: LDAP and Active Directory connected to the application, Exchange EWS, and OAuth 2.0. Illustrative diagram.">
           <div class="chart-head">
             <span class="chart-title" data-en="ENTERPRISE DIRECTORY, MAIL &amp; AUTHORIZATION INTEGRATIONS" data-ar="تكاملات الدليل والبريد والتفويض المؤسسية">ENTERPRISE DIRECTORY, MAIL &amp; AUTHORIZATION INTEGRATIONS</span>
@@ -1564,7 +1563,7 @@ html:not(.js) .case-sim-btn,html:not(.js) .sim-badge{display:none}
             </div>
           </div></div>
         </div>
-        <p class="impact" data-en="Impact: simpler enterprise identity management — applications connected to the <b>existing organizational infrastructure</b>." data-ar="الأثر: إدارة هوية مؤسسية أبسط — تطبيقات مرتبطة <b>بالبنية التنظيمية القائمة</b>.">Impact: simpler enterprise identity management — applications connected to the <b>existing organizational infrastructure</b>.</p>
+        <p class="impact" data-en="Impact: applications connected to the <b>existing organizational infrastructure</b>." data-ar="الأثر: تطبيقات مرتبطة <b>بالبنية التنظيمية القائمة</b>.">Impact: applications connected to the <b>existing organizational infrastructure</b>.</p>
       <div class="tech-chips ach-tech"><span>LDAP</span><span>Active Directory</span><span>EWS</span><span>OAuth 2.0</span><span>OpenID Connect</span></div>
         <p class="ach-rel"><a href="#case-meeting" data-en="Related: Meeting Management →" data-ar="مرتبط: إدارة الاجتماعات ←">Related: Meeting Management →</a></p>
       </article>
@@ -1572,11 +1571,6 @@ html:not(.js) .case-sim-btn,html:not(.js) .sim-badge{display:none}
         <h3 data-en="Legacy Application Modernization" data-ar="تحديث التطبيقات القديمة">Legacy Application Modernization</h3>
         <p class="where"><span data-en="Saudi Electronic University" data-ar="الجامعة السعودية الإلكترونية">Saudi Electronic University</span></p>
         <p class="ach-scope" data-en="My scope: replacing deprecated functionality in the university applications I worked on." data-ar="نطاق مسؤوليتي: استبدال الدوال المهملة في تطبيقات الجامعة التي عملت عليها.">My scope: replacing deprecated functionality in the university applications I worked on.</p>
-        <div class="ba">
-          <div class="box"><span class="tag" data-en="Before" data-ar="قبل">Before</span><span data-en="Existing university applications contained deprecated functionality and legacy code paths that complicated maintenance and future upgrades." data-ar="تطبيقات جامعية قائمة فيها دوال مهملة ومسارات كود قديمة تعقّد الصيانة والترقيات المستقبلية.">Existing university applications contained deprecated functionality and legacy code paths that complicated maintenance and future upgrades.</span></div>
-          <div class="arrow" aria-hidden="true">→</div>
-          <div class="box after"><span class="tag" data-en="After" data-ar="بعد">After</span><span data-en="I modernized the Laravel and PHP applications by replacing deprecated functionality and improving structure — while preserving existing business requirements." data-ar="حدّثت تطبيقات Laravel وPHP باستبدال الدوال المهملة وتحسين البنية — مع الحفاظ على متطلبات العمل القائمة.">I modernized the Laravel and PHP applications by replacing deprecated functionality and improving structure — while preserving existing business requirements.</span></div>
-        </div>
         <div class="chart" role="img" aria-label="Before: deprecated functions and legacy paths. After: supported APIs and a maintainable structure, business behavior preserved. Illustrative diagram.">
           <div class="chart-head">
             <span class="chart-title" data-en="DEPRECATED → SUPPORTED" data-ar="مهمل ← مدعوم">DEPRECATED → SUPPORTED</span>
@@ -1592,7 +1586,7 @@ foreach ($users as $user) {
 }</code></pre>
           <div class="legacy-benefits"><span data-en="Maintainability" data-ar="قابلية الصيانة">Maintainability</span><span data-en="Query Optimization" data-ar="تحسين الاستعلامات">Query Optimization</span><span data-en="Cleaner Code" data-ar="كود أنظف">Cleaner Code</span></div>
           </div>
-        <p class="impact" data-en="Impact: <b>better maintainability</b> — applications prepared for continued development and future upgrades." data-ar="الأثر: <b>قابلية صيانة أفضل</b> — تطبيقات مهيأة لمواصلة التطوير والترقيات المستقبلية.">Impact: <b>better maintainability</b> — applications prepared for continued development and future upgrades.</p>
+        <p class="impact" data-en="Impact: <b>better maintainability</b>, ready for future upgrades." data-ar="الأثر: <b>قابلية صيانة أفضل</b>، جاهزة للترقيات المستقبلية.">Impact: <b>better maintainability</b>, ready for future upgrades.</p>
         <div class="tech-chips ach-tech"><span>PHP</span><span>Laravel</span><span>Angular</span><span>Oracle</span></div>
         <p class="ach-rel"><a href="#job-seu" data-en="Related: Saudi Electronic University →" data-ar="مرتبط: الجامعة السعودية الإلكترونية ←">Related: Saudi Electronic University →</a></p>
       </article>
@@ -1602,8 +1596,8 @@ foreach ($users as $user) {
 
   <section id="experience">
     <div class="sec-head"><span class="no">02</span><h2 data-en="Professional Experience" data-ar="الخبرة المهنية">Professional Experience</h2></div>
-    <p class="sec-sub" data-en="Six-plus years across government and enterprise systems in Saudi Arabia, including payment-gateway and government-system integrations."
-       data-ar="أكثر من ست سنوات في أنظمة حكومية ومؤسسية في السعودية، تشمل تكاملات بوابات دفع وأنظمة حكومية.">Six-plus years across government and enterprise systems in Saudi Arabia, including payment-gateway and government-system integrations.</p>
+    <p class="sec-sub" data-en="Six-plus years building government and enterprise systems in Saudi Arabia."
+       data-ar="أكثر من ست سنوات في بناء أنظمة حكومية ومؤسسية في السعودية.">Six-plus years building government and enterprise systems in Saudi Arabia.</p>
 
     <div class="job current" id="job-tvis">
       <div class="when"><span data-en="Feb 2025 — " data-ar="فبراير 2025 — ">Feb 2025 — </span><span class="now" data-en="Present" data-ar="حتى الآن">Present</span><span class="current-badge" data-en="Current position" data-ar="الوظيفة الحالية">Current position</span><span class="duration" data-start="2025-02" data-end="present"></span></div>
@@ -1611,12 +1605,12 @@ foreach ($users as $user) {
         <h3 data-en="Senior Backend Engineer" data-ar="Senior Backend Engineer">Senior Backend Engineer</h3>
         <p class="org">TVIS · <span data-en="Riyadh, Saudi Arabia" data-ar="الرياض، السعودية">Riyadh, Saudi Arabia</span></p>
         <ul>
-          <li data-en="Built a <b>Hajj and Umrah logistics platform serving 5,000+ users</b>, integrating payment gateways and SMS services." data-ar="بنيت <b>منصّة لوجستيات حج وعمرة تخدم أكثر من 5,000 مستخدم</b>، مع تكامل بوابات دفع وخدمات رسائل SMS.">Built a <b>Hajj and Umrah logistics platform serving 5,000+ users</b>, integrating payment gateways and SMS services.</li>
-          <li data-en="Developed <b>configurable multi-stage approval workflows</b> with role-based access control and audit trails." data-ar="طوّرت <b>مسارات موافقة متعددة المراحل قابلة للتهيئة</b>، مع تحكم بالصلاحيات مبني على الأدوار وسجلات تدقيق.">Developed <b>configurable multi-stage approval workflows</b> with role-based access control and audit trails.</li>
-          <li data-en="Integrated enterprise services including <b>LDAP, Active Directory, Exchange Web Services, and government APIs</b>." data-ar="دمجت خدمات مؤسسية تشمل <b>LDAP وActive Directory وExchange Web Services وواجهات برمجة حكومية</b>.">Integrated enterprise services including <b>LDAP, Active Directory, Exchange Web Services, and government APIs</b>.</li>
-          <li data-en="Reduced <b>API response times on optimized endpoints by approximately 30%</b> through query optimization, eager loading, and caching." data-ar="خفضت <b>زمن استجابة الـ APIs في الـ endpoints المحسّنة بنحو 30%</b>، بتحسين الاستعلامات والـ eager loading والتخزين المؤقت.">Reduced <b>API response times on optimized endpoints by approximately 30%</b> through query optimization, eager loading, and caching.</li>
-          <li data-en="Delivered <b>bilingual enterprise applications using Vue.js and Vuetify</b>, supporting Arabic RTL interfaces and DGA standards." data-ar="أطلقت <b>تطبيقات مؤسسية ثنائية اللغة بـ Vue.js وVuetify</b>، بواجهات عربية RTL ووفق معايير DGA.">Delivered <b>bilingual enterprise applications using Vue.js and Vuetify</b>, supporting Arabic RTL interfaces and DGA standards.</li>
-          <li data-en="Test with <b>PHPUnit</b> — unit and feature tests, mocking, database testing — and use <b>Redis</b> for caching, queues, distributed locks, and rate limiting." data-ar="أختبر بـ <b>PHPUnit</b> — اختبارات وحدة وميزات، محاكاة اعتماديات، اختبار قاعدة بيانات — وأستخدم <b>Redis</b> للتخزين المؤقت والطوابير والأقفال الموزعة وتحديد معدل الطلبات.">Test with <b>PHPUnit</b> — unit and feature tests, mocking, database testing — and use <b>Redis</b> for caching, queues, distributed locks, and rate limiting.</li>
+          <li data-en="<b>Hajj &amp; Umrah logistics platform — 5,000+ users</b>, payment and SMS integrations." data-ar="<b>منصّة لوجستيات حج وعمرة — أكثر من 5,000 مستخدم</b>، مع تكاملات دفع ورسائل SMS."><b>Hajj &amp; Umrah logistics platform — 5,000+ users</b>, payment and SMS integrations.</li>
+          <li data-en="<b>Configurable multi-stage approval workflows</b> — RBAC and audit trails." data-ar="<b>مسارات موافقة متعددة المراحل قابلة للتهيئة</b> — صلاحيات RBAC وسجلات تدقيق."><b>Configurable multi-stage approval workflows</b> — RBAC and audit trails.</li>
+          <li data-en="Enterprise integrations: <b>LDAP / Active Directory, Exchange EWS, government APIs</b>." data-ar="تكاملات مؤسسية: <b>LDAP / Active Directory وExchange EWS وواجهات حكومية</b>.">Enterprise integrations: <b>LDAP / Active Directory, Exchange EWS, government APIs</b>.</li>
+          <li data-en="<b>~30% lower API response time</b> on optimized endpoints — profiling, eager loading, caching." data-ar="<b>زمن استجابة APIs أقل بنحو 30%</b> في الـ endpoints المحسّنة — تحليل أداء وeager loading وتخزين مؤقت."><b>~30% lower API response time</b> on optimized endpoints — profiling, eager loading, caching.</li>
+          <li data-en="<b>Bilingual Vue.js / Vuetify applications</b> — Arabic RTL, DGA standards." data-ar="<b>تطبيقات Vue.js / Vuetify ثنائية اللغة</b> — عربي RTL ومعايير DGA."><b>Bilingual Vue.js / Vuetify applications</b> — Arabic RTL, DGA standards.</li>
+          <li data-en="<b>PHPUnit</b> unit/feature/database tests; <b>Redis</b> caching, queues, distributed locks, rate limiting." data-ar="اختبارات <b>PHPUnit</b> (وحدة وميزات وقاعدة بيانات)؛ و<b>Redis</b> للتخزين المؤقت والطوابير والأقفال الموزعة وتحديد المعدل."><b>PHPUnit</b> unit/feature/database tests; <b>Redis</b> caching, queues, distributed locks, rate limiting.</li>
         </ul>
         <div class="tech-chips job-tech" aria-label="PHP, Laravel, Vue.js, Vuetify, REST APIs, LDAP, Active Directory, EWS, OAuth 2.0, PHPUnit, Redis">
           <span>PHP</span><span>Laravel</span><span>Vue.js</span><span>Vuetify</span><span>REST APIs</span><span>LDAP</span><span>Active Directory</span><span>EWS</span><span>OAuth 2.0</span><span>PHPUnit</span><span>Redis</span>
@@ -1633,12 +1627,12 @@ foreach ($users as $user) {
         <h3 data-en="Full Stack Developer" data-ar="مطوّر Full Stack">Full Stack Developer</h3>
         <p class="org"><span data-en="Saudi Electronic University" data-ar="الجامعة السعودية الإلكترونية">Saudi Electronic University</span> · <span data-en="Saudi Arabia" data-ar="السعودية">Saudi Arabia</span></p>
         <ul>
-          <li data-en="Developed full-stack university applications using <b>Laravel, Angular, and Oracle databases</b>." data-ar="طوّرت تطبيقات جامعية متكاملة بـ <b>Laravel وAngular وقواعد بيانات Oracle</b>.">Developed full-stack university applications using <b>Laravel, Angular, and Oracle databases</b>.</li>
-          <li data-en="Integrated enterprise applications with <b>Oracle-based Banner systems</b> to support academic and administrative services." data-ar="دمجت التطبيقات المؤسسية مع <b>أنظمة Banner المعتمدة على Oracle</b> لدعم الخدمات الأكاديمية والإدارية.">Integrated enterprise applications with <b>Oracle-based Banner systems</b> to support academic and administrative services.</li>
-          <li data-en="Implemented <b>single sign-on using WSO2 Identity Server and OpenID Connect</b>." data-ar="نفّذت <b>تسجيل الدخول الموحّد (SSO) باستخدام WSO2 Identity Server وOpenID Connect</b>.">Implemented <b>single sign-on using WSO2 Identity Server and OpenID Connect</b>.</li>
-          <li data-en="Developed <b>student-facing services</b> covering admissions, academic records, payments, and administrative workflows." data-ar="طوّرت <b>خدمات موجهة للطلاب</b> تشمل القبول والسجلات الأكاديمية والدفع والمسارات الإدارية.">Developed <b>student-facing services</b> covering admissions, academic records, payments, and administrative workflows.</li>
-          <li data-en="Modernized legacy applications by <b>replacing deprecated functionality</b> and improving code maintainability." data-ar="حدّثت تطبيقات قديمة <b>باستبدال الدوال المهملة</b> وتحسين قابلية صيانة الكود.">Modernized legacy applications by <b>replacing deprecated functionality</b> and improving code maintainability.</li>
-          <li data-en="Collaborated with QA teams on <b>code reviews, issue resolution, and release validation</b>." data-ar="تعاونت مع فرق الجودة في <b>مراجعة الكود وحل المشكلات والتحقق من الإصدارات</b>.">Collaborated with QA teams on <b>code reviews, issue resolution, and release validation</b>.</li>
+          <li data-en="Full-stack university applications — <b>Laravel, Angular, Oracle</b>." data-ar="تطبيقات جامعية متكاملة — <b>Laravel وAngular وOracle</b>.">Full-stack university applications — <b>Laravel, Angular, Oracle</b>.</li>
+          <li data-en="Integration with <b>Oracle-based Banner systems</b> for academic and administrative services." data-ar="تكامل مع <b>أنظمة Banner المعتمدة على Oracle</b> للخدمات الأكاديمية والإدارية.">Integration with <b>Oracle-based Banner systems</b> for academic and administrative services.</li>
+          <li data-en="<b>Single sign-on</b> — WSO2 Identity Server, OpenID Connect." data-ar="<b>تسجيل دخول موحّد (SSO)</b> — WSO2 Identity Server وOpenID Connect."><b>Single sign-on</b> — WSO2 Identity Server, OpenID Connect.</li>
+          <li data-en="<b>Student-facing services</b> — admissions, academic records, payments, admin workflows." data-ar="<b>خدمات موجهة للطلاب</b> — قبول وسجلات أكاديمية ودفع ومسارات إدارية."><b>Student-facing services</b> — admissions, academic records, payments, admin workflows.</li>
+          <li data-en="Legacy modernization — <b>deprecated functionality replaced</b>, maintainability improved." data-ar="تحديث أنظمة قديمة — <b>استبدال الدوال المهملة</b> وتحسين قابلية الصيانة.">Legacy modernization — <b>deprecated functionality replaced</b>, maintainability improved.</li>
+          <li data-en="With QA: <b>code reviews, issue resolution, release validation</b>." data-ar="مع فرق الجودة: <b>مراجعة كود وحل مشكلات وتحقق من الإصدارات</b>.">With QA: <b>code reviews, issue resolution, release validation</b>.</li>
         </ul>
         <button type="button" class="show-more job-more" aria-expanded="false"><span data-en="Show more" data-ar="عرض المزيد">Show more</span><span class="chev" aria-hidden="true"></span></button>
         <div class="tech-chips job-tech" aria-label="PHP, Laravel, Angular, Oracle, OCI8, Banner, WSO2, OpenID Connect, REST APIs">
@@ -1654,12 +1648,12 @@ foreach ($users as $user) {
         <h3 data-en="Full Stack Developer" data-ar="مطوّر Full Stack">Full Stack Developer</h3>
         <p class="org">CPTIT · <span data-en="Saudi Arabia" data-ar="السعودية">Saudi Arabia</span></p>
         <ul>
-          <li data-en="Developed and maintained <b>government and enterprise applications using Laravel and Angular</b>." data-ar="طوّرت وحافظت على <b>تطبيقات حكومية ومؤسسية بـ Laravel وAngular</b>.">Developed and maintained <b>government and enterprise applications using Laravel and Angular</b>.</li>
-          <li data-en="Designed <b>relational database schemas and RESTful APIs</b> supporting business operations." data-ar="صممت <b>مخططات قواعد بيانات علائقية وواجهات RESTful</b> تدعم عمليات العمل.">Designed <b>relational database schemas and RESTful APIs</b> supporting business operations.</li>
-          <li data-en="Built <b>reusable frontend components</b> and integrated Angular interfaces with Laravel backend services." data-ar="بنيت <b>مكوّنات واجهة قابلة لإعادة الاستخدام</b> وربطت واجهات Angular بخدمات Laravel الخلفية.">Built <b>reusable frontend components</b> and integrated Angular interfaces with Laravel backend services.</li>
-          <li data-en="Implemented <b>business workflows, authorization rules, and role-based access control</b>." data-ar="نفّذت <b>مسارات عمل وقواعد تفويض وتحكمًا بالصلاحيات مبنيًا على الأدوار</b>.">Implemented <b>business workflows, authorization rules, and role-based access control</b>.</li>
-          <li data-en="Integrated <b>third-party APIs and external services</b> to support operational requirements." data-ar="دمجت <b>واجهات برمجة وخدمات خارجية</b> لدعم متطلبات التشغيل.">Integrated <b>third-party APIs and external services</b> to support operational requirements.</li>
-          <li data-en="Contributed to <b>application debugging, performance optimization, and ongoing system maintenance</b>." data-ar="ساهمت في <b>تصحيح الأخطاء وتحسين الأداء وصيانة الأنظمة الجارية</b>.">Contributed to <b>application debugging, performance optimization, and ongoing system maintenance</b>.</li>
+          <li data-en="<b>Government and enterprise applications</b> — Laravel and Angular." data-ar="<b>تطبيقات حكومية ومؤسسية</b> — Laravel وAngular."><b>Government and enterprise applications</b> — Laravel and Angular.</li>
+          <li data-en="<b>Relational schemas and RESTful APIs</b> for business operations." data-ar="<b>مخططات علائقية وواجهات RESTful</b> لعمليات العمل."><b>Relational schemas and RESTful APIs</b> for business operations.</li>
+          <li data-en="<b>Reusable Angular components</b> integrated with Laravel services." data-ar="<b>مكوّنات Angular قابلة لإعادة الاستخدام</b> مرتبطة بخدمات Laravel."><b>Reusable Angular components</b> integrated with Laravel services.</li>
+          <li data-en="<b>Business workflows, authorization rules, RBAC</b>." data-ar="<b>مسارات عمل وقواعد تفويض وRBAC</b>."><b>Business workflows, authorization rules, RBAC</b>.</li>
+          <li data-en="<b>Third-party API and external-service integrations</b>." data-ar="<b>تكاملات واجهات وخدمات خارجية</b>."><b>Third-party API and external-service integrations</b>.</li>
+          <li data-en="<b>Debugging, performance optimization, system maintenance</b>." data-ar="<b>تصحيح أخطاء وتحسين أداء وصيانة أنظمة</b>."><b>Debugging, performance optimization, system maintenance</b>.</li>
         </ul>
         <button type="button" class="show-more job-more" aria-expanded="false"><span data-en="Show more" data-ar="عرض المزيد">Show more</span><span class="chev" aria-hidden="true"></span></button>
         <div class="tech-chips job-tech" aria-label="PHP, Laravel, Angular, JavaScript, SQL, REST APIs">
@@ -2568,8 +2562,8 @@ foreach ($users as $user) {
     <span class="alias" id="expertise-technologies"></span>
     <div class="tab-panel" role="tabpanel" id="panel-technologies" aria-labelledby="tab-technologies" tabindex="0">
       <h3 class="panel-title" data-en="Technologies" data-ar="التقنيات">Technologies</h3>
-      <p class="sec-sub" data-en="Technologies, tools, and engineering practices I use to design, develop, test, deploy, and maintain enterprise applications. Backend is the core; chips link to the work that proves them."
-       data-ar="التقنيات والأدوات والممارسات الهندسية التي أستخدمها في تصميم التطبيقات المؤسسية وتطويرها واختبارها ونشرها وصيانتها. الـ Backend هو الأساس، والشرائح مرتبطة بالعمل الذي يثبتها.">Technologies, tools, and engineering practices I use to design, develop, test, deploy, and maintain enterprise applications. Backend is the core; chips link to the work that proves them.</p>
+      <p class="sec-sub" data-en="Backend is the core; chips link to the work that proves them."
+       data-ar="الـ Backend هو الأساس، والشرائح مرتبطة بالعمل الذي يثبتها.">Backend is the core; chips link to the work that proves them.</p>
     
     
 
@@ -2628,25 +2622,25 @@ foreach ($users as $user) {
 
     <div class="subsec" id="frontend">
       <h3 data-en="Frontend Engineering Experience" data-ar="خبرة هندسة الواجهات">Frontend Engineering Experience</h3>
-      <p class="sub" data-en="Backend engineering stays the primary specialization — with real full-stack delivery behind it: enterprise dashboards, REST API integration, reusable components, form validation, Arabic RTL, responsive interfaces, and authentication integration."
-         data-ar="هندسة الـ Backend تظل التخصص الأساسي — مع تسليم Full Stack حقيقي خلفها: لوحات مؤسسية، وربط REST APIs، ومكوّنات قابلة لإعادة الاستخدام، وتحقق من النماذج، وعربي RTL، وواجهات متجاوبة، وربط المصادقة.">Backend engineering stays the primary specialization — with real full-stack delivery behind it: enterprise dashboards, REST API integration, reusable components, form validation, Arabic RTL, responsive interfaces, and authentication integration.</p>
+      <p class="sub" data-en="Backend stays the primary specialization — with real full-stack delivery behind it."
+         data-ar="هندسة الـ Backend تظل التخصص الأساسي — مع تسليم Full Stack حقيقي خلفها.">Backend stays the primary specialization — with real full-stack delivery behind it.</p>
       <div class="fe-grid">
         <div class="fe-card">
           <h4>Angular</h4>
-          <p data-en="Developed enterprise web applications and administrative interfaces using Angular, integrating REST APIs, authentication workflows, form validation, and reusable UI components."
-             data-ar="طوّرت تطبيقات ويب مؤسسية وواجهات إدارية بـ Angular، مع ربط REST APIs ومسارات المصادقة والتحقق من النماذج ومكوّنات واجهة قابلة لإعادة الاستخدام.">Developed enterprise web applications and administrative interfaces using Angular, integrating REST APIs, authentication workflows, form validation, and reusable UI components.</p>
+          <p data-en="Enterprise interfaces — REST APIs, authentication, form validation, reusable components."
+             data-ar="واجهات مؤسسية — REST APIs ومصادقة وتحقق من النماذج ومكوّنات قابلة لإعادة الاستخدام.">Enterprise interfaces — REST APIs, authentication, form validation, reusable components.</p>
           <p class="applied"><span data-en="Applied in:" data-ar="طُبّق في:">Applied in:</span> <a class="rel-link" href="#job-seu" data-en="Saudi Electronic University" data-ar="الجامعة السعودية الإلكترونية">Saudi Electronic University</a> · <a class="rel-link" href="#job-cptit">CPTIT</a></p>
         </div>
         <div class="fe-card">
           <h4>Vue.js</h4>
-          <p data-en="Built responsive administrative dashboards and bilingual enterprise interfaces using Vue.js and Vuetify, with Arabic RTL layouts and backend API integration."
-             data-ar="بنيت لوحات إدارية متجاوبة وواجهات مؤسسية ثنائية اللغة بـ Vue.js وVuetify، بتخطيطات عربية RTL وربط مع واجهات الـ Backend.">Built responsive administrative dashboards and bilingual enterprise interfaces using Vue.js and Vuetify, with Arabic RTL layouts and backend API integration.</p>
+          <p data-en="Responsive bilingual dashboards — Arabic RTL, Vuetify, backend API integration."
+             data-ar="لوحات ثنائية اللغة متجاوبة — عربي RTL وVuetify وربط مع الـ Backend.">Responsive bilingual dashboards — Arabic RTL, Vuetify, backend API integration.</p>
           <p class="applied"><span data-en="Applied in:" data-ar="طُبّق في:">Applied in:</span> <a class="rel-link" href="#job-tvis" data-en="TVIS enterprise systems" data-ar="أنظمة TVIS المؤسسية">TVIS enterprise systems</a></p>
         </div>
         <div class="fe-card">
           <h4 data-en="Full-Stack Delivery" data-ar="تسليم Full Stack">Full-Stack Delivery</h4>
-          <p data-en="Delivering features across the complete stack — from database schema design and backend business logic to API integration and user-facing interfaces."
-             data-ar="تسليم الميزات عبر المكدس كاملًا — من تصميم مخطط قاعدة البيانات ومنطق الـ Backend إلى ربط الـ APIs وواجهات المستخدم.">Delivering features across the complete stack — from database schema design and backend business logic to API integration and user-facing interfaces.</p>
+          <p data-en="Schema and business logic through API integration to the interface."
+             data-ar="من المخطط ومنطق العمل إلى ربط الـ APIs والواجهة.">Schema and business logic through API integration to the interface.</p>
           <p class="applied"><span data-en="Applied in:" data-ar="طُبّق في:">Applied in:</span> <a class="rel-link" href="#experience" data-en="all three roles" data-ar="الأدوار الثلاثة">all three roles</a></p>
         </div>
       </div>
@@ -2655,8 +2649,8 @@ foreach ($users as $user) {
     <span class="alias" id="expertise-architecture"></span>
     <div class="tab-panel" role="tabpanel" id="panel-architecture" aria-labelledby="tab-architecture" tabindex="0">
       <h3 class="panel-title" data-en="Software Architecture &amp; Design Patterns" data-ar="معمارية البرمجيات وأنماط التصميم">Software Architecture &amp; Design Patterns</h3>
-      <p class="sec-sub" data-en="Architectural decisions and design patterns applied to real business problems across enterprise systems, financial applications, and external integrations — each linked to where it shipped."
-       data-ar="قرارات معمارية وأنماط تصميم مطبقة على مشكلات عمل حقيقية في أنظمة مؤسسية وتطبيقات مالية وتكاملات خارجية — وكل منها مرتبط بمكان تنفيذه.">Architectural decisions and design patterns applied to real business problems across enterprise systems, financial applications, and external integrations — each linked to where it shipped.</p>
+      <p class="sec-sub" data-en="Patterns applied in production — each linked to where it shipped."
+       data-ar="أنماط مطبقة في الإنتاج — وكل منها مرتبط بمكان تنفيذه.">Patterns applied in production — each linked to where it shipped.</p>
     
     
     <div class="pattern-grid" id="pattern-grid">
@@ -2671,48 +2665,48 @@ foreach ($users as $user) {
       
       
     <div class="pattern-card"><h4>State Pattern</h4>
-        <p data-en="Encapsulated state-specific behavior to manage complex request lifecycles and enforce explicit approval transitions (PENDING1 → PENDING2 → APPROVED / REJECTED)."
-           data-ar="تغليف سلوك كل حالة لإدارة دورات حياة طلبات معقدة وفرض انتقالات موافقة صريحة (PENDING1 ← PENDING2 ← APPROVED / REJECTED).">Encapsulated state-specific behavior to manage complex request lifecycles and enforce explicit approval transitions (PENDING1 → PENDING2 → APPROVED / REJECTED).</p>
+        <p data-en="State-specific behavior encapsulated; transitions explicit (PENDING1 → PENDING2 → APPROVED / REJECTED)."
+           data-ar="سلوك كل حالة مغلف، والانتقالات صريحة (PENDING1 ← PENDING2 ← APPROVED / REJECTED).">State-specific behavior encapsulated; transitions explicit (PENDING1 → PENDING2 → APPROVED / REJECTED).</p>
         <p class="applied"><span data-en="Applied in:" data-ar="طُبّق في:">Applied in:</span> <a class="rel-link" href="#case-meeting" data-open-details="case-meeting" data-en="Enterprise Meeting Management" data-ar="إدارة الاجتماعات المؤسسية">Enterprise Meeting Management</a></p></div>
 <div class="pattern-card"><h4>Chain of Responsibility</h4>
-        <p data-en="Organized sequential approval processing into independent handlers, making individual responsibilities easier to maintain and extend."
-           data-ar="تنظيم معالجة الموافقة المتسلسلة في معالجات مستقلة، فتصبح المسؤوليات الفردية أسهل في الصيانة والتوسيع.">Organized sequential approval processing into independent handlers, making individual responsibilities easier to maintain and extend.</p>
+        <p data-en="Sequential approvals split into independent handlers — each easy to maintain and extend."
+           data-ar="موافقات متسلسلة مقسمة إلى معالجات مستقلة — كل منها سهل الصيانة والتوسيع.">Sequential approvals split into independent handlers — each easy to maintain and extend.</p>
         <p class="applied"><span data-en="Applied in:" data-ar="طُبّق في:">Applied in:</span> <a class="rel-link" href="#case-meeting" data-open-details="case-meeting" data-en="Enterprise Meeting Management" data-ar="إدارة الاجتماعات المؤسسية">Enterprise Meeting Management</a></p></div>
 <div class="pattern-card"><h4 data-en="Workflow Versioning" data-ar="إصدارات مسار الموافقة">Workflow Versioning</h4>
-        <p data-en="Preserved historical workflow configurations so active requests continue under their original approval rules while new rules roll out."
-           data-ar="الحفاظ على إعدادات المسار التاريخية لتستمر الطلبات النشطة على قواعد موافقتها الأصلية بينما تُطلق قواعد جديدة.">Preserved historical workflow configurations so active requests continue under their original approval rules while new rules roll out.</p>
+        <p data-en="Active requests keep their original rules while new versions roll out."
+           data-ar="الطلبات النشطة تبقى على قواعدها الأصلية بينما تُطلق إصدارات جديدة.">Active requests keep their original rules while new versions roll out.</p>
         <p class="applied"><span data-en="Applied in:" data-ar="طُبّق في:">Applied in:</span> <a class="rel-link" href="#case-massar" data-en="Massar Financing Platform" data-ar="منصّة مسار للتمويل">Massar Financing Platform</a></p></div>
 <div class="pattern-card"><h4>Idempotency</h4>
-        <p data-en="Designed repeat-safe payment confirmation processing to protect order consistency when callbacks are delivered multiple times."
-           data-ar="تصميم معالجة تأكيد دفع آمنة مع التكرار لحماية اتساق الطلب عند تسليم الإشعارات أكثر من مرة.">Designed repeat-safe payment confirmation processing to protect order consistency when callbacks are delivered multiple times.</p>
+        <p data-en="Repeat-safe confirmation processing when callbacks arrive more than once."
+           data-ar="معالجة تأكيد آمنة مع التكرار عند وصول الإشعارات أكثر من مرة.">Repeat-safe confirmation processing when callbacks arrive more than once.</p>
         <p class="applied"><span data-en="Applied in:" data-ar="طُبّق في:">Applied in:</span> <a class="rel-link" href="#case-payment" data-en="Payment Gateway Integrations" data-ar="تكاملات بوابات الدفع">Payment Gateway Integrations</a></p></div>
 <div class="pattern-card"><h4>Service Layer</h4>
-        <p data-en="Separated business operations and external provider logic from controllers to improve maintainability and reduce coupling."
-           data-ar="فصل عمليات العمل ومنطق المزوّدين الخارجيين عن الـ Controllers لتحسين الصيانة وتقليل الارتباط.">Separated business operations and external provider logic from controllers to improve maintainability and reduce coupling.</p>
+        <p data-en="Business and provider logic separated from controllers; less coupling."
+           data-ar="منطق العمل والمزوّدين منفصل عن الـ Controllers؛ ارتباط أقل.">Business and provider logic separated from controllers; less coupling.</p>
         <p class="applied"><span data-en="Applied in:" data-ar="طُبّق في:">Applied in:</span> <a class="rel-link" href="#case-massar" data-en="Massar &amp; enterprise Laravel applications" data-ar="مسار وتطبيقات Laravel المؤسسية">Massar &amp; enterprise Laravel applications</a></p></div>
 <div class="pattern-card"><h4>Pessimistic Locking</h4>
-        <p data-en="Protected concurrent database updates with lockForUpdate inside transactions — approvals and payment state changes can't race each other."
-           data-ar="حماية تحديثات قاعدة البيانات المتزامنة بـ lockForUpdate داخل المعاملات — فلا تتسابق الموافقات وتغييرات حالة الدفع.">Protected concurrent database updates with lockForUpdate inside transactions — approvals and payment state changes can't race each other.</p>
+        <p data-en="lockForUpdate inside transactions, so concurrent updates can't race."
+           data-ar="lockForUpdate داخل المعاملات، فلا تتسابق التحديثات المتزامنة.">lockForUpdate inside transactions, so concurrent updates can't race.</p>
         <p class="applied"><span data-en="Applied in:" data-ar="طُبّق في:">Applied in:</span> <a class="rel-link" href="#case-massar">Massar</a> · <a class="rel-link" href="#case-payment" data-en="Payments" data-ar="المدفوعات">Payments</a></p></div>
 <div class="pattern-card extra"><h4>Dependency Injection</h4>
-        <p data-en="Decoupled application dependencies through Laravel's container, so services, handlers, and integrations stay independently testable."
-           data-ar="فصل اعتماديات التطبيق عبر حاوية Laravel، فتبقى الخدمات والمعالجات والتكاملات قابلة للاختبار باستقلالية.">Decoupled application dependencies through Laravel's container, so services, handlers, and integrations stay independently testable.</p>
+        <p data-en="Laravel's container keeps services and integrations independently testable."
+           data-ar="حاوية Laravel تُبقي الخدمات والتكاملات قابلة للاختبار باستقلالية.">Laravel's container keeps services and integrations independently testable.</p>
         <p class="applied"><span data-en="Applied in:" data-ar="طُبّق في:">Applied in:</span> <a class="rel-link" href="#casestudies" data-en="Laravel applications" data-ar="تطبيقات Laravel">Laravel applications</a></p></div>
 <div class="pattern-card extra"><h4 data-en="Event-driven Architecture" data-ar="المعمارية المدفوعة بالأحداث">Event-driven Architecture</h4>
-        <p data-en="Used application events and broadcasting (Pusher, Laravel Echo, WebSockets) to support real-time communication and asynchronous notifications."
-           data-ar="استخدام أحداث التطبيق والبث (Pusher وLaravel Echo وWebSockets) لدعم التواصل الفوري والإشعارات غير المتزامنة.">Used application events and broadcasting (Pusher, Laravel Echo, WebSockets) to support real-time communication and asynchronous notifications.</p>
+        <p data-en="Events and broadcasting (Pusher, Echo, WebSockets) for real-time updates."
+           data-ar="أحداث وبث (Pusher وEcho وWebSockets) لتحديثات فورية.">Events and broadcasting (Pusher, Echo, WebSockets) for real-time updates.</p>
         <p class="applied"><span data-en="Applied in:" data-ar="طُبّق في:">Applied in:</span> <span data-en="Employee messaging (chat) system" data-ar="نظام رسائل (شات) الموظفين">Employee messaging (chat) system</span></p></div>
 <div class="pattern-card extra"><h4 data-en="Asynchronous Processing" data-ar="المعالجة غير المتزامنة">Asynchronous Processing</h4>
-        <p data-en="Moved background jobs, notifications, and heavy processing onto queues with retries and failed-job handling, monitored with Pulse."
-           data-ar="نقل المهام الخلفية والإشعارات والمعالجة الثقيلة إلى طوابير مع إعادة محاولة ومعالجة للمهام الفاشلة، ومراقبة بـ Pulse.">Moved background jobs, notifications, and heavy processing onto queues with retries and failed-job handling, monitored with Pulse.</p>
+        <p data-en="Queues with retries and failed-job handling, monitored with Pulse."
+           data-ar="طوابير مع إعادة محاولة ومعالجة للمهام الفاشلة، ومراقبة بـ Pulse.">Queues with retries and failed-job handling, monitored with Pulse.</p>
         <p class="applied"><span data-en="Applied in:" data-ar="طُبّق في:">Applied in:</span> <a class="rel-link" href="#case-massar">Massar</a> · Pulse</p></div>
 <div class="pattern-card extra"><h4>Provider Abstraction</h4>
-        <p data-en="Put five payment gateways behind one common internal interface, so checkout logic never depends on a single provider's contract."
-           data-ar="وضع خمس بوابات دفع خلف واجهة داخلية موحدة، فلا يعتمد منطق الشراء على عقد مزوّد واحد.">Put five payment gateways behind one common internal interface, so checkout logic never depends on a single provider's contract.</p>
+        <p data-en="Five gateways behind one internal interface; checkout never depends on a provider contract."
+           data-ar="خمس بوابات خلف واجهة داخلية واحدة؛ فلا يعتمد الشراء على عقد مزوّد.">Five gateways behind one internal interface; checkout never depends on a provider contract.</p>
         <p class="applied"><span data-en="Applied in:" data-ar="طُبّق في:">Applied in:</span> <a class="rel-link" href="#case-payment" data-en="Payment Integrations" data-ar="تكاملات الدفع">Payment Integrations</a></p></div>
 <div class="pattern-card extra"><h4>SOLID Principles</h4>
-        <p data-en="Single-responsibility services, dependency inversion, and small composable classes keep business logic organized, testable, and safe to change."
-           data-ar="خدمات أحادية المسؤولية وعكس الاعتماديات وكلاسات صغيرة قابلة للتركيب تُبقي منطق العمل منظمًا وقابلًا للاختبار وآمنًا عند التغيير.">Single-responsibility services, dependency inversion, and small composable classes keep business logic organized, testable, and safe to change.</p>
+        <p data-en="Single-responsibility services and small composable classes — safe to change."
+           data-ar="خدمات أحادية المسؤولية وكلاسات صغيرة قابلة للتركيب — آمنة عند التغيير.">Single-responsibility services and small composable classes — safe to change.</p>
         <p class="applied"><span data-en="Applied in:" data-ar="طُبّق في:">Applied in:</span> <a class="rel-link" href="#casestudies" data-en="Laravel applications" data-ar="تطبيقات Laravel">Laravel applications</a></p></div>
     </div>
     <button type="button" class="show-more" id="pattern-more" aria-expanded="false" aria-controls="pattern-grid"><span data-en="Show more patterns" data-ar="عرض المزيد من الأنماط">Show more patterns</span></button>
@@ -2720,29 +2714,29 @@ foreach ($users as $user) {
     <span class="alias" id="expertise-testing"></span>
     <div class="tab-panel" role="tabpanel" id="panel-testing" aria-labelledby="tab-testing" tabindex="0">
       <h3 class="panel-title" data-en="Testing &amp; Engineering Quality" data-ar="الاختبارات وجودة الهندسة">Testing &amp; Engineering Quality</h3>
-      <p class="sec-sub" data-en="I use automated testing, code reviews, and integration validation to protect critical business workflows, reduce regressions, and improve confidence in application changes."
-       data-ar="أستخدم الاختبارات الآلية ومراجعة الكود والتحقق من التكاملات لحماية مسارات العمل الحرجة وتقليل التراجعات ورفع الثقة في تعديلات التطبيق.">I use automated testing, code reviews, and integration validation to protect critical business workflows, reduce regressions, and improve confidence in application changes.</p>
+      <p class="sec-sub" data-en="Automated testing and integration validation protect the critical workflows."
+       data-ar="الاختبارات الآلية والتحقق من التكاملات يحميان المسارات الحرجة.">Automated testing and integration validation protect the critical workflows.</p>
     
     
     <div class="test-grid">
       <div class="test-card"><span class="num">01</span><h4 data-en="Unit Testing" data-ar="اختبارات الوحدة">Unit Testing</h4>
-        <p data-en="Testing isolated business rules, service classes, validation logic, and individual components using PHPUnit."
-           data-ar="اختبار قواعد العمل المعزولة والـ Service Classes ومنطق التحقق والمكوّنات الفردية بـ PHPUnit.">Testing isolated business rules, service classes, validation logic, and individual components using PHPUnit.</p></div>
+        <p data-en="Isolated business rules, services, and validation logic — PHPUnit."
+           data-ar="قواعد عمل وخدمات ومنطق تحقق معزولة — بـ PHPUnit.">Isolated business rules, services, and validation logic — PHPUnit.</p></div>
       <div class="test-card"><span class="num">02</span><h4 data-en="Feature Testing" data-ar="اختبارات الميزات">Feature Testing</h4>
-        <p data-en="Validating API endpoints, authentication, authorization, request validation, and application workflows through Laravel feature tests."
-           data-ar="التحقق من الـ API endpoints والمصادقة والتفويض وتحقق الطلبات ومسارات التطبيق عبر اختبارات ميزات Laravel.">Validating API endpoints, authentication, authorization, request validation, and application workflows through Laravel feature tests.</p></div>
+        <p data-en="Endpoints, authentication, authorization, and workflows — Laravel feature tests."
+           data-ar="الـ endpoints والمصادقة والتفويض والمسارات — باختبارات ميزات Laravel.">Endpoints, authentication, authorization, and workflows — Laravel feature tests.</p></div>
       <div class="test-card"><span class="num">03</span><h4 data-en="Database Testing" data-ar="اختبار قاعدة البيانات">Database Testing</h4>
-        <p data-en="Verifying database changes, model relationships, persistence behavior, and transaction outcomes using controlled test environments."
-           data-ar="التحقق من تغييرات قاعدة البيانات وعلاقات النماذج وسلوك الحفظ ونتائج المعاملات في بيئات اختبار مضبوطة.">Verifying database changes, model relationships, persistence behavior, and transaction outcomes using controlled test environments.</p></div>
+        <p data-en="Persistence, relationships, and transaction outcomes in controlled environments."
+           data-ar="الحفظ والعلاقات ونتائج المعاملات في بيئات مضبوطة.">Persistence, relationships, and transaction outcomes in controlled environments.</p></div>
       <div class="test-card"><span class="num">04</span><h4 data-en="Mocking &amp; External Services" data-ar="المحاكاة والخدمات الخارجية">Mocking &amp; External Services</h4>
-        <p data-en="Isolating external dependencies through mocks and HTTP fakes to test application behavior without relying on live third-party services."
-           data-ar="عزل الاعتماديات الخارجية بالمحاكاة والـ HTTP fakes لاختبار سلوك التطبيق دون الاعتماد على خدمات خارجية حية.">Isolating external dependencies through mocks and HTTP fakes to test application behavior without relying on live third-party services.</p></div>
+        <p data-en="Mocks and HTTP fakes instead of live third-party services."
+           data-ar="محاكاة وHTTP fakes بدل الخدمات الخارجية الحية.">Mocks and HTTP fakes instead of live third-party services.</p></div>
       <div class="test-card"><span class="num">05</span><h4 data-en="Continuous Integration" data-ar="التكامل المستمر">Continuous Integration</h4>
-        <p data-en="Running automated checks through CI pipelines to identify regressions and compatibility issues before deployment."
-           data-ar="تشغيل فحوص آلية عبر خطوط CI لاكتشاف التراجعات ومشكلات التوافق قبل النشر.">Running automated checks through CI pipelines to identify regressions and compatibility issues before deployment.</p></div>
+        <p data-en="CI checks catch regressions and compatibility issues before deployment."
+           data-ar="فحوص CI تلتقط التراجعات ومشكلات التوافق قبل النشر.">CI checks catch regressions and compatibility issues before deployment.</p></div>
       <div class="test-card"><span class="num">06</span><h4 data-en="Open-Source Test Suites" data-ar="مجموعات اختبار مفتوحة المصدر">Open-Source Test Suites</h4>
-        <p data-en="Package compatibility across supported Laravel and PHP versions, database integration tests, and regression testing — validated by GitHub Actions CI."
-           data-ar="توافق الحزم عبر إصدارات Laravel وPHP المدعومة، واختبارات تكامل قاعدة البيانات، واختبارات التراجع — يتحقق منها GitHub Actions CI.">Package compatibility across supported Laravel and PHP versions, database integration tests, and regression testing — validated by GitHub Actions CI.</p>
+        <p data-en="Version compatibility and database integration tests — GitHub Actions CI."
+           data-ar="توافق الإصدارات واختبارات تكامل قاعدة البيانات — GitHub Actions CI.">Version compatibility and database integration tests — GitHub Actions CI.</p>
         <p style="margin-top:10px"><a class="rel-link" href="https://github.com/IsmailElbery/laravel-transaction-guard" target="_blank" rel="noopener" data-en="laravel-transaction-guard tests ↗" data-ar="اختبارات laravel-transaction-guard ↗">laravel-transaction-guard tests ↗</a></p></div>
     </div>
 
@@ -2754,34 +2748,34 @@ foreach ($users as $user) {
         <details class="case-acc">
           <summary><span>Massar</span><span class="chev" aria-hidden="true"></span></summary>
           <div class="acc-body"><ul class="scenario-list">
-            <li><span class="mark" aria-hidden="true">✓</span><span><b data-en="Workflow Version Compatibility" data-ar="توافق إصدارات المسار">Workflow Version Compatibility</b><span data-en=" — preserve existing request configurations." data-ar=" — الحفاظ على إعدادات الطلبات القائمة."> — preserve existing request configurations.</span></span></li>
-            <li><span class="mark" aria-hidden="true">✓</span><span><b data-en="Unauthorized Approval" data-ar="موافقة غير مصرّح بها">Unauthorized Approval</b><span data-en=" — prevent unauthorized actions." data-ar=" — منع الإجراءات غير المصرّح بها."> — prevent unauthorized actions.</span></span></li>
-            <li><span class="mark" aria-hidden="true">✓</span><span><b data-en="Invalid State Transition" data-ar="انتقال حالة غير صالح">Invalid State Transition</b><span data-en=" — protect workflow integrity." data-ar=" — حماية سلامة المسار."> — protect workflow integrity.</span></span></li>
-            <li><span class="mark" aria-hidden="true">✓</span><span><b data-en="Concurrent Approval" data-ar="موافقة متزامنة">Concurrent Approval</b><span data-en=" — validate concurrency handling." data-ar=" — التحقق من معالجة التزامن."> — validate concurrency handling.</span></span></li>
-            <li><span class="mark" aria-hidden="true">✓</span><span><b data-en="Transaction Rollback" data-ar="Rollback المعاملة">Transaction Rollback</b><span data-en=" — prevent partial database changes." data-ar=" — منع تغييرات قاعدة البيانات الجزئية."> — prevent partial database changes.</span></span></li>
-            <li><span class="mark" aria-hidden="true">✓</span><span><b data-en="Workflow Configuration" data-ar="تهيئة المسار">Workflow Configuration</b><span data-en=" — validate configurable approval rules." data-ar=" — التحقق من قواعد الموافقة القابلة للتهيئة."> — validate configurable approval rules.</span></span></li>
+            <li><span class="mark" aria-hidden="true">✓</span><span><b data-en="Workflow Version Compatibility" data-ar="توافق إصدارات المسار">Workflow Version Compatibility</b></span></li>
+            <li><span class="mark" aria-hidden="true">✓</span><span><b data-en="Unauthorized Approval" data-ar="موافقة غير مصرّح بها">Unauthorized Approval</b></span></li>
+            <li><span class="mark" aria-hidden="true">✓</span><span><b data-en="Invalid State Transition" data-ar="انتقال حالة غير صالح">Invalid State Transition</b></span></li>
+            <li><span class="mark" aria-hidden="true">✓</span><span><b data-en="Concurrent Approval" data-ar="موافقة متزامنة">Concurrent Approval</b></span></li>
+            <li><span class="mark" aria-hidden="true">✓</span><span><b data-en="Transaction Rollback" data-ar="Rollback المعاملة">Transaction Rollback</b></span></li>
+            <li><span class="mark" aria-hidden="true">✓</span><span><b data-en="Workflow Configuration" data-ar="تهيئة المسار">Workflow Configuration</b></span></li>
           </ul><p><a class="rel-link" href="#case-massar" data-open-details="case-massar" data-en="View the Massar case study →" data-ar="راجع دراسة حالة مسار ←">View the Massar case study →</a></p></div>
         </details>
         <details class="case-acc">
           <summary><span data-en="Payment Gateways" data-ar="بوابات الدفع">Payment Gateways</span><span class="chev" aria-hidden="true"></span></summary>
           <div class="acc-body"><ul class="scenario-list">
-            <li><span class="mark" aria-hidden="true">✓</span><span><b data-en="Duplicate Webhook" data-ar="Webhook مكرر">Duplicate Webhook</b><span data-en=" — prevent repeated processing." data-ar=" — منع المعالجة المتكررة."> — prevent repeated processing.</span></span></li>
-            <li><span class="mark" aria-hidden="true">✓</span><span><b data-en="Successful Payment" data-ar="دفع ناجح">Successful Payment</b><span data-en=" — validate correct order updates." data-ar=" — التحقق من تحديث الطلب الصحيح."> — validate correct order updates.</span></span></li>
-            <li><span class="mark" aria-hidden="true">✓</span><span><b data-en="Failed Payment" data-ar="دفع فاشل">Failed Payment</b><span data-en=" — preserve consistent order status." data-ar=" — الحفاظ على حالة طلب متسقة."> — preserve consistent order status.</span></span></li>
-            <li><span class="mark" aria-hidden="true">✓</span><span><b data-en="Invalid Confirmation" data-ar="تأكيد غير صالح">Invalid Confirmation</b><span data-en=" — reject invalid payment data." data-ar=" — رفض بيانات دفع غير صالحة."> — reject invalid payment data.</span></span></li>
-            <li><span class="mark" aria-hidden="true">✓</span><span><b data-en="Gateway Timeout" data-ar="Timeout البوابة">Gateway Timeout</b><span data-en=" — validate failure handling." data-ar=" — التحقق من معالجة الفشل."> — validate failure handling.</span></span></li>
-            <li><span class="mark" aria-hidden="true">✓</span><span><b data-en="Concurrent Callbacks" data-ar="Callbacks متزامنة">Concurrent Callbacks</b><span data-en=" — validate transactional safeguards." data-ar=" — التحقق من حماية المعاملات."> — validate transactional safeguards.</span></span></li>
+            <li><span class="mark" aria-hidden="true">✓</span><span><b data-en="Duplicate Webhook" data-ar="Webhook مكرر">Duplicate Webhook</b></span></li>
+            <li><span class="mark" aria-hidden="true">✓</span><span><b data-en="Successful Payment" data-ar="دفع ناجح">Successful Payment</b></span></li>
+            <li><span class="mark" aria-hidden="true">✓</span><span><b data-en="Failed Payment" data-ar="دفع فاشل">Failed Payment</b></span></li>
+            <li><span class="mark" aria-hidden="true">✓</span><span><b data-en="Invalid Confirmation" data-ar="تأكيد غير صالح">Invalid Confirmation</b></span></li>
+            <li><span class="mark" aria-hidden="true">✓</span><span><b data-en="Gateway Timeout" data-ar="Timeout البوابة">Gateway Timeout</b></span></li>
+            <li><span class="mark" aria-hidden="true">✓</span><span><b data-en="Concurrent Callbacks" data-ar="Callbacks متزامنة">Concurrent Callbacks</b></span></li>
           </ul><p><a class="rel-link" href="#case-payment" data-open-details="case-payment" data-en="View the payment case study →" data-ar="راجع دراسة حالة الدفع ←">View the payment case study →</a></p></div>
         </details>
         <details class="case-acc">
           <summary><span data-en="Meeting Management" data-ar="إدارة الاجتماعات">Meeting Management</span><span class="chev" aria-hidden="true"></span></summary>
           <div class="acc-body"><ul class="scenario-list">
-            <li><span class="mark" aria-hidden="true">✓</span><span><b data-en="First-Level Approval" data-ar="موافقة المستوى الأول">First-Level Approval</b><span data-en=" — validate approval progression." data-ar=" — التحقق من تقدّم الموافقة."> — validate approval progression.</span></span></li>
-            <li><span class="mark" aria-hidden="true">✓</span><span><b data-en="Final Approval" data-ar="الموافقة النهائية">Final Approval</b><span data-en=" — validate completion." data-ar=" — التحقق من الإتمام."> — validate completion.</span></span></li>
-            <li><span class="mark" aria-hidden="true">✓</span><span><b data-en="Unauthorized Approval" data-ar="موافقة غير مصرّح بها">Unauthorized Approval</b><span data-en=" — enforce access control." data-ar=" — فرض التحكم بالوصول."> — enforce access control.</span></span></li>
-            <li><span class="mark" aria-hidden="true">✓</span><span><b data-en="Rejected Request" data-ar="طلب مرفوض">Rejected Request</b><span data-en=" — prevent invalid continuation." data-ar=" — منع الاستمرار غير الصالح."> — prevent invalid continuation.</span></span></li>
-            <li><span class="mark" aria-hidden="true">✓</span><span><b data-en="LDAP Authentication Failure" data-ar="فشل مصادقة LDAP">LDAP Authentication Failure</b><span data-en=" — validate authentication handling." data-ar=" — التحقق من معالجة المصادقة."> — validate authentication handling.</span></span></li>
-            <li><span class="mark" aria-hidden="true">✓</span><span><b data-en="Exchange Service Failure" data-ar="فشل خدمة Exchange">Exchange Service Failure</b><span data-en=" — validate integration behavior." data-ar=" — التحقق من سلوك التكامل."> — validate integration behavior.</span></span></li>
+            <li><span class="mark" aria-hidden="true">✓</span><span><b data-en="First-Level Approval" data-ar="موافقة المستوى الأول">First-Level Approval</b></span></li>
+            <li><span class="mark" aria-hidden="true">✓</span><span><b data-en="Final Approval" data-ar="الموافقة النهائية">Final Approval</b></span></li>
+            <li><span class="mark" aria-hidden="true">✓</span><span><b data-en="Unauthorized Approval" data-ar="موافقة غير مصرّح بها">Unauthorized Approval</b></span></li>
+            <li><span class="mark" aria-hidden="true">✓</span><span><b data-en="Rejected Request" data-ar="طلب مرفوض">Rejected Request</b></span></li>
+            <li><span class="mark" aria-hidden="true">✓</span><span><b data-en="LDAP Authentication Failure" data-ar="فشل مصادقة LDAP">LDAP Authentication Failure</b></span></li>
+            <li><span class="mark" aria-hidden="true">✓</span><span><b data-en="Exchange Service Failure" data-ar="فشل خدمة Exchange">Exchange Service Failure</b></span></li>
           </ul><p><a class="rel-link" href="#case-meeting" data-open-details="case-meeting" data-en="View the meeting case study →" data-ar="راجع دراسة حالة الاجتماعات ←">View the meeting case study →</a></p></div>
         </details>
         <details class="case-acc">
@@ -2804,8 +2798,8 @@ foreach ($users as $user) {
     <span class="alias" id="expertise-practices"></span>
     <div class="tab-panel" role="tabpanel" id="panel-practices" aria-labelledby="tab-practices" tabindex="0">
       <h3 class="panel-title" data-en="Engineering Practices" data-ar="الممارسات الهندسية">Engineering Practices</h3>
-      <p class="sec-sub" data-en="How I approach reliability, maintainability, performance, and software quality throughout the application lifecycle."
-       data-ar="كيف أتعامل مع الموثوقية وقابلية الصيانة والأداء وجودة البرمجيات عبر دورة حياة التطبيق.">How I approach reliability, maintainability, performance, and software quality throughout the application lifecycle.</p>
+      <p class="sec-sub" data-en="Reliability, maintainability, performance, and quality across the lifecycle."
+       data-ar="الموثوقية وقابلية الصيانة والأداء والجودة عبر دورة الحياة.">Reliability, maintainability, performance, and quality across the lifecycle.</p>
     
     
     <div class="practice-grid practice-6" style="margin-top:0">
@@ -2818,23 +2812,23 @@ foreach ($users as $user) {
       
       
     <div class="item"><span class="num">01</span><h4 data-en="Clean Code &amp; Maintainability" data-ar="كود نظيف وقابلية صيانة">Clean Code &amp; Maintainability</h4>
-        <p data-en="SOLID principles, separation of concerns, dependency injection, and reusable service classes keep business logic organized and maintainable."
-           data-ar="مبادئ SOLID وفصل المسؤوليات وحقن الاعتماديات وService Classes قابلة لإعادة الاستخدام تُبقي منطق العمل منظمًا وقابلًا للصيانة.">SOLID principles, separation of concerns, dependency injection, and reusable service classes keep business logic organized and maintainable.</p></div>
+        <p data-en="SOLID, separation of concerns, and reusable service classes."
+           data-ar="SOLID وفصل المسؤوليات وService Classes قابلة لإعادة الاستخدام.">SOLID, separation of concerns, and reusable service classes.</p></div>
 <div class="item"><span class="num">02</span><h4 data-en="Security &amp; Access Control" data-ar="الأمان والتحكم بالوصول">Security &amp; Access Control</h4>
-        <p data-en="Authentication, role-based permissions, server-side validation, and authorization policies protect application resources and business operations."
-           data-ar="المصادقة والأذونات المبنية على الأدوار والتحقق في الخادم وسياسات التفويض تحمي موارد التطبيق وعمليات العمل.">Authentication, role-based permissions, server-side validation, and authorization policies protect application resources and business operations.</p></div>
+        <p data-en="Authentication, role-based permissions, server-side validation, policies."
+           data-ar="مصادقة وأذونات مبنية على الأدوار وتحقق في الخادم وسياسات تفويض.">Authentication, role-based permissions, server-side validation, policies.</p></div>
 <div class="item"><span class="num">03</span><h4 data-en="Reliability &amp; Error Handling" data-ar="الموثوقية ومعالجة الأخطاء">Reliability &amp; Error Handling</h4>
-        <p data-en="Critical operations designed around transaction boundaries, idempotent processing, exception handling, and controlled failure recovery — see the <a href='#case-payment'>payment case study</a>."
-           data-ar="عمليات حرجة مصممة حول حدود المعاملات والمعالجة الـ idempotent ومعالجة الاستثناءات والاسترداد المضبوط من الفشل — راجع <a href='#case-payment'>دراسة حالة الدفع</a>.">Critical operations designed around transaction boundaries, idempotent processing, exception handling, and controlled failure recovery — see the <a href="#case-payment">payment case study</a>.</p></div>
+        <p data-en="Transaction boundaries, idempotent processing, controlled failure recovery — see the <a href='#case-payment'>payment case study</a>."
+           data-ar="حدود معاملات ومعالجة idempotent واسترداد مضبوط من الفشل — راجع <a href='#case-payment'>دراسة حالة الدفع</a>.">Transaction boundaries, idempotent processing, controlled failure recovery — see the <a href="#case-payment">payment case study</a>.</p></div>
 <div class="item"><span class="num">04</span><h4 data-en="Performance Optimization" data-ar="تحسين الأداء">Performance Optimization</h4>
-        <p data-en="Bottlenecks identified through profiling, then indexing, query optimization, eager loading, caching, and background processing — the work behind the <a href='#ach-performance'>~30% API improvement</a>."
-           data-ar="نقاط اختناق تُحدد بتحليل الأداء، ثم فهرسة وتحسين استعلامات وeager loading وتخزين مؤقت ومعالجة خلفية — وهو العمل خلف <a href='#ach-performance'>تحسين الـ APIs بنحو 30%</a>.">Bottlenecks identified through profiling, then indexing, query optimization, eager loading, caching, and background processing — the work behind the <a href="#ach-performance">~30% API improvement</a>.</p></div>
+        <p data-en="Profiling first, then indexing, eager loading, and caching — behind the <a href='#ach-performance'>~30% API improvement</a>."
+           data-ar="تحليل الأداء أولًا، ثم فهرسة وeager loading وتخزين مؤقت — خلف <a href='#ach-performance'>تحسين الـ APIs بنحو 30%</a>.">Profiling first, then indexing, eager loading, and caching — behind the <a href="#ach-performance">~30% API improvement</a>.</p></div>
 <div class="item"><span class="num">05</span><h4 data-en="API Design" data-ar="تصميم الـ APIs">API Design</h4>
-        <p data-en="Consistent REST APIs with structured responses, request validation, pagination, authentication, and predictable error handling."
-           data-ar="واجهات REST متسقة باستجابات منظمة وتحقق من الطلبات وpagination ومصادقة ومعالجة أخطاء متوقعة.">Consistent REST APIs with structured responses, request validation, pagination, authentication, and predictable error handling.</p></div>
+        <p data-en="Structured responses, validation, pagination, predictable errors."
+           data-ar="استجابات منظمة وتحقق وpagination وأخطاء متوقعة.">Structured responses, validation, pagination, predictable errors.</p></div>
 <div class="item"><span class="num">06</span><h4 data-en="Technical Collaboration" data-ar="التعاون التقني">Technical Collaboration</h4>
-        <p data-en="Working with frontend developers, mobile engineers, QA teams, and stakeholders to translate business requirements into maintainable technical solutions."
-           data-ar="العمل مع مطوّري الواجهات ومهندسي الموبايل وفرق الجودة وأصحاب المصلحة لترجمة متطلبات العمل إلى حلول تقنية قابلة للصيانة.">Working with frontend developers, mobile engineers, QA teams, and stakeholders to translate business requirements into maintainable technical solutions.</p></div>
+        <p data-en="With frontend, mobile, and QA teams — requirements into maintainable solutions."
+           data-ar="مع فرق الواجهات والموبايل والجودة — المتطلبات إلى حلول قابلة للصيانة.">With frontend, mobile, and QA teams — requirements into maintainable solutions.</p></div>
     </div>
     </div>
     <span class="alias" id="expertise-devops"></span>
@@ -4261,23 +4255,6 @@ foreach ($users as $user) {
       .observe(modal, { attributes:true, attributeFilter:["hidden"] });
   }
   function fmtNum(n){ return Number(n).toLocaleString(lang === "ar" ? "ar-EG" : "en-US"); }
-  function animateCount(el, target, prefix, suffix, dur){
-    var span = el.querySelector("span") || el;
-    function render(v){
-      span.innerHTML = '<span dir="ltr">' + (prefix ? "<em>" + prefix + "</em>" : "") +
-        fmtNum(Math.round(v)) + (suffix ? "<em>" + suffix + "</em>" : "") + "</span>";
-    }
-    if (!motionOK()){ render(target); return; }
-    var start = null, duration = dur || 1300;
-    function frame(ts){
-      if (start === null) start = ts;
-      var p = Math.min(1, (ts - start) / duration);
-      var eased = 1 - Math.pow(1 - p, 3);
-      render(target * eased);
-      if (p < 1) requestAnimationFrame(frame); else render(target);
-    }
-    requestAnimationFrame(frame);
-  }
 
   /* ---- hero PHP code typing (line by line, <=2s, no layout shift) ---- */
   (function typeCode(){
@@ -4310,27 +4287,54 @@ foreach ($users as $user) {
     });
   })();
 
-  /* ---- animated counters (once, ease-out, final value for AT) ---- */
+  /* ---- hero metrics: count up once on reveal; the aria-label always
+     carries the final value, and reduced motion shows it immediately ---- */
   var counterEls = Array.prototype.slice.call(document.querySelectorAll(".metric b[data-count]"));
   var countersDone = false;
-  function runCounters(){
-    if (countersDone) return; countersDone = true;
-    counterEls.forEach(function(el){
-      animateCount(el, +el.getAttribute("data-count"),
-        el.getAttribute("data-prefix") || "", el.getAttribute("data-suffix") || "", 1300);
-    });
+  var countersAnim = 0;
+  function counterTarget(el){
+    return el.id === "hero-proj-count" ? PROJECTS.length : +el.getAttribute("data-count");
+  }
+  function renderCounterValue(el, value){
+    var span = el.querySelector("span");
+    if (span) span.innerHTML = '<span dir="ltr">' +
+      (el.getAttribute("data-prefix") ? "<em>" + el.getAttribute("data-prefix") + "</em>" : "") +
+      fmtNum(value) +
+      (el.getAttribute("data-suffix") ? "<em>" + el.getAttribute("data-suffix") + "</em>" : "") + "</span>";
   }
   function renderCountersFinal(){
+    countersAnim++; /* cancel any in-flight count-up */
     counterEls.forEach(function(el){
-      var target = el.id === "hero-proj-count" ? PROJECTS.length : +el.getAttribute("data-count");
+      var target = counterTarget(el);
       el.setAttribute("data-count", target);
       el.setAttribute("aria-label", (el.getAttribute("data-prefix") || "") + fmtNum(target) + (el.getAttribute("data-suffix") || ""));
-      var span = el.querySelector("span");
-      if (span) span.innerHTML = '<span dir="ltr">' +
-        (el.getAttribute("data-prefix") ? "<em>" + el.getAttribute("data-prefix") + "</em>" : "") +
-        fmtNum(target) +
-        (el.getAttribute("data-suffix") ? "<em>" + el.getAttribute("data-suffix") + "</em>" : "") + "</span>";
+      renderCounterValue(el, target);
     });
+  }
+  function runCounters(){
+    if (countersDone) return; countersDone = true;
+    if (!motionOK()){ renderCountersFinal(); return; }
+    var anim = ++countersAnim;
+    var targets = counterEls.map(function(el){
+      var target = counterTarget(el);
+      el.setAttribute("data-count", target);
+      el.setAttribute("aria-label", (el.getAttribute("data-prefix") || "") + fmtNum(target) + (el.getAttribute("data-suffix") || ""));
+      renderCounterValue(el, 0);
+      return target;
+    });
+    var duration = 1500, start = null;
+    function frame(now){
+      if (anim !== countersAnim) return;
+      if (start === null) start = now;
+      var t = Math.min((now - start) / duration, 1);
+      var eased = 1 - Math.pow(1 - t, 3);
+      counterEls.forEach(function(el, i){
+        renderCounterValue(el, Math.round(targets[i] * eased));
+      });
+      if (t < 1) requestAnimationFrame(frame);
+      else renderCountersFinal();
+    }
+    requestAnimationFrame(frame);
   }
 
   /* ---- scroll reveal (once) + diagram triggers ---- */
@@ -4408,36 +4412,31 @@ foreach ($users as $user) {
     r.fa.style.width = "0%"; r.fb.style.width = "0%";
     r.check.classList.remove("show");
     r.status.textContent = "";
+    /* labels keep their final indexed values during the race; only the
+       bars move, so no frame ever shows a wrong figure */
+    r.vb.textContent = fmtNum(100); r.va.textContent = fmtNum(70);
+    r.imp.textContent = "~" + fmtNum(30) + "%";
     document.querySelectorAll("#api-race .race-tags span").forEach(function(t){ t.classList.remove("on"); });
-    var start = null, BEFORE = 2000, AFTER = 1400, impStart = null;
+    var start = null, BEFORE = 2000, AFTER = 1400;
     function frame(ts){
       if (start === null) start = ts;
       var t = ts - start;
       var pb = Math.min(1, t / BEFORE), pa = Math.min(1, t / AFTER);
       r.fb.style.width = (pb * 100) + "%"; r.kb.style.left = (pb * 100) + "%";
       r.fa.style.width = (pa * 100) + "%"; r.ka.style.left = (pa * 100) + "%";
-      r.vb.textContent = fmtNum(Math.round(pb * 100));
-      r.va.textContent = fmtNum(Math.round(pa * 70));
       if (pa >= 1) r.check.classList.add("show");
       if (pb >= 1){
-        if (impStart === null) impStart = ts;
-        var pi = Math.min(1, (ts - impStart) / 600);
-        r.imp.textContent = "~" + fmtNum(Math.round(pi * 30)) + "%";
-        if (pi >= 1){
-          raceRunning = false; raceRaf = null;
-          if (raceBox){ raceBox.classList.remove("running"); raceBox.classList.add("proportional"); }
-          r.fa.style.width = "70%"; r.ka.style.left = "70%";
-          if (replay) replay.disabled = false;
-          document.querySelectorAll("#api-race .race-tags span").forEach(function(tag, i){
-            p5Later(function(){ tag.classList.add("on"); }, i * 110);
-          });
-          r.status.textContent = lang === "ar"
-            ? "النتيجة: قبل 100، بعد 70 — انخفاض نسبي بنحو 30٪."
-            : "Result: before 100, after 70 — about 30% lower relative response time.";
-          return;
-        }
-      } else {
-        r.imp.textContent = "~" + fmtNum(0) + "%";
+        raceRunning = false; raceRaf = null;
+        if (raceBox){ raceBox.classList.remove("running"); raceBox.classList.add("proportional"); }
+        r.fa.style.width = "70%"; r.ka.style.left = "70%";
+        if (replay) replay.disabled = false;
+        document.querySelectorAll("#api-race .race-tags span").forEach(function(tag, i){
+          p5Later(function(){ tag.classList.add("on"); }, i * 110);
+        });
+        r.status.textContent = lang === "ar"
+          ? "النتيجة: قبل 100، بعد 70 — انخفاض نسبي بنحو 30٪."
+          : "Result: before 100, after 70 — about 30% lower relative response time.";
+        return;
       }
       raceRaf = requestAnimationFrame(frame);
     }
@@ -4475,18 +4474,7 @@ foreach ($users as $user) {
       var dots = card.querySelectorAll(".dotgrid i");
       dots.forEach(function(d, i){ d.style.animationDelay = (i * 45) + "ms"; });
       var big = card.querySelector(".hajj-count");
-      if (big && motionOK()){
-        big.textContent = fmtNum(0);
-        p5Later(function(){
-        var start = null;
-        (function frame(ts){
-          if (start === null) start = ts;
-          var p = Math.min(1, (ts - start) / 1500);
-          big.textContent = fmtNum(Math.round(5000 * (1 - Math.pow(1 - p, 3))));
-          if (p < 1) requestAnimationFrame(frame);
-        })(performance.now());
-        }, 950);
-      } else if (big) big.textContent = fmtNum(5000);
+      if (big) big.textContent = fmtNum(5000); /* final value, never counted up */
       p5Later(function(){ card.classList.add("played"); }, 1010);
     }
     if (id === "ach-payment"){
@@ -4920,9 +4908,9 @@ foreach ($users as $user) {
   renderStatsUpdated();
 
   /* ================= Phase 6: final polish ================= */
-  /* achievement secondary details (tech chips + related link) expandable */
+  /* achievement secondary details (tech chips / notes) expandable; related link stays visible */
   Array.prototype.forEach.call(document.querySelectorAll(".ach"), function(card){
-    var extras = card.querySelectorAll(".ach-note, .ach-tech, .ach-rel");
+    var extras = card.querySelectorAll(".ach-note, .ach-tech");
     if (!extras.length || card.querySelector(".ach-more")) return;
     var det = document.createElement("details");
     det.className = "ach-more";
