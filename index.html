@@ -893,6 +893,212 @@ html[dir="rtl"] .proj-modal h3{text-align:right}
 .proj-modal .feat-links{margin-top:20px}
 @media print{.stats-bar,.code-tabbar,.sim-controls,.sk-gallery-controls{display:none!important}html.js .os-panel[hidden]{display:block!important}}
 
+/* ===== Phase 5: animations & interactive visualizations ===== */
+:root{
+  --motion-fast:150ms; --motion-normal:250ms; --motion-medium:400ms; --motion-slow:600ms;
+  --ease-standard:cubic-bezier(.4,0,.2,1); --ease-out:cubic-bezier(.16,1,.3,1);
+  --hover-lift:-4px; --reveal-distance:16px; --warn:#d97706;
+}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+:focus-visible{outline:2px solid var(--php);outline-offset:2px}
+/* scroll reveal (class added by JS only, so no-JS stays fully readable) */
+@keyframes revealUp{from{opacity:0;transform:translateY(var(--reveal-distance))}to{opacity:1;transform:none}}
+html.js .reveal.in{animation:revealUp var(--motion-slow) var(--ease-out) both;animation-delay:var(--rd,0ms)}
+/* hero entrance */
+@keyframes heroUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes heroFade{from{opacity:0}to{opacity:1}}
+html.js .hero-anim{animation:heroUp var(--motion-slow) var(--ease-out) both;animation-delay:var(--d,0ms)}
+html.js .hero-anim-fade{animation:heroFade var(--motion-slow) var(--ease-out) both;animation-delay:var(--d,0ms)}
+.hero-badges span{transition:border-color var(--motion-fast) ease,color var(--motion-fast) ease}
+.hero-badges span:hover{border-color:var(--php)}
+/* PHP code typing: lines occupy their final space from the start */
+.codecard pre .cl{display:block;min-height:1.6em}
+html.js .codecard pre .cl{opacity:0}
+html.js .codecard pre .cl.on{opacity:1;transition:opacity 120ms ease}
+.typing-cursor{display:inline-block;width:8px;height:1em;margin-inline-start:3px;vertical-align:-2px;background:var(--accent);animation:cursorBlink .7s steps(1) infinite}
+@keyframes cursorBlink{50%{opacity:0}}
+/* micro-interactions */
+.btn,button{transition:background-color var(--motion-fast) ease,border-color var(--motion-fast) ease,color var(--motion-fast) ease,transform var(--motion-fast) ease,box-shadow var(--motion-normal) ease}
+.btn:active,button:active{transform:scale(.98)}
+.btn .arr,.case-explore span[aria-hidden]{transition:transform var(--motion-normal) var(--ease-out)}
+@media(hover:hover){
+  .ach,.case,.proj,.pattern-card,.stack,.test-card,.fe-card,.practice .item{
+    transition:transform var(--motion-normal) var(--ease-standard),box-shadow var(--motion-normal) ease,border-color var(--motion-normal) ease}
+  .ach:hover,.case:hover,.proj:hover,.pattern-card:hover,.stack:hover,.test-card:hover,.fe-card:hover,.practice .item:hover{
+    transform:translateY(var(--hover-lift));box-shadow:var(--shadow);border-color:color-mix(in srgb,var(--php) 45%,var(--line))}
+  .btn:hover .arr,.case-explore:hover span[aria-hidden]{transform:translateX(3px)}
+  html[dir="rtl"] .btn:hover .arr,html[dir="rtl"] .case-explore:hover span[aria-hidden]{transform:translateX(-3px)}
+  .tech-chips span,.stack li,.feat-tags span,.gw-chips span{transition:border-color var(--motion-fast) ease,color var(--motion-fast) ease}
+  .tech-chips span:hover,.stack li:hover{border-color:var(--php);color:var(--accent-ink)}
+}
+nav a{position:relative;transition:color var(--motion-fast) ease,background-color var(--motion-fast) ease}
+nav a::after{content:"";position:absolute;inset-inline:12px;bottom:4px;height:2px;border-radius:2px;background:var(--accent);transform:scaleX(0);transition:transform var(--motion-normal) var(--ease-out)}
+nav a.active::after{transform:scaleX(1)}
+.tab-btn{transition:color var(--motion-fast) ease,background-color var(--motion-fast) ease}
+.tab-btn[aria-selected="true"]::after{transition:transform var(--motion-normal) var(--ease-out)}
+.tab-panel,.os-panel{animation-duration:280ms}
+@keyframes modalIn{from{opacity:0}to{opacity:1}}
+@keyframes modalPanelIn{from{opacity:0;transform:scale(.98) translateY(8px)}to{opacity:1;transform:none}}
+.modal-overlay:not([hidden]){animation:modalIn var(--motion-normal) ease both}
+.modal-overlay:not([hidden]) .modal-panel{animation:modalPanelIn 320ms var(--ease-out) both}
+#back-top{transition:opacity var(--motion-normal) ease,transform var(--motion-normal) var(--ease-out),color var(--motion-fast) ease,border-color var(--motion-fast) ease}
+.copy-ok{color:var(--ok)!important;border-color:var(--ok)!important}
+.copy-fail{color:var(--accent-ink)!important;border-color:var(--accent)!important}
+/* replay / diagram controls */
+.replay-btn{font:inherit;font-weight:600;font-size:.8rem;padding:6px 12px;min-height:34px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--php);cursor:pointer;flex:none}
+.replay-btn:hover{border-color:var(--php)}
+.chart-head .replay-btn{margin-inline-start:auto}
+.diagram-tools{display:flex;justify-content:flex-end;margin-top:10px}
+.node-active{outline:2px solid var(--php);outline-offset:2px;transition:outline-color var(--motion-normal) ease}
+svg .node-active{outline:none;stroke:var(--php)!important;stroke-width:3}
+.flow-play .d-line{stroke-dasharray:6 6;animation:dashFlow .9s linear 3}
+@keyframes dashFlow{to{stroke-dashoffset:-24}}
+.flow-play .funnel-arrow{animation:arrowPulse .6s ease 3}
+@keyframes arrowPulse{50%{transform:translateY(3px);color:var(--ok)}}
+.tg-flow{animation:none}
+.flow-play .tg-flow{animation:tgFlow 1.1s linear 3}
+.sk-arch .node{transition:border-color var(--motion-normal) ease,background-color var(--motion-normal) ease}
+.sk-arch .node.node-active{border-color:#e3c888;background:rgba(201,162,39,.22);outline:none}
+/* API race */
+.api-race{display:grid;gap:14px}
+.race-lane{display:grid;grid-template-columns:52px 1fr 44px;gap:10px;align-items:center}
+.race-lane .rl{font-size:.86rem;font-weight:700;color:var(--muted)}
+.race-lane .rv{font-family:"IBM Plex Mono",monospace;font-size:.95rem;font-weight:700;text-align:end}
+.race-track{position:relative;height:20px;border-radius:7px;background:var(--surface2);overflow:visible;direction:ltr}
+.race-track::after{content:"";position:absolute;top:-4px;bottom:-4px;right:0;width:3px;border-radius:2px;background:var(--muted)}
+.race-fill{position:absolute;inset:0 auto 0 0;width:100%;border-radius:7px}
+.race-fill.before{background:repeating-linear-gradient(45deg,var(--warn) 0 7px,color-mix(in srgb,var(--warn) 55%,transparent) 7px 14px)}
+.race-fill.after{background:var(--ok)}
+.race-knob{position:absolute;top:50%;left:100%;width:16px;height:16px;border-radius:50%;background:var(--surface);border:3px solid var(--warn);transform:translate(-50%,-50%);z-index:1}
+.race-lane.after .race-knob{border-color:var(--ok)}
+.race-check{position:absolute;top:50%;right:-4px;transform:translate(50%,-50%) scale(0);width:24px;height:24px;border-radius:50%;background:var(--fill-ok);color:var(--on-ok);font-size:.85rem;font-weight:800;display:flex;align-items:center;justify-content:center;z-index:2;transition:transform var(--motion-medium) var(--ease-out)}
+.race-check.show{transform:translate(50%,-50%) scale(1)}
+.race-tags{display:flex;flex-wrap:wrap;gap:5px;margin-top:7px}
+.race-tags span{font-size:.74rem;font-weight:600;border:1px solid var(--line);border-radius:999px;padding:2px 9px;color:var(--muted);background:var(--surface);opacity:1;transition:opacity var(--motion-medium) ease,transform var(--motion-medium) var(--ease-out)}
+html.js .api-race.running .race-tags span{opacity:0;transform:translateY(5px)}
+html.js .api-race.running .race-tags span.on{opacity:1;transform:none}
+.race-result{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin-top:4px}
+.race-result b{font-size:1.35rem;color:var(--ok);letter-spacing:-.01em}
+.race-controls{display:flex;flex-wrap:wrap;gap:9px;align-items:center;margin-top:12px}
+.race-controls .rel-link{font-size:.9rem}
+/* achievement diagram animation states */
+@keyframes dotIn{from{opacity:0;transform:scale(.4)}to{opacity:.85;transform:none}}
+html.js .ach-anim.played .dotgrid i{animation:dotIn var(--motion-medium) var(--ease-out) both}
+.hajj-check{color:var(--ok);font-weight:800;transition:opacity var(--motion-medium) ease}
+.ach-anim.playing .hajj-check{opacity:0}
+.flow-wrap{position:relative}
+.req-dot{position:absolute;top:-7px;inset-inline-start:4%;width:15px;height:15px;border-radius:50%;background:var(--warn);border:3px solid var(--surface);box-shadow:0 0 0 2px var(--warn);z-index:2;transition:inset-inline-start 1.8s var(--ease-standard),background-color var(--motion-normal) ease,box-shadow var(--motion-normal) ease}
+.req-dot.done{background:var(--ok);box-shadow:0 0 0 2px var(--ok)}
+.req-dot.rejected{background:var(--accent);box-shadow:0 0 0 2px var(--accent)}
+.flow .step{transition:border-color var(--motion-normal) ease,background-color var(--motion-normal) ease}
+.flow .step.current{border-color:var(--warn);background:color-mix(in srgb,var(--warn) 13%,var(--surface))}
+.flow .step.rejected{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 9%,var(--surface));color:var(--accent-ink)}
+.wf-outcome{display:inline-flex;gap:6px;margin-inline-start:auto}
+.wf-outcome button{font:inherit;font-weight:600;font-size:.8rem;padding:6px 12px;min-height:34px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--muted);cursor:pointer}
+.wf-outcome button[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.audit-note{font-size:.85rem;color:var(--muted);margin:10px 0 0;transition:opacity var(--motion-medium) ease}
+.ach-anim.playing .audit-note{opacity:0}
+.packet{position:absolute;top:50%;inset-inline-start:0;width:11px;height:11px;border-radius:50%;background:var(--php);transform:translate(-50%,-50%);opacity:0;z-index:2;pointer-events:none}
+@keyframes chipIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+html.js .ach-anim.played .gw-chips span{animation:chipIn var(--motion-medium) var(--ease-out) both}
+.hub .node .svc-check{color:var(--ok);font-weight:800;transition:opacity var(--motion-medium) ease}
+.ach-anim.playing .hub .node:not(.on) .svc-check{opacity:0}
+.legacy-code{direction:ltr;text-align:left;background:var(--code-bg);color:var(--code-ink);border-radius:11px;padding:13px 15px;font-family:"IBM Plex Mono",monospace;font-size:.7rem;line-height:1.7;overflow-x:auto;margin:0}
+.legacy-code .line-bad{display:block;background:rgba(232,38,26,.22);border-inline-start:3px solid #ff4438;padding-inline-start:8px;margin-inline-start:-11px}
+.legacy-code .line-good{display:block;background:rgba(62,201,167,.16);border-inline-start:3px solid #3ec9a7;padding-inline-start:8px;margin-inline-start:-11px}
+.legacy-benefits{display:flex;flex-wrap:wrap;gap:6px;margin-top:11px}
+.legacy-benefits span{font-size:.78rem;font-weight:600;border:1px solid color-mix(in srgb,var(--ok) 50%,var(--line));color:var(--ok);border-radius:999px;padding:3px 10px;background:var(--surface)}
+/* experience timeline */
+html.js .job{position:relative;padding-inline-start:30px}
+html.js .job::before{content:"";position:absolute;inset-inline-start:7px;top:8px;bottom:8px;width:2px;border-radius:2px;background:var(--line);transform-origin:top}
+@keyframes lineGrow{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+html.js .job.in::before{animation:lineGrow var(--motion-slow) var(--ease-out) both}
+html.js .job::after{content:"";position:absolute;inset-inline-start:0;top:26px;width:16px;height:16px;border-radius:50%;background:var(--surface);border:3px solid var(--php)}
+@keyframes nodePop{from{transform:scale(0)}to{transform:scale(1)}}
+html.js .job.in::after{animation:nodePop var(--motion-medium) var(--ease-out) both}
+html.js .job.current::after{border-color:var(--ok);background:var(--fill-ok);box-shadow:0 0 0 5px color-mix(in srgb,var(--ok) 18%,transparent)}
+.current-badge{display:inline-block;margin-top:7px;font-size:.74rem;font-weight:700;color:var(--ok);border:1px solid color-mix(in srgb,var(--ok) 55%,var(--line));border-radius:999px;padding:2px 10px;background:color-mix(in srgb,var(--ok) 9%,var(--surface))}
+@keyframes badgeIn{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}
+html.js .job.in .tech-chips span{animation:badgeIn var(--motion-medium) var(--ease-out) both}
+html.js .job.in .tech-chips span:nth-child(2){animation-delay:50ms}
+html.js .job.in .tech-chips span:nth-child(3){animation-delay:100ms}
+html.js .job.in .tech-chips span:nth-child(4){animation-delay:150ms}
+html.js .job.in .tech-chips span:nth-child(5){animation-delay:200ms}
+html.js .job.in .tech-chips span:nth-child(n+6){animation-delay:250ms}
+/* featured compaction */
+html.js .featured .feat-details-store{display:none}
+.feat-details-store .feat-ba{margin-top:4px}
+.feat-details-store .case-acc{margin-top:18px}
+.stats-updated{color:var(--muted);font-size:.84rem;margin:-10px 0 16px}
+.stats-updated:empty{display:none}
+/* simulators */
+.simulator{margin:22px 0 4px;border:1px solid color-mix(in srgb,var(--php) 40%,var(--line));border-radius:16px;padding:20px;background:var(--surface);box-shadow:var(--shadow-sm)}
+.simulator h4{margin:0 0 4px;font-size:1.08rem}
+.simulator .sim-sub{color:var(--muted);font-size:.93rem;margin:0 0 16px;max-width:44em}
+.sim-tag{display:inline-block;font-family:"IBM Plex Mono",monospace;font-size:.7rem;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--php);background:var(--chip);border-radius:999px;padding:3px 10px;margin-bottom:9px}
+html[lang="ar"] .sim-tag{letter-spacing:0;font-family:inherit}
+.sim-btns{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px}
+.sim-btns .btn:disabled{opacity:.45;cursor:not-allowed;transform:none}
+.sim-msg{border:1px solid var(--line);border-inline-start:4px solid var(--php);border-radius:10px;background:var(--bg);padding:11px 14px;font-size:.94rem;margin:0 0 16px;min-height:48px}
+.sim-msg.good{border-inline-start-color:var(--ok)}
+.sim-msg.bad{border-inline-start-color:var(--accent)}
+.sim-lanes{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:640px){.sim-lanes{grid-template-columns:1fr}}
+.sim-lane{border:1px solid var(--line);border-radius:13px;padding:15px;background:var(--bg)}
+.sim-lane h5{margin:0 0 12px;font-size:.98rem;display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+.ver-badge{font-family:"IBM Plex Mono",monospace;font-size:.74rem;font-weight:700;border-radius:999px;padding:2px 10px;background:color-mix(in srgb,var(--php) 14%,var(--surface));color:var(--php);border:1px solid color-mix(in srgb,var(--php) 45%,var(--line))}
+.ver-badge.v2{background:color-mix(in srgb,var(--ok) 12%,var(--surface));color:var(--ok);border-color:color-mix(in srgb,var(--ok) 50%,var(--line))}
+.sim-stages{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.sim-stage{font-size:.82rem;font-weight:600;border:1px solid var(--line);border-radius:9px;padding:7px 10px;background:var(--surface);color:var(--muted);transition:border-color var(--motion-normal) ease,background-color var(--motion-normal) ease,color var(--motion-normal) ease}
+.sim-stage.new-stage{border-color:var(--warn);color:var(--warn);background:color-mix(in srgb,var(--warn) 10%,var(--surface))}
+.sim-stage.done{border-color:var(--ok);color:var(--ok);background:color-mix(in srgb,var(--ok) 9%,var(--surface))}
+.sim-stage.current{border-color:var(--warn);color:var(--ink);background:color-mix(in srgb,var(--warn) 14%,var(--surface));box-shadow:0 0 0 2px color-mix(in srgb,var(--warn) 35%,transparent)}
+.sim-stage.rejected{border-color:var(--accent);color:var(--accent-ink);background:color-mix(in srgb,var(--accent) 9%,var(--surface))}
+.sim-sep{color:var(--php);font-weight:700}
+html[dir="rtl"] .sim-sep{transform:scaleX(-1)}
+.sim-empty{color:var(--muted);font-size:.9rem}
+.sim-counters{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin:0 0 16px}
+@media(max-width:640px){.sim-counters{grid-template-columns:1fr 1fr}}
+.sim-counter{border:1px solid var(--line);border-radius:12px;padding:12px;background:var(--bg);text-align:center}
+.sim-counter b{display:block;font-size:1.35rem;line-height:1.15}
+.sim-counter span{color:var(--muted);font-size:.82rem}
+.sim-counter.paid b{color:var(--ok)}
+.sim-log{list-style:none;margin:0;padding:13px 16px;border:1px solid var(--line);border-radius:12px;background:var(--code-bg);color:var(--code-ink);font-family:"IBM Plex Mono","IBM Plex Sans Arabic",monospace;font-size:.8rem;line-height:1.75;max-height:230px;overflow-y:auto;direction:ltr;text-align:left}
+html[lang="ar"] .sim-log{direction:rtl;text-align:right}
+.sim-log:empty{display:none}
+.sim-log .dup{color:#ffb86b}
+.sim-log .ok{color:#7ee2b8}
+.sim-final{font-weight:700;color:var(--ok);margin:14px 0 0;font-size:1rem}
+.sim-final:empty{display:none}
+.sim-history{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:7px;color:var(--muted);font-size:.92rem}
+.sim-history li{display:flex;gap:9px;align-items:flex-start}
+.sim-history .mark{flex:none;font-weight:700;color:var(--php)}
+.sim-handler{font-size:.94rem;margin:12px 0 0}
+.sim-handler b{color:var(--php)}
+.sim-pattern{color:var(--muted);font-size:.93rem;margin:12px 0 0;border-top:1px solid var(--line);padding-top:12px}
+.state-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 6px}
+.state-chip{font-family:"IBM Plex Mono",monospace;font-size:.82rem;font-weight:700;border:1.5px solid var(--line);border-radius:999px;padding:7px 14px;color:var(--muted);background:var(--bg);transition:all var(--motion-normal) ease}
+.state-chip.current[data-state="PENDING1"]{border-color:var(--warn);color:var(--warn);background:color-mix(in srgb,var(--warn) 12%,var(--surface))}
+.state-chip.current[data-state="PENDING2"]{border-color:var(--php);color:var(--php);background:color-mix(in srgb,var(--php) 12%,var(--surface))}
+.state-chip.current[data-state="APPROVED"]{border-color:var(--ok);color:var(--ok);background:color-mix(in srgb,var(--ok) 12%,var(--surface))}
+.state-chip.current[data-state="REJECTED"]{border-color:var(--accent);color:var(--accent-ink);background:color-mix(in srgb,var(--accent) 10%,var(--surface))}
+.state-chip.done{border-color:var(--ok);color:var(--ok)}
+/* reduced motion: static final states everywhere */
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  html{scroll-behavior:auto}
+  html.js .hero-anim,html.js .hero-anim-fade,html.js .codecard pre .cl{
+    opacity:1!important;transform:none!important}
+  .hajj-check,.audit-note,.hub .node .svc-check{opacity:1!important}
+  .race-check{transform:translate(50%,-50%) scale(1)}
+  .typing-cursor{display:none}
+}
+@media print{
+  .replay-btn,.race-controls,.sim-btns,.diagram-tools,.wf-outcome{display:none!important}
+  html.js .reveal{opacity:1;transform:none}
+  html.js .featured .feat-details-store{display:block}
+}
+
 </style>
 </head>
 <body>
@@ -922,18 +1128,18 @@ html[dir="rtl"] .proj-modal h3{text-align:right}
   <div class="hero" id="home">
     <div class="hero-grid">
       <div class="hero-copy">
-        <div class="loc" data-en="// Riyadh, Saudi Arabia" data-ar="// الرياض، السعودية">// Riyadh, Saudi Arabia</div>
-        <h1 data-en="Ismail Elbery" data-ar="إسماعيل البرّي">Ismail Elbery</h1>
+        <div class="loc hero-anim" style="--d:0ms" data-en="// Riyadh, Saudi Arabia" data-ar="// الرياض، السعودية">// Riyadh, Saudi Arabia</div>
+        <h1 class="hero-anim" style="--d:0ms" data-en="Ismail Elbery" data-ar="إسماعيل البرّي">Ismail Elbery</h1>
         <div class="hero-intro">
-          <figure class="hero-photo">
+          <figure class="hero-photo hero-anim-fade" style="--d:100ms">
             <img id="hero-img" src="assets/ismail-elbery.jpg" width="480" height="600" alt="Portrait of Ismail Elbery" fetchpriority="high" decoding="async">
           </figure>
-          <p class="role" data-en="Senior Backend Engineer | <span class=&quot;nb&quot;>Full-Stack Experience</span>" data-ar="Senior Backend Engineer | <span class=&quot;nb&quot;>Full-Stack Experience</span>">Senior Backend Engineer | <span class="nb">Full-Stack Experience</span></p>
-          <p class="lede" data-en="Senior Backend Engineer with 6+ years of experience building enterprise applications across government, finance, education, and logistics. Specialized in PHP, Laravel, scalable APIs, and system integrations, with hands-on Angular and Vue.js experience."
+          <p class="role hero-anim" style="--d:80ms" data-en="Senior Backend Engineer | <span class=&quot;nb&quot;>Full-Stack Experience</span>" data-ar="Senior Backend Engineer | <span class=&quot;nb&quot;>Full-Stack Experience</span>">Senior Backend Engineer | <span class="nb">Full-Stack Experience</span></p>
+          <p class="lede hero-anim" style="--d:150ms" data-en="Senior Backend Engineer with 6+ years of experience building enterprise applications across government, finance, education, and logistics. Specialized in PHP, Laravel, scalable APIs, and system integrations, with hands-on Angular and Vue.js experience."
              data-ar="مهندس Backend أول بخبرة تزيد على 6 سنوات في بناء أنظمة مؤسسية في القطاعات الحكومية والمالية والتعليمية واللوجستية. متخصص في PHP وLaravel وواجهات برمجة قابلة للتوسع وتكاملات الأنظمة، مع خبرة عملية في Angular وVue.js.">Senior Backend Engineer with 6+ years of experience building enterprise applications across government, finance, education, and logistics. Specialized in PHP, Laravel, scalable APIs, and system integrations, with hands-on Angular and Vue.js experience.</p>
         </div>
-        <div class="hero-badges" aria-label="PHP, Laravel, Angular, Vue.js"><span>PHP</span><span>Laravel</span><span>Angular</span><span>Vue.js</span></div>
-        <div class="ctas">
+        <div class="hero-badges hero-anim" style="--d:220ms" aria-label="PHP, Laravel, Angular, Vue.js"><span>PHP</span><span>Laravel</span><span>Angular</span><span>Vue.js</span></div>
+        <div class="ctas hero-anim" style="--d:280ms">
           <a class="btn primary" href="#casestudies" data-en="Explore Case Studies" data-ar="استكشف دراسات الحالة">Explore Case Studies</a>
           <a class="btn strong" href="assets/Ismail_Elbery_CV.pdf" download="Ismail_Elbery_CV.pdf" type="application/pdf" data-en="Download CV" data-ar="تحميل السيرة الذاتية">Download CV</a>
           <a class="btn" href="https://github.com/IsmailElbery" target="_blank" rel="noopener">GitHub</a>
@@ -969,11 +1175,11 @@ html[dir="rtl"] .proj-modal h3{text-align:right}
       </div>
 
     <div class="metrics">
-      <div class="metric"><b><span dir="ltr">6<em>+</em></span></b><span data-en="Years of Professional Experience" data-ar="سنوات خبرة مهنية">Years of Professional Experience</span></div>
-      <div class="metric"><b><span dir="ltr">5,000<em>+</em></span></b><span data-en="Hajj Platform Users" data-ar="مستخدم على منصّة الحج">Hajj Platform Users</span></div>
-      <div class="metric"><b><span dir="ltr"><em>~</em>30<em>%</em></span></b><span data-en="API Response Time Reduction" data-ar="انخفاض زمن استجابة الـ APIs">API Response Time Reduction</span><small class="m-note" data-en="Indexed, before = 100 — on the endpoints I optimized." data-ar="مؤشر نسبي، قبل = 100 — على الـ endpoints التي حسّنتها.">Indexed, before = 100 — on the endpoints I optimized.</small></div>
-      <div class="metric"><b id="hero-proj-count">7</b><span data-en="Open-Source Projects" data-ar="مشاريع مفتوحة المصدر">Open-Source Projects</span></div>
-      <div class="metric"><b>1</b><span data-en="Published Mobile Product" data-ar="منتج موبايل منشور">Published Mobile Product</span></div>
+      <div class="metric"><b data-count="6" data-prefix="" data-suffix="+" aria-label="6+"><span dir="ltr" aria-hidden="true">6<em>+</em></span></b><span data-en="Years of Professional Experience" data-ar="سنوات خبرة مهنية">Years of Professional Experience</span></div>
+      <div class="metric"><b data-count="5000" data-prefix="" data-suffix="+" aria-label="5,000+"><span dir="ltr" aria-hidden="true">5,000<em>+</em></span></b><span data-en="Hajj Platform Users" data-ar="مستخدم على منصّة الحج">Hajj Platform Users</span></div>
+      <div class="metric"><b data-count="30" data-prefix="~" data-suffix="%" aria-label="~30%"><span dir="ltr" aria-hidden="true"><em>~</em>30<em>%</em></span></b><span data-en="API Response Time Reduction" data-ar="انخفاض زمن استجابة الـ APIs">API Response Time Reduction</span><small class="m-note" data-en="Indexed, before = 100 — on the endpoints I optimized." data-ar="مؤشر نسبي، قبل = 100 — على الـ endpoints التي حسّنتها.">Indexed, before = 100 — on the endpoints I optimized.</small></div>
+      <div class="metric"><b id="hero-proj-count" data-count="7" data-prefix="" data-suffix="" aria-label="7"><span dir="ltr" aria-hidden="true">7</span></b><span data-en="Open-Source Projects" data-ar="مشاريع مفتوحة المصدر">Open-Source Projects</span></div>
+      <div class="metric"><b data-count="1" data-prefix="" data-suffix="" aria-label="1"><span dir="ltr" aria-hidden="true">1</span></b><span data-en="Published Mobile Product" data-ar="منتج موبايل منشور">Published Mobile Product</span></div>
     </div>
     </div>
   </div>
@@ -1022,7 +1228,7 @@ html[dir="rtl"] .proj-modal h3{text-align:right}
       
 
       
-    <article class="ach" id="ach-hajj">
+    <article class="ach ach-anim" id="ach-hajj">
         <h3 data-en="Enterprise Hajj &amp; Umrah Logistics Platform" data-ar="منصّة لوجستيات حج وعمرة مؤسسية">Enterprise Hajj &amp; Umrah Logistics Platform</h3>
         <p class="where">TVIS · <span data-en="Riyadh" data-ar="الرياض">Riyadh</span></p>
         <p class="ach-scope" data-en="My scope: backend build, payment &amp; SMS integrations." data-ar="نطاق مسؤوليتي: بناء الـ Backend وتكاملات الدفع والرسائل.">My scope: backend build, payment &amp; SMS integrations.</p>
@@ -1035,13 +1241,13 @@ html[dir="rtl"] .proj-modal h3{text-align:right}
           <div class="chart-head">
             <span class="chart-title" data-en="SCATTERED RECORDS → ONE PLATFORM" data-ar="سجلات متفرقة ← منصّة واحدة">SCATTERED RECORDS → ONE PLATFORM</span>
             <span class="chart-note" data-en="Illustrative diagram" data-ar="رسم توضيحي">Illustrative diagram</span>
-          </div>
+          <button type="button" class="replay-btn" data-replay="ach-hajj"><span data-en="Replay ↻" data-ar="إعادة ↻">Replay ↻</span></button></div>
           <div class="chart-pane" data-pane="before"><p class="flow-label" data-en="Before — spreadsheets, calls, scattered records" data-ar="قبل — جداول ومكالمات وسجلات متفرقة">Before — spreadsheets, calls, scattered records</p>
           <div class="scatter" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
           </div><div class="chart-pane" data-pane="after"><p class="flow-label after" style="margin-top:0" data-en="After — one system of record" data-ar="بعد — نظام مرجعي واحد">After — one system of record</p>
           <div class="unified">
             <div class="dotgrid" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-            <div class="big">5,000<em>+</em></div>
+            <div class="big"><span class="hajj-count" data-count="5000">5,000</span><em>+</em> <span class="hajj-check" aria-hidden="true">✓</span></div>
             <div class="cap" data-en="users on the Hajj platform — logistics, payment gateways, SMS" data-ar="مستخدم على منصّة الحج — لوجستيات وبوابات دفع ورسائل SMS">users on the Hajj platform — logistics, payment gateways, SMS</div>
           </div></div>
         </div>
@@ -1057,29 +1263,53 @@ html[dir="rtl"] .proj-modal h3{text-align:right}
           <div class="arrow" aria-hidden="true">→</div>
           <div class="box after"><span class="tag" data-en="After" data-ar="بعد">After</span><span data-en="I applied query profiling, eager loading, indexing, and caching to the identified bottlenecks." data-ar="طبّقت تحليل الاستعلامات والـ eager loading والفهرسة والتخزين المؤقت على نقاط الاختناق المحددة.">I applied query profiling, eager loading, indexing, and caching to the identified bottlenecks.</span></div>
         </div>
-        <div class="chart" role="img" aria-label="Indexed API response time: before 100, after 70.">
+        <div class="chart" id="api-chart">
           <div class="chart-head">
-            <span class="chart-title" data-en="API RESPONSE TIME (INDEXED)" data-ar="زمن استجابة الـ API (مؤشر)">API RESPONSE TIME (INDEXED)</span>
-            <span class="chart-note" data-en="Before = 100" data-ar="قبل = 100">Before = 100</span>
+            <span class="chart-title" data-en="API RESPONSE TIME (INDEXED) — BEFORE 100 vs AFTER 70" data-ar="زمن استجابة الـ API (مؤشر) — قبل 100 مقابل بعد 70">API RESPONSE TIME (INDEXED) — BEFORE 100 vs AFTER 70</span>
+            <span class="chart-note" data-en="Illustrative comparison" data-ar="مقارنة توضيحية">Illustrative comparison</span>
           </div>
-          <div class="bar-row">
-            <span class="bl" data-en="Before" data-ar="قبل">Before</span>
-            <div class="bar-track"><div class="bar-fill before"></div></div>
-            <span class="bv">100</span>
+          <div class="api-race" id="api-race">
+            <div>
+              <div class="race-lane before">
+                <span class="rl" data-en="Before" data-ar="قبل">Before</span>
+                <div class="race-track" aria-hidden="true"><div class="race-fill before" id="race-fill-before"></div><span class="race-knob" id="race-knob-before"></span></div>
+                <span class="rv" id="race-val-before">100</span>
+              </div>
+              <div class="race-tags" id="race-tags-before">
+                <span>N+1 Queries</span>
+                <span data-en="Inefficient Data Retrieval" data-ar="استرجاع بيانات غير فعّال">Inefficient Data Retrieval</span>
+                <span data-en="Heavy Database Operations" data-ar="عمليات قاعدة بيانات ثقيلة">Heavy Database Operations</span>
+              </div>
+            </div>
+            <div>
+              <div class="race-lane after">
+                <span class="rl" data-en="After" data-ar="بعد">After</span>
+                <div class="race-track" aria-hidden="true"><div class="race-fill after" id="race-fill-after"></div><span class="race-knob" id="race-knob-after"></span><span class="race-check" id="race-check" aria-hidden="true">✓</span></div>
+                <span class="rv" id="race-val-after">70</span>
+              </div>
+              <div class="race-tags" id="race-tags-after">
+                <span data-en="Query Optimization" data-ar="تحسين الاستعلامات">Query Optimization</span>
+                <span>Eager Loading</span>
+                <span data-en="Indexing" data-ar="الفهرسة">Indexing</span>
+                <span data-en="Caching" data-ar="التخزين المؤقت">Caching</span>
+              </div>
+            </div>
+            <div class="race-result">
+              <b id="race-improvement">~30%</b>
+              <span data-en="lower API response time (relative, indexed)" data-ar="انخفاض في زمن استجابة الـ API (نسبي، بمؤشر)">lower API response time (relative, indexed)</span>
+            </div>
+            <p class="sr-only" role="status" id="race-status"></p>
           </div>
-          <div class="bar-row" data-pane="after">
-            <span class="bl" data-en="After" data-ar="بعد">After</span>
-            <div class="bar-track"><div class="bar-fill after"></div></div>
-            <span class="bv">70</span>
+          <div class="race-controls">
+            <button type="button" class="replay-btn" id="race-replay"><span data-en="Replay comparison ↻" data-ar="إعادة المقارنة ↻">Replay comparison ↻</span></button>
+            <a class="rel-link" href="#expertise-practices" data-en="View optimization details →" data-ar="عرض تفاصيل التحسين ←">View optimization details →</a>
           </div>
-          <div class="bar-axis" data-pane="after" aria-hidden="true"><span></span><div class="ticks"><span>0</span><span>50</span><span>100</span></div><span></span></div>
-          <span class="delta" data-pane="after" data-en="After: 70 on the index" data-ar="بعد: 70 على المؤشر">After: 70 on the index</span>
-          <p class="chart-note" style="margin:8px 0 0" data-en="Indexed relative reduction on the optimized endpoints (before = 100) — not absolute millisecond timings." data-ar="انخفاض نسبي بمؤشر على الـ endpoints المحسّنة (قبل = 100) — وليس أزمنة مطلقة بالملي ثانية.">Indexed relative reduction on the optimized endpoints (before = 100) — not absolute millisecond timings.</p>
+          <p class="chart-note" style="margin:10px 0 0" data-en="Illustrative comparison based on the measured relative improvement. Before optimization is indexed at 100, after at 70 — animation durations are illustrative, not measured response times." data-ar="مقارنة توضيحية مبنية على التحسّن النسبي المقاس. قبل التحسين مؤشره 100 وبعده 70 — مدد الأنيميشن توضيحية وليست أزمنة استجابة مقاسة.">Illustrative comparison based on the measured relative improvement. Before optimization is indexed at 100, after at 70 — animation durations are illustrative, not measured response times.</p>
         </div>
         <p class="impact" data-en="Impact: <b>~30% lower response time</b> on optimized endpoints and fewer unnecessary database operations." data-ar="الأثر: <b>انخفاض زمن الاستجابة بنحو 30%</b> في الـ endpoints المحسّنة وعمليات قاعدة بيانات غير ضرورية أقل.">Impact: <b>~30% lower response time</b> on optimized endpoints and fewer unnecessary database operations.</p>
       <p class="ach-rel"><a href="#expertise-practices" data-en="Related: Engineering Practices →" data-ar="مرتبط: الممارسات الهندسية ←">Related: Engineering Practices →</a></p>
       </article>
-<article class="ach" id="ach-payment">
+<article class="ach ach-anim" id="ach-payment">
         <h3 data-en="Reliable Multi-Gateway Payment Processing" data-ar="معالجة دفع موثوقة متعددة البوابات">Reliable Multi-Gateway Payment Processing</h3>
         <p class="where">TVIS</p>
         <p class="ach-scope" data-en="My scope: gateway integrations and idempotent webhook processing." data-ar="نطاق مسؤوليتي: تكاملات البوابات ومعالجة الـ webhooks بصورة idempotent.">My scope: gateway integrations and idempotent webhook processing.</p>
@@ -1092,11 +1322,11 @@ html[dir="rtl"] .proj-modal h3{text-align:right}
           <div class="chart-head">
             <span class="chart-title" data-en="FIVE GATEWAYS → ONE INTERFACE" data-ar="خمس بوابات ← واجهة واحدة">FIVE GATEWAYS → ONE INTERFACE</span>
             <span class="chart-note" data-en="Illustrative diagram" data-ar="رسم توضيحي">Illustrative diagram</span>
-          </div>
+          <button type="button" class="replay-btn" data-replay="ach-payment"><span data-en="Replay ↻" data-ar="إعادة ↻">Replay ↻</span></button></div>
           <div class="chart-pane" data-pane="before"><p class="flow-label" data-en="Before — a different contract per gateway" data-ar="قبل — عقد مختلف لكل بوابة">Before — a different contract per gateway</p>
           <div class="gw-chips"><span>HyperPay</span><span>Amazon Payment Services</span><span>Fawaterk</span><span>Fawry</span><span>Paymob</span></div>
           </div><div class="chart-pane" data-pane="after"><p class="flow-label after" style="margin-top:0" data-en="After — common interface, idempotent confirmation" data-ar="بعد — واجهة موحدة وتأكيد idempotent">After — common interface, idempotent confirmation</p>
-          <div class="flow">
+          <div class="flow-wrap"><span class="packet" aria-hidden="true"></span><div class="flow">
             <div class="step done"><span data-en="Webhook" data-ar="Webhook">Webhook</span><small data-en="may repeat" data-ar="قد يتكرر">may repeat</small></div>
             <span class="sep" aria-hidden="true">→</span>
             <div class="step done"><span data-en="Dedupe + lock" data-ar="إزالة تكرار وقفل">Dedupe + lock</span><small data-en="stable reference" data-ar="مرجع ثابت">stable reference</small></div>
@@ -1105,9 +1335,9 @@ html[dir="rtl"] .proj-modal h3{text-align:right}
           </div></div>
         </div>
         <p class="impact" data-en="Impact: <b>5 payment gateways</b> with better payment consistency and simpler provider maintenance." data-ar="الأثر: <b>5 بوابات دفع</b> باتساق أعلى وصيانة أسهل للمزوّدين.">Impact: <b>5 payment gateways</b> with better payment consistency and simpler provider maintenance.</p>
-        <p class="ach-rel"><a href="#case-payment" data-en="Related: Payment Gateway Integrations →" data-ar="مرتبط: تكاملات بوابات الدفع ←">Related: Payment Gateway Integrations →</a></p>
+        <p class="ach-rel"><a href="#case-payment" data-en="Related: Payment Gateway Integrations →" data-ar="مرتبط: تكاملات بوابات الدفع ←">Related: Payment Gateway Integrations →</a><a href="#case-payment" data-en="Try the webhook simulator →" data-ar="جرّب محاكي الـ Webhook ←">Try the webhook simulator →</a></p>
       </article>
-<article class="ach" id="ach-workflows">
+<article class="ach ach-anim" id="ach-workflows">
         <h3 data-en="Configurable Multi-Stage Approval Workflows" data-ar="مسارات موافقة متعددة المراحل قابلة للتهيئة">Configurable Multi-Stage Approval Workflows</h3>
         <p class="where">TVIS · CPTIT</p>
         <p class="ach-scope" data-en="My scope: workflow engine, RBAC, and audit trail." data-ar="نطاق مسؤوليتي: محرك المسارات والصلاحيات وسجل التدقيق.">My scope: workflow engine, RBAC, and audit trail.</p>
@@ -1120,7 +1350,7 @@ html[dir="rtl"] .proj-modal h3{text-align:right}
           <div class="chart-head">
             <span class="chart-title" data-en="APPROVAL PATH" data-ar="مسار الاعتماد">APPROVAL PATH</span>
             <span class="chart-note" data-en="Illustrative diagram" data-ar="رسم توضيحي">Illustrative diagram</span>
-          </div>
+          <button type="button" class="replay-btn" data-replay="ach-workflows"><span data-en="Replay ↻" data-ar="إعادة ↻">Replay ↻</span></button></div>
           <div class="chart-pane" data-pane="before"><p class="flow-label" data-en="Before" data-ar="قبل">Before</p>
           <div class="flow">
             <div class="step lost"><span data-en="Paper form" data-ar="نموذج ورقي">Paper form</span></div>
@@ -1129,8 +1359,8 @@ html[dir="rtl"] .proj-modal h3{text-align:right}
             <span class="sep" aria-hidden="true">→</span>
             <div class="step lost"><span data-en="Lost / untracked" data-ar="ضائع / لا يمكن تتبعه">Lost / untracked</span></div>
           </div>
-          </div><div class="chart-pane" data-pane="after"><p class="flow-label after" style="margin-top:0" data-en="After — every step visible" data-ar="بعد — كل خطوة ظاهرة">After — every step visible</p>
-          <div class="flow">
+          </div><div class="chart-pane" data-pane="after"><p class="flow-label after" style="margin-top:0" data-en="After — every step visible" data-ar="بعد — كل خطوة ظاهرة">After — every step visible</p><span class="wf-outcome" role="group" aria-label="Workflow outcome / نتيجة المسار"><button type="button" data-wf-outcome="approved" aria-pressed="true"><span data-en="Approved" data-ar="مقبول">Approved</span></button><button type="button" data-wf-outcome="rejected" aria-pressed="false"><span data-en="Rejected" data-ar="مرفوض">Rejected</span></button></span>
+          <div class="flow-wrap"><span class="req-dot" aria-hidden="true"></span><div class="flow">
             <div class="step done"><span data-en="Submitted" data-ar="تم التقديم">Submitted</span><small data-en="assigned by role" data-ar="مسؤول حسب الدور">assigned by role</small></div>
             <span class="sep" aria-hidden="true">→</span>
             <div class="step done"><span data-en="Stage approvals" data-ar="موافقات المراحل">Stage approvals</span><small>RBAC</small></div>
@@ -1138,10 +1368,11 @@ html[dir="rtl"] .proj-modal h3{text-align:right}
             <div class="step done"><span data-en="Audited ✓" data-ar="موثّق ✓">Audited ✓</span><small data-en="full trail" data-ar="سجل كامل">full trail</small></div>
           </div></div>
         </div>
+        <p class="audit-note" data-en="Audit trail recorded for every stage — who acted, and when." data-ar="سجل تدقيق موثّق لكل مرحلة — من تصرّف ومتى.">Audit trail recorded for every stage — who acted, and when.</p>
         <p class="impact" data-en="Impact: better operational visibility, and approval configuration changes <b>without application redeployment</b>." data-ar="الأثر: رؤية تشغيلية أوضح، وتغيير إعدادات الموافقة <b>دون إعادة نشر التطبيق</b>.">Impact: better operational visibility, and approval configuration changes <b>without application redeployment</b>.</p>
       <p class="ach-rel"><a href="#case-massar" data-en="Related: Massar →" data-ar="مرتبط: مسار ←">Related: Massar →</a><a href="#case-meeting" data-en="Related: Meeting Management →" data-ar="مرتبط: إدارة الاجتماعات ←">Related: Meeting Management →</a></p>
       </article>
-<article class="ach" id="ach-integrations">
+<article class="ach ach-anim" id="ach-integrations">
         <h3 data-en="Enterprise Identity &amp; Calendar Integrations" data-ar="تكاملات الهوية والتقويم المؤسسية">Enterprise Identity &amp; Calendar Integrations</h3>
         <p class="where">TVIS · <span data-en="Saudi Electronic University" data-ar="الجامعة السعودية الإلكترونية">Saudi Electronic University</span></p>
         <p class="ach-scope" data-en="My scope: the LDAP/AD, Exchange EWS, OAuth 2.0, and WSO2 integrations." data-ar="نطاق مسؤوليتي: تكاملات LDAP/AD وExchange EWS وOAuth 2.0 وWSO2.">My scope: the LDAP/AD, Exchange EWS, OAuth 2.0, and WSO2 integrations.</p>
@@ -1154,7 +1385,7 @@ html[dir="rtl"] .proj-modal h3{text-align:right}
           <div class="chart-head">
             <span class="chart-title" data-en="ENTERPRISE DIRECTORY, MAIL &amp; AUTHORIZATION INTEGRATIONS" data-ar="تكاملات الدليل والبريد والتفويض المؤسسية">ENTERPRISE DIRECTORY, MAIL &amp; AUTHORIZATION INTEGRATIONS</span>
             <span class="chart-note" data-en="Illustrative diagram" data-ar="رسم توضيحي">Illustrative diagram</span>
-          </div>
+          <button type="button" class="replay-btn" data-replay="ach-integrations"><span data-en="Replay ↻" data-ar="إعادة ↻">Replay ↻</span></button></div>
           <div class="chart-pane" data-pane="before">
             <p class="flow-label" data-en="Before — separate accounts, managed by hand" data-ar="قبل — حسابات منفصلة تُدار يدويًا">Before — separate accounts, managed by hand</p>
             <div class="flow">
@@ -1165,13 +1396,13 @@ html[dir="rtl"] .proj-modal h3{text-align:right}
           </div>
           <div class="chart-pane" data-pane="after"><div class="hub">
             <div class="col">
-              <div class="node"><span data-en="Laravel app" data-ar="تطبيق Laravel">Laravel app</span><small data-en="OU-scoped sync" data-ar="مزامنة بنطاق الوحدة التنظيمية">OU-scoped sync</small></div>
-              <div class="node">Exchange EWS<small data-en="mail &amp; calendar" data-ar="بريد وتقويم">mail &amp; calendar</small></div>
+              <div class="node"><span class="svc-check" aria-hidden="true">✓ </span><span data-en="Laravel app" data-ar="تطبيق Laravel">Laravel app</span><small data-en="OU-scoped sync" data-ar="مزامنة بنطاق الوحدة التنظيمية">OU-scoped sync</small></div>
+              <div class="node"><span class="svc-check" aria-hidden="true">✓ </span>Exchange EWS<small data-en="mail &amp; calendar" data-ar="بريد وتقويم">mail &amp; calendar</small></div>
             </div>
             <div class="core">LDAP / AD<small data-en="single directory" data-ar="دليل واحد">single directory</small></div>
             <div class="col">
-              <div class="node">OAuth 2.0<small data-en="authorization" data-ar="التفويض">authorization</small></div>
-              <div class="node"><span data-en="Auto-propagated" data-ar="تحديث تلقائي">Auto-propagated</span><small data-en="no manual accounts" data-ar="دون حسابات يدوية">no manual accounts</small></div>
+              <div class="node"><span class="svc-check" aria-hidden="true">✓ </span>OAuth 2.0<small data-en="authorization" data-ar="التفويض">authorization</small></div>
+              <div class="node"><span class="svc-check" aria-hidden="true">✓ </span><span data-en="Auto-propagated" data-ar="تحديث تلقائي">Auto-propagated</span><small data-en="no manual accounts" data-ar="دون حسابات يدوية">no manual accounts</small></div>
             </div>
           </div></div>
         </div>
@@ -1179,7 +1410,7 @@ html[dir="rtl"] .proj-modal h3{text-align:right}
       <div class="tech-chips ach-tech"><span>LDAP</span><span>Active Directory</span><span>EWS</span><span>OAuth 2.0</span><span>OpenID Connect</span></div>
         <p class="ach-rel"><a href="#case-meeting" data-en="Related: Meeting Management →" data-ar="مرتبط: إدارة الاجتماعات ←">Related: Meeting Management →</a></p>
       </article>
-<article class="ach" id="ach-legacy">
+<article class="ach ach-anim" id="ach-legacy">
         <h3 data-en="Legacy Application Modernization" data-ar="تحديث التطبيقات القديمة">Legacy Application Modernization</h3>
         <p class="where"><span data-en="Saudi Electronic University" data-ar="الجامعة السعودية الإلكترونية">Saudi Electronic University</span></p>
         <p class="ach-scope" data-en="My scope: replacing deprecated functionality in the university applications I worked on." data-ar="نطاق مسؤوليتي: استبدال الدوال المهملة في تطبيقات الجامعة التي عملت عليها.">My scope: replacing deprecated functionality in the university applications I worked on.</p>
@@ -1192,22 +1423,17 @@ html[dir="rtl"] .proj-modal h3{text-align:right}
           <div class="chart-head">
             <span class="chart-title" data-en="DEPRECATED → SUPPORTED" data-ar="مهمل ← مدعوم">DEPRECATED → SUPPORTED</span>
             <span class="chart-note" data-en="Illustrative diagram" data-ar="رسم توضيحي">Illustrative diagram</span>
+          <button type="button" class="replay-btn" data-replay="ach-legacy"><span data-en="Replay ↻" data-ar="إعادة ↻">Replay ↻</span></button></div>
+          <div class="chart-pane" data-pane="before"><p class="flow-label" data-en="Before — illustrative refactoring example" data-ar="قبل — مثال إعادة هيكلة توضيحي">Before — illustrative refactoring example</p>
+          <pre class="legacy-code" aria-label="Illustrative before code: User::all() then lazy-loads department in a loop, a potential N+1"><code>$users = User::all();
+<span class="line-bad">foreach ($users as $user) {</span><span class="line-bad">    echo $user-&gt;department-&gt;name; // N+1?</span><span class="line-bad">}</span></code></pre>
+          </div><div class="chart-pane" data-pane="after"><p class="flow-label after" style="margin-top:0" data-en="After — eager loading, same behavior" data-ar="بعد — Eager Loading ونفس السلوك">After — eager loading, same behavior</p>
+          <pre class="legacy-code" aria-label="Illustrative after code: User::with department eager loading"><code><span class="line-good">$users = User::with('department')-&gt;get();</span>
+foreach ($users as $user) {
+    echo $user-&gt;department-&gt;name;
+}</code></pre>
+          <div class="legacy-benefits"><span data-en="Maintainability" data-ar="قابلية الصيانة">Maintainability</span><span data-en="Query Optimization" data-ar="تحسين الاستعلامات">Query Optimization</span><span data-en="Cleaner Code" data-ar="كود أنظف">Cleaner Code</span></div>
           </div>
-          <div class="chart-pane" data-pane="before"><p class="flow-label" data-en="Before — legacy code paths" data-ar="قبل — مسارات كود قديمة">Before — legacy code paths</p>
-          <div class="flow">
-            <div class="step lost"><span data-en="Deprecated functions" data-ar="دوال مهملة">Deprecated functions</span></div>
-            <div class="step lost"><span data-en="Hard to upgrade" data-ar="ترقية صعبة">Hard to upgrade</span></div>
-            <div class="step lost"><span data-en="Risky changes" data-ar="تعديلات محفوفة بالمخاطر">Risky changes</span></div>
-          </div>
-          </div><div class="chart-pane" data-pane="after"><p class="flow-label after" style="margin-top:0" data-en="After — same behavior, maintainable code" data-ar="بعد — نفس السلوك وكود قابل للصيانة">After — same behavior, maintainable code</p>
-          <div class="flow">
-            <div class="step done"><span data-en="Supported APIs" data-ar="واجهات مدعومة">Supported APIs</span></div>
-            <span class="sep" aria-hidden="true">→</span>
-            <div class="step done"><span data-en="Cleaner structure" data-ar="بنية أنظف">Cleaner structure</span></div>
-            <span class="sep" aria-hidden="true">→</span>
-            <div class="step done"><span data-en="Ready to evolve ✓" data-ar="جاهز للتطوير ✓">Ready to evolve ✓</span></div>
-          </div></div>
-        </div>
         <p class="impact" data-en="Impact: <b>better maintainability</b> — applications prepared for continued development and future upgrades." data-ar="الأثر: <b>قابلية صيانة أفضل</b> — تطبيقات مهيأة لمواصلة التطوير والترقيات المستقبلية.">Impact: <b>better maintainability</b> — applications prepared for continued development and future upgrades.</p>
         <div class="tech-chips ach-tech"><span>PHP</span><span>Laravel</span><span>Angular</span><span>Oracle</span></div>
         <p class="ach-rel"><a href="#job-seu" data-en="Related: Saudi Electronic University →" data-ar="مرتبط: الجامعة السعودية الإلكترونية ←">Related: Saudi Electronic University →</a></p>
@@ -1221,8 +1447,8 @@ html[dir="rtl"] .proj-modal h3{text-align:right}
     <p class="sec-sub" data-en="Six-plus years across government and enterprise systems in Saudi Arabia, including payment-gateway and government-system integrations."
        data-ar="أكثر من ست سنوات في أنظمة حكومية ومؤسسية في السعودية، تشمل تكاملات بوابات دفع وأنظمة حكومية.">Six-plus years across government and enterprise systems in Saudi Arabia, including payment-gateway and government-system integrations.</p>
 
-    <div class="job" id="job-tvis">
-      <div class="when"><span data-en="Feb 2025 — " data-ar="فبراير 2025 — ">Feb 2025 — </span><span class="now" data-en="Present" data-ar="حتى الآن">Present</span><span class="duration" data-start="2025-02" data-end="present"></span></div>
+    <div class="job current" id="job-tvis">
+      <div class="when"><span data-en="Feb 2025 — " data-ar="فبراير 2025 — ">Feb 2025 — </span><span class="now" data-en="Present" data-ar="حتى الآن">Present</span><span class="current-badge" data-en="Current position" data-ar="الوظيفة الحالية">Current position</span><span class="duration" data-start="2025-02" data-end="present"></span></div>
       <div>
         <h3 data-en="Senior Backend Engineer" data-ar="مهندس Backend أول">Senior Backend Engineer</h3>
         <p class="org">TVIS · <span data-en="Riyadh, Saudi Arabia" data-ar="الرياض، السعودية">Riyadh, Saudi Arabia</span></p>
@@ -1391,6 +1617,24 @@ html[dir="rtl"] .proj-modal h3{text-align:right}
             </div>
           </div>
         </details>
+        <div class="simulator" id="sim-workflow" data-sim="workflow">
+          <span class="sim-tag" data-en="Interactive simulation" data-ar="محاكاة تفاعلية">Interactive simulation</span>
+          <h4 data-en="Try it: Workflow Versioning Simulator" data-ar="جرّبها: محاكي إصدارات مسار الموافقة">Try it: Workflow Versioning Simulator</h4>
+          <p class="sim-sub" data-en="Publish a new workflow version while a request is in flight — the existing request keeps its original rules. Roles and stages are illustrative examples." data-ar="انشر إصدارًا جديدًا من المسار بينما طلب قيد التنفيذ — الطلب القائم يحتفظ بقواعده الأصلية. الأدوار والمراحل أمثلة توضيحية.">Publish a new workflow version while a request is in flight — the existing request keeps its original rules. Roles and stages are illustrative examples.</p>
+          <div class="sim-btns">
+            <button type="button" class="btn primary small" data-wf="create-a"><span data-en="Create Request A" data-ar="إنشاء الطلب A">Create Request A</span></button>
+            <button type="button" class="btn small" data-wf="publish-v2" disabled><span data-en="Publish Workflow V2" data-ar="نشر إصدار المسار V2">Publish Workflow V2</span></button>
+            <button type="button" class="btn small" data-wf="create-b" disabled><span data-en="Create Request B" data-ar="إنشاء الطلب B">Create Request B</span></button>
+            <button type="button" class="btn small" data-wf="advance" disabled><span data-en="Advance Requests" data-ar="تقديم الطلبات">Advance Requests</span></button>
+            <button type="button" class="btn small" data-wf="reset"><span data-en="Reset Simulation" data-ar="إعادة تعيين المحاكاة">Reset Simulation</span></button>
+          </div>
+          <p class="sim-msg" data-wf-msg role="status" aria-live="polite"></p>
+          <div class="sim-lanes">
+            <div class="sim-lane" data-wf-lane="a"><h5><span data-en="Request A" data-ar="الطلب A">Request A</span><span class="ver-badge" data-wf-badge hidden>Workflow V1</span></h5><div class="sim-stages" data-wf-stages><span class="sim-empty" data-en="Not created yet." data-ar="لم يُنشأ بعد.">Not created yet.</span></div></div>
+            <div class="sim-lane" data-wf-lane="b"><h5><span data-en="Request B" data-ar="الطلب B">Request B</span><span class="ver-badge v2" data-wf-badge hidden>Workflow V2</span></h5><div class="sim-stages" data-wf-stages><span class="sim-empty" data-en="Not created yet." data-ar="لم يُنشأ بعد.">Not created yet.</span></div></div>
+          </div>
+          <p class="sim-pattern" data-en="Engineering concepts: Workflow Versioning · Backward Compatibility · State Management · Data Consistency." data-ar="مفاهيم هندسية: إصدارات المسار · التوافق الرجعي · إدارة الحالة · اتساق البيانات.">Engineering concepts: Workflow Versioning · Backward Compatibility · State Management · Data Consistency.</p>
+        </div>
         </div>
         <div class="tech-wrap">
           <span class="tech-label" data-en="Technologies &amp; Engineering Patterns" data-ar="التقنيات والأنماط الهندسية">Technologies &amp; Engineering Patterns</span>
@@ -1503,6 +1747,27 @@ html[dir="rtl"] .proj-modal h3{text-align:right}
             </div>
           </div>
         </details>
+        <div class="simulator" id="sim-payment" data-sim="payment">
+          <span class="sim-tag" data-en="Interactive simulation — no real requests" data-ar="محاكاة تفاعلية — بلا طلبات حقيقية">Interactive simulation — no real requests</span>
+          <h4 data-en="Try it: Payment Webhook Simulator" data-ar="جرّبها: محاكي Webhook الدفع">Try it: Payment Webhook Simulator</h4>
+          <p class="sim-sub" data-en="Send the same payment webhook again and again — idempotent processing updates the order exactly once. Concurrency here is simulated behavior, and no real payment request is made." data-ar="أرسل Webhook الدفع نفسه مرة بعد مرة — المعالجة الـ idempotent تحدّث الطلب مرة واحدة بالضبط. التزامن هنا سلوك مُحاكى، ولا يُرسل أي طلب دفع حقيقي.">Send the same payment webhook again and again — idempotent processing updates the order exactly once. Concurrency here is simulated behavior, and no real payment request is made.</p>
+          <div class="sim-btns">
+            <button type="button" class="btn primary small" data-pay="send"><span data-en="Send Payment Webhook" data-ar="إرسال Webhook الدفع">Send Payment Webhook</span></button>
+            <button type="button" class="btn small" data-pay="resend" disabled><span data-en="Resend Same Webhook" data-ar="إعادة إرسال الـ Webhook نفسه">Resend Same Webhook</span></button>
+            <button type="button" class="btn small" data-pay="concurrent"><span data-en="Simulate Concurrent Webhooks" data-ar="محاكاة Webhooks متزامنة">Simulate Concurrent Webhooks</span></button>
+            <button type="button" class="btn small" data-pay="reset"><span data-en="Reset Simulation" data-ar="إعادة تعيين المحاكاة">Reset Simulation</span></button>
+          </div>
+          <div class="sim-counters">
+            <div class="sim-counter"><b dir="ltr">DEMO-1001</b><span data-en="Order ID" data-ar="رقم الطلب">Order ID</span></div>
+            <div class="sim-counter" data-pay-status-wrap><b data-pay-status>Pending</b><span data-en="Payment status" data-ar="حالة الدفع">Payment status</span></div>
+            <div class="sim-counter"><b data-pay-count="received">0</b><span data-en="Webhooks received" data-ar="Webhooks مستلمة">Webhooks received</span></div>
+            <div class="sim-counter"><b data-pay-count="updates">0</b><span data-en="Payment updates" data-ar="تحديثات الدفع">Payment updates</span></div>
+            <div class="sim-counter"><b data-pay-count="duplicates">0</b><span data-en="Duplicates detected" data-ar="تكرارات مكتشفة">Duplicates detected</span></div>
+          </div>
+          <p class="sim-msg" data-pay-msg role="status" aria-live="polite"></p>
+          <ol class="sim-log" data-pay-log aria-label="Simulated event log / سجل الأحداث المُحاكى"></ol>
+          <p class="sim-final" data-pay-final role="status"></p>
+        </div>
         </div>
         <div class="tech-wrap">
           <span class="tech-label" data-en="Technologies &amp; Engineering Patterns" data-ar="التقنيات والأنماط الهندسية">Technologies &amp; Engineering Patterns</span>
@@ -1681,6 +1946,27 @@ html[dir="rtl"] .proj-modal h3{text-align:right}
             </div>
           </div>
         </details>
+        <div class="simulator" id="sim-meeting" data-sim="meeting">
+          <span class="sim-tag" data-en="Interactive simulation" data-ar="محاكاة تفاعلية">Interactive simulation</span>
+          <h4 data-en="Try it: Meeting Approval Simulator" data-ar="جرّبها: محاكي موافقة الاجتماعات">Try it: Meeting Approval Simulator</h4>
+          <p class="sim-sub" data-en="Drive a meeting request through its approval states. Stages cannot be skipped, and terminal states accept no further actions." data-ar="حرّك طلب اجتماع عبر حالات الموافقة. لا يمكن تخطّي المراحل، والحالات النهائية لا تقبل إجراءات أخرى.">Drive a meeting request through its approval states. Stages cannot be skipped, and terminal states accept no further actions.</p>
+          <div class="state-row" aria-hidden="true">
+            <span class="state-chip" data-meet-state="PENDING1">PENDING1</span><span class="sim-sep">→</span>
+            <span class="state-chip" data-meet-state="PENDING2">PENDING2</span><span class="sim-sep">→</span>
+            <span class="state-chip" data-meet-state="APPROVED">APPROVED</span>
+            <span class="state-chip" data-meet-state="REJECTED">REJECTED</span>
+          </div>
+          <div class="sim-btns">
+            <button type="button" class="btn primary small" data-meet="submit"><span data-en="Submit Meeting Request" data-ar="تقديم طلب اجتماع">Submit Meeting Request</span></button>
+            <button type="button" class="btn small" data-meet="approve" disabled><span data-en="Approve" data-ar="موافقة">Approve</span></button>
+            <button type="button" class="btn small" data-meet="reject" disabled><span data-en="Reject" data-ar="رفض">Reject</span></button>
+            <button type="button" class="btn small" data-meet="reset"><span data-en="Reset" data-ar="إعادة تعيين">Reset</span></button>
+          </div>
+          <p class="sim-msg" data-meet-msg role="status" aria-live="polite"></p>
+          <p class="sim-handler" data-meet-handler></p>
+          <ul class="sim-history" data-meet-history></ul>
+          <p class="sim-pattern" data-en="The State pattern controls permitted actions for each request state, while approval handlers organize sequential business rules and responsibilities (Chain of Responsibility)." data-ar="نمط State يتحكم في الإجراءات المسموحة لكل حالة طلب، بينما منظّمات الموافقة ترتّب قواعد العمل والمسؤوليات المتتابعة (Chain of Responsibility).">The State pattern controls permitted actions for each request state, while approval handlers organize sequential business rules and responsibilities (Chain of Responsibility).</p>
+        </div>
         </div>
         <div class="tech-wrap">
           <span class="tech-label" data-en="Technologies &amp; Engineering Patterns" data-ar="التقنيات والأنماط الهندسية">Technologies &amp; Engineering Patterns</span>
@@ -1702,9 +1988,10 @@ html[dir="rtl"] .proj-modal h3{text-align:right}
 
 
     <div class="stats-bar" id="stats-bar" aria-label="Open source statistics / إحصائيات المصدر المفتوح"></div>
+    <p class="stats-updated" id="stats-updated"></p>
     <div class="tabs" role="tablist" data-tabs="opensource" aria-label="Open source and products / المصدر المفتوح والمنتجات">
       <button type="button" class="tab-btn" role="tab" id="tab-os-packages" aria-controls="panel-os-packages" aria-selected="true" data-ostab="packages"><span data-en="Open Source" data-ar="المصدر المفتوح">Open Source</span></button>
-      <button type="button" class="tab-btn" role="tab" id="tab-os-demos" aria-controls="panel-os-demos" aria-selected="false" tabindex="-1" data-ostab="demos"><span data-en="Interactive Demos" data-ar="عروض تفاعلية">Interactive Demos</span></button>
+      <button type="button" class="tab-btn" role="tab" id="tab-os-demos" aria-controls="panel-os-demos" aria-selected="false" tabindex="-1" data-ostab="demos"><span data-en="Interactive Demos (3)" data-ar="عروض تفاعلية (3)">Interactive Demos (3)</span></button>
       <button type="button" class="tab-btn" role="tab" id="tab-os-products" aria-controls="panel-os-products" aria-selected="false" tabindex="-1" data-ostab="products"><span data-en="Live Products" data-ar="منتجات حية">Live Products</span></button>
     </div>
     <span class="alias" id="opensource-packages"></span>
@@ -1733,6 +2020,7 @@ html[dir="rtl"] .proj-modal h3{text-align:right}
            data-ar="<b>الحل:</b> حزمة Laravel Transaction Guard تكتشف طلبات Laravel HTTP client التي تُرسل أثناء معاملات قاعدة بيانات نشطة، فتساعد المطوّرين على تحديد العمليات غير الآمنة المحتملة وإعادة هيكلتها."><b>Solution:</b> Laravel Transaction Guard detects Laravel HTTP client calls made during active database transactions, helping developers identify and refactor potentially unsafe operations.</p>
         <div class="feat-tags" style="margin-top:12px"><span>Database Transactions</span><span>Side Effects</span><span>Laravel HTTP Client</span><span>Developer Tooling</span><span>Automated Testing</span></div>
       </div>
+      <div class="feat-details-store" id="feat-details-store">
       <div class="feat-ba">
         <div class="feat-pane before">
           <span class="tag" data-en="Before" data-ar="قبل">Before</span>
@@ -1896,6 +2184,7 @@ html[dir="rtl"] .proj-modal h3{text-align:right}
           </ul>
         </div></div>
         </details>
+      </div>
       <div class="feat-foot single">
         
         <div>
@@ -1905,18 +2194,19 @@ html[dir="rtl"] .proj-modal h3{text-align:right}
             <button type="button" id="btn-copy-install" data-en="Copy" data-ar="نسخ">Copy</button>
           </div>
           <div class="feat-links">
-            <a class="btn primary small" href="https://github.com/IsmailElbery/laravel-transaction-guard" target="_blank" rel="noopener" data-en="View on GitHub ↗" data-ar="على GitHub ↗">View on GitHub ↗</a>
+            <a class="btn primary small" href="#opensource-demos"><span data-en="Try Interactive Demo" data-ar="جرّب العرض التفاعلي">Try Interactive Demo</span></a>
+            <button type="button" class="btn small" id="feat-details-btn" aria-haspopup="dialog"><span data-en="View Technical Details" data-ar="عرض التفاصيل التقنية">View Technical Details</span></button>
+            <a class="btn small" href="https://github.com/IsmailElbery/laravel-transaction-guard" target="_blank" rel="noopener" data-en="View on GitHub ↗" data-ar="على GitHub ↗">View on GitHub ↗</a>
             <a class="btn small" href="https://packagist.org/packages/ismailelbery/laravel-transaction-guard" target="_blank" rel="noopener">Packagist ↗</a>
             <a class="btn small" href="https://github.com/IsmailElbery/laravel-transaction-guard#readme" target="_blank" rel="noopener" data-en="Documentation ↗" data-ar="التوثيق ↗">Documentation ↗</a>
           </div>
-          <h4 style="margin-top:20px" data-en="Design considerations &amp; limitations" data-ar="اعتبارات التصميم والحدود">Design considerations &amp; limitations</h4>
-          <ul class="limit-list">
+          <details class="case-acc feat-acc" style="margin-top:18px"><summary><span data-en="Design considerations &amp; limitations" data-ar="اعتبارات التصميم والحدود">Design considerations &amp; limitations</span><span class="chev" aria-hidden="true"></span></summary><div class="acc-body"><ul class="limit-list">
             <li><span class="mark" aria-hidden="true">—</span><span data-en="Detects supported Laravel HTTP client calls (Http facade)." data-ar="تكتشف طلبات Laravel HTTP client المدعومة (Http facade).">Detects supported Laravel HTTP client calls (Http facade).</span></li>
             <li><span class="mark" aria-hidden="true">—</span><span data-en="Raw Guzzle and cURL requests are outside the package's current detection scope." data-ar="طلبات Guzzle وcURL المباشرة خارج نطاق الاكتشاف الحالي للحزمة.">Raw Guzzle and cURL requests are outside the package's current detection scope.</span></li>
             <li><span class="mark" aria-hidden="true">—</span><span data-en="Detection does not automatically guarantee successful external delivery." data-ar="الاكتشاف لا يضمن تلقائيًا نجاح التسليم الخارجي.">Detection does not automatically guarantee successful external delivery.</span></li>
             <li><span class="mark" aria-hidden="true">—</span><span data-en="Developers remain responsible for selecting an appropriate execution strategy." data-ar="يبقى المطوّرون مسؤولين عن اختيار استراتيجية التنفيذ المناسبة.">Developers remain responsible for selecting an appropriate execution strategy.</span></li>
             <li><span class="mark" aria-hidden="true">—</span><span data-en="Reliable delivery may require retries, idempotency, or the transactional outbox pattern." data-ar="التسليم الموثوق قد يتطلب إعادة محاولة أو idempotency أو نمط transactional outbox.">Reliable delivery may require retries, idempotency, or the transactional outbox pattern.</span></li>
-          </ul>
+          </ul></div></details>
         </div>
       </div>
     </article>
@@ -2569,6 +2859,7 @@ html[dir="rtl"] .proj-modal h3{text-align:right}
     if (heroImg) heroImg.alt = next === "ar" ? "صورة إسماعيل البرّي" : "Portrait of Ismail Elbery";
     renderDemo();
     if (window.__p4Render) window.__p4Render();
+    if (window.__p5Render) window.__p5Render();
   }
   document.getElementById("btn-en").addEventListener("click", function(){ setLang("en"); });
   document.getElementById("btn-ar").addEventListener("click", function(){ setLang("ar"); });
@@ -2581,13 +2872,24 @@ html[dir="rtl"] .proj-modal h3{text-align:right}
       var cmd = document.getElementById("install-cmd").textContent.trim();
       function done(){
         copyBtn.textContent = lang === "ar" ? "تم النسخ ✓" : "Copied ✓";
+        copyBtn.classList.add("copy-ok"); copyBtn.classList.remove("copy-fail");
         clearTimeout(copyTimer);
         copyTimer = setTimeout(function(){
           copyBtn.textContent = copyBtn.getAttribute("data-" + lang);
+          copyBtn.classList.remove("copy-ok");
+        }, 2000);
+      }
+      function failed(){
+        copyBtn.textContent = lang === "ar" ? "فشل النسخ" : "Copy failed";
+        copyBtn.classList.add("copy-fail");
+        clearTimeout(copyTimer);
+        copyTimer = setTimeout(function(){
+          copyBtn.textContent = copyBtn.getAttribute("data-" + lang);
+          copyBtn.classList.remove("copy-fail");
         }, 2000);
       }
       if (navigator.clipboard && navigator.clipboard.writeText){
-        navigator.clipboard.writeText(cmd).then(done, function(){});
+        navigator.clipboard.writeText(cmd).then(done, failed);
       } else {
         var ta = document.createElement("textarea");
         ta.value = cmd;
@@ -2595,7 +2897,7 @@ html[dir="rtl"] .proj-modal h3{text-align:right}
         ta.style.opacity = "0";
         document.body.appendChild(ta);
         ta.select();
-        try { document.execCommand("copy"); done(); } catch (e) {}
+        try { if (document.execCommand("copy")) done(); else failed(); } catch (e) { failed(); }
         document.body.removeChild(ta);
       }
     });
@@ -3224,7 +3526,12 @@ html[dir="rtl"] .proj-modal h3{text-align:right}
       }).join("");
     }
     var hc = document.getElementById("hero-proj-count");
-    if (hc) hc.textContent = PROJECTS.length;
+    if (hc){
+      hc.setAttribute("data-count", PROJECTS.length);
+      var hcSpan = hc.querySelector("span");
+      if (hcSpan) hcSpan.textContent = PROJECTS.length;
+      else hc.textContent = PROJECTS.length;
+    }
     var cc = document.getElementById("hero-code-count");
     if (cc) cc.textContent = PROJECTS.length;
     renderBadges();
@@ -3240,14 +3547,13 @@ html[dir="rtl"] .proj-modal h3{text-align:right}
     if (st.ciStatus === "passing")
       items.push('<a class="ok" href="https://github.com/IsmailElbery/laravel-transaction-guard/actions" target="_blank" rel="noopener">CI ✓</a>');
     if (st.license) items.push("<span>" + esc(st.license) + "</span>");
-    items.push("<span>PHP 8.2–8.5</span><span>Laravel 11 · 12 · 13</span>");
     box.innerHTML = items.join("");
   }
 
   function renderProjects(){
     var grid = document.getElementById("proj-grid");
     if (!grid) return;
-    grid.innerHTML = PROJECTS.map(function(p){
+    grid.innerHTML = PROJECTS.filter(function(p){ return !p.featured; }).map(function(p){
       var st = statOf(p.id), bits = [];
       if (st.latestVersion) bits.push(esc(st.latestVersion));
       if (st.downloads != null && st.downloads > 0)
@@ -3309,6 +3615,10 @@ html[dir="rtl"] .proj-modal h3{text-align:right}
       (p.demo ? '<a class="btn small" href="' + p.demo + '">' + (lang === "ar" ? "عرض تفاعلي" : "Live demo") + "</a>" : "") +
       "</div></div>";
     document.getElementById("case-modal-body").innerHTML = h;
+    if (id === "transaction-guard"){
+      var store = document.getElementById("feat-details-store");
+      if (store) document.getElementById("case-modal-body").appendChild(store);
+    }
     var title = document.querySelector("#case-modal-body h3");
     if (title) title.id = "case-modal-title";
     modalEl.hidden = false;
@@ -3323,6 +3633,12 @@ html[dir="rtl"] .proj-modal h3{text-align:right}
     if (!projState) return;
     var st = projState; projState = null;
     var modalEl = document.getElementById("case-modal");
+    var store = document.getElementById("feat-details-store");
+    var feat = document.getElementById("transaction-guard");
+    if (store && feat && store.parentNode !== feat){
+      var foot = feat.querySelector(".feat-foot");
+      if (foot) feat.insertBefore(store, foot); else feat.appendChild(store);
+    }
     modalEl.hidden = true;
     document.getElementById("case-modal-body").innerHTML = "";
     document.body.classList.remove("modal-open");
@@ -3422,18 +3738,28 @@ html[dir="rtl"] .proj-modal h3{text-align:right}
     });
   });
   function copyText(text, btn){
+    var old = btn.getAttribute("data-" + lang) || btn.textContent;
+    function restore(){
+      setTimeout(function(){
+        btn.textContent = btn.getAttribute("data-" + lang) || old;
+        btn.classList.remove("copy-ok", "copy-fail");
+      }, 2000);
+    }
     function done(){
-      var old = btn.getAttribute("data-" + lang) || btn.textContent;
       btn.textContent = lang === "ar" ? "تم النسخ ✓" : "Copied ✓";
-      setTimeout(function(){ btn.textContent = old; }, 2000);
+      btn.classList.add("copy-ok"); btn.classList.remove("copy-fail"); restore();
+    }
+    function failed(){
+      btn.textContent = lang === "ar" ? "فشل النسخ" : "Copy failed";
+      btn.classList.add("copy-fail"); restore();
     }
     if (navigator.clipboard && navigator.clipboard.writeText)
-      navigator.clipboard.writeText(text).then(done, function(){});
+      navigator.clipboard.writeText(text).then(done, failed);
     else {
       var ta = document.createElement("textarea");
       ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0";
       document.body.appendChild(ta); ta.select();
-      try { document.execCommand("copy"); done(); } catch (e) {}
+      try { if (document.execCommand("copy")) done(); else failed(); } catch (e) { failed(); }
       document.body.removeChild(ta);
     }
   }
@@ -3713,10 +4039,682 @@ html[dir="rtl"] .proj-modal h3{text-align:right}
           stats = data;
           renderStats();
           renderProjects();
+          if (window.__p5Render) window.__p5Render();
         }
       })
       .catch(function(){ /* keep last-known fallback */ });
   }
+
+
+  /* ================= Phase 5: animations & interactive visualizations ================= */
+  var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+  function motionOK(){ return !reduceMotion.matches; }
+  var p5Timers = [];
+  function p5Later(fn, ms){
+    if (!motionOK()){ fn(); return null; }
+    var t = setTimeout(fn, ms); p5Timers.push(t); return t;
+  }
+  function p5ClearTimers(){ p5Timers.forEach(clearTimeout); p5Timers = []; }
+  /* stop simulation timers when the modal closes */
+  if (window.MutationObserver && modal){
+    new MutationObserver(function(){ if (modal.hidden) p5ClearTimers(); })
+      .observe(modal, { attributes:true, attributeFilter:["hidden"] });
+  }
+  function fmtNum(n){ return Number(n).toLocaleString(lang === "ar" ? "ar-EG" : "en-US"); }
+  function animateCount(el, target, prefix, suffix, dur){
+    var span = el.querySelector("span") || el;
+    function render(v){
+      span.innerHTML = '<span dir="ltr">' + (prefix ? "<em>" + prefix + "</em>" : "") +
+        fmtNum(Math.round(v)) + (suffix ? "<em>" + suffix + "</em>" : "") + "</span>";
+    }
+    if (!motionOK()){ render(target); return; }
+    var start = null, duration = dur || 1300;
+    function frame(ts){
+      if (start === null) start = ts;
+      var p = Math.min(1, (ts - start) / duration);
+      var eased = 1 - Math.pow(1 - p, 3);
+      render(target * eased);
+      if (p < 1) requestAnimationFrame(frame); else render(target);
+    }
+    requestAnimationFrame(frame);
+  }
+
+  /* ---- hero PHP code typing (line by line, <=2s, no layout shift) ---- */
+  (function typeCode(){
+    var pre = document.querySelector(".codecard pre");
+    if (!pre) return;
+    var lines = [], cur = document.createElement("span");
+    cur.className = "cl"; lines.push(cur);
+    Array.prototype.slice.call(pre.childNodes).forEach(function(node){
+      if (node.nodeType === 3 && node.textContent.indexOf("\n") !== -1){
+        node.textContent.split("\n").forEach(function(part, idx){
+          if (idx > 0){ cur = document.createElement("span"); cur.className = "cl"; lines.push(cur); }
+          if (part) cur.appendChild(document.createTextNode(part));
+        });
+      } else {
+        cur.appendChild(node.cloneNode(true));
+      }
+    });
+    pre.innerHTML = "";
+    lines.forEach(function(l){ pre.appendChild(l); });
+    if (!motionOK()){ lines.forEach(function(l){ l.classList.add("on"); }); return; }
+    var cursor = document.createElement("span");
+    cursor.className = "typing-cursor"; cursor.setAttribute("aria-hidden", "true");
+    var step = Math.max(40, Math.min(110, 1800 / lines.length));
+    lines.forEach(function(l, i){
+      p5Later(function(){
+        l.classList.add("on");
+        l.appendChild(cursor);
+        if (i === lines.length - 1) p5Later(function(){ cursor.remove(); }, 500);
+      }, 120 + i * step);
+    });
+  })();
+
+  /* ---- animated counters (once, ease-out, final value for AT) ---- */
+  var counterEls = Array.prototype.slice.call(document.querySelectorAll(".metric b[data-count]"));
+  var countersDone = false;
+  function runCounters(){
+    if (countersDone) return; countersDone = true;
+    counterEls.forEach(function(el){
+      animateCount(el, +el.getAttribute("data-count"),
+        el.getAttribute("data-prefix") || "", el.getAttribute("data-suffix") || "", 1300);
+    });
+  }
+  function renderCountersFinal(){
+    counterEls.forEach(function(el){
+      var target = el.id === "hero-proj-count" ? PROJECTS.length : +el.getAttribute("data-count");
+      el.setAttribute("data-count", target);
+      el.setAttribute("aria-label", (el.getAttribute("data-prefix") || "") + fmtNum(target) + (el.getAttribute("data-suffix") || ""));
+      var span = el.querySelector("span");
+      if (span) span.innerHTML = '<span dir="ltr">' +
+        (el.getAttribute("data-prefix") ? "<em>" + el.getAttribute("data-prefix") + "</em>" : "") +
+        fmtNum(target) +
+        (el.getAttribute("data-suffix") ? "<em>" + el.getAttribute("data-suffix") + "</em>" : "") + "</span>";
+    });
+  }
+
+  /* ---- scroll reveal (once) + diagram triggers ---- */
+  var revealSel = ".sec-head, .sec-sub, .ach, .job, .case, .featured, .demo, .sakinah, " +
+    ".stack, .pattern-card, .test-card, .fe-card, .practice .item, .edu, .metrics, .stats-bar";
+  var revealEls = Array.prototype.slice.call(document.querySelectorAll(revealSel))
+    .filter(function(el){ return !el.closest(".modal-panel") && !el.closest(".case-full"); });
+  revealEls.forEach(function(el, i){
+    el.classList.add("reveal");
+    el.style.setProperty("--rd", (Math.min(i % 3, 2) * 60) + "ms");
+  });
+  var achPlayed = {};
+  function onReveal(el){
+    el.classList.add("in");
+    setTimeout(function(){
+      el.classList.remove("reveal");
+      el.style.removeProperty("--rd");
+    }, 900);
+    if (el.classList.contains("metrics")) runCounters();
+    if (el.id === "ach-performance") runRace();
+    if (el.classList.contains("ach-anim") && !achPlayed[el.id]){
+      achPlayed[el.id] = true; playAch(el.id);
+    }
+    if (el.classList.contains("featured") || el.classList.contains("sakinah")) playDiagram(el);
+  }
+  if ("IntersectionObserver" in window && motionOK()){
+    var revealObs = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if (!en.isIntersecting) return;
+        revealObs.unobserve(en.target);
+        onReveal(en.target);
+      });
+    }, { threshold: 0.12, rootMargin: "0px 0px -6% 0px" });
+    revealEls.forEach(function(el){ revealObs.observe(el); });
+  } else {
+    revealEls.forEach(onReveal);
+  }
+
+  /* ---- API performance race: equal tracks, 2000ms vs 1400ms (illustrative) ---- */
+  var raceRunning = false, racePlayed = false;
+  function raceEls(){
+    return {
+      fb: document.getElementById("race-fill-before"), fa: document.getElementById("race-fill-after"),
+      kb: document.getElementById("race-knob-before"), ka: document.getElementById("race-knob-after"),
+      vb: document.getElementById("race-val-before"), va: document.getElementById("race-val-after"),
+      check: document.getElementById("race-check"), imp: document.getElementById("race-improvement"),
+      status: document.getElementById("race-status")
+    };
+  }
+  function raceFinal(){
+    var r = raceEls(); if (!r.fb) return;
+    var raceBox = document.getElementById("api-race");
+    if (raceBox) raceBox.classList.remove("running");
+    r.fb.style.width = "100%"; r.fa.style.width = "100%";
+    r.kb.style.left = "100%"; r.ka.style.left = "100%";
+    r.vb.textContent = fmtNum(100); r.va.textContent = fmtNum(70);
+    r.check.classList.add("show");
+    r.imp.textContent = "~" + fmtNum(30) + "%";
+    document.querySelectorAll("#api-race .race-tags span").forEach(function(t){ t.classList.add("on"); });
+    r.status.textContent = lang === "ar"
+      ? "النتيجة: قبل 100، بعد 70 — انخفاض نسبي بنحو 30٪."
+      : "Result: before 100, after 70 — about 30% lower relative response time.";
+  }
+  function runRace(){
+    var r = raceEls(); if (!r.fb || raceRunning) return;
+    if (!motionOK()){ raceFinal(); racePlayed = true; return; }
+    raceRunning = true; racePlayed = true;
+    var raceBox = document.getElementById("api-race");
+    if (raceBox) raceBox.classList.add("running");
+    r.check.classList.remove("show");
+    r.status.textContent = "";
+    document.querySelectorAll("#api-race .race-tags span").forEach(function(t){ t.classList.remove("on"); });
+    var start = null, BEFORE = 2000, AFTER = 1400, impStart = null;
+    function frame(ts){
+      if (start === null) start = ts;
+      var t = ts - start;
+      var pb = Math.min(1, t / BEFORE), pa = Math.min(1, t / AFTER);
+      r.fb.style.width = (pb * 100) + "%"; r.kb.style.left = (pb * 100) + "%";
+      r.fa.style.width = (pa * 100) + "%"; r.ka.style.left = (pa * 100) + "%";
+      r.vb.textContent = fmtNum(Math.round(pb * 100));
+      r.va.textContent = fmtNum(Math.round(pa * 70));
+      if (pa >= 1) r.check.classList.add("show");
+      if (pb >= 1){
+        if (impStart === null) impStart = ts;
+        var pi = Math.min(1, (ts - impStart) / 600);
+        r.imp.textContent = "~" + fmtNum(Math.round(pi * 30)) + "%";
+        if (pi >= 1){
+          raceRunning = false;
+          document.querySelectorAll("#api-race .race-tags span").forEach(function(tag, i){
+            p5Later(function(){ tag.classList.add("on"); }, i * 110);
+          });
+          r.status.textContent = lang === "ar"
+            ? "النتيجة: قبل 100، بعد 70 — انخفاض نسبي بنحو 30٪."
+            : "Result: before 100, after 70 — about 30% lower relative response time.";
+          return;
+        }
+      } else {
+        r.imp.textContent = "~" + fmtNum(0) + "%";
+      }
+      requestAnimationFrame(frame);
+    }
+    requestAnimationFrame(frame);
+  }
+  var raceReplay = document.getElementById("race-replay");
+  if (raceReplay) raceReplay.addEventListener("click", function(){ raceRunning = false; runRace(); });
+  raceFinal(); /* static final state by default; reset only when the race runs */
+
+  /* ---- animated achievements ---- */
+  function playAch(id){
+    var card = document.getElementById(id); if (!card) return;
+    card.classList.remove("played");
+    card.classList.add("playing");
+    p5Later(function(){ card.classList.remove("playing"); }, 3400);
+    void card.offsetWidth;
+    /* scattered/before state first, then the centralized/after state */
+    if (motionOK() && !card.dataset.touched){
+      setCardState(card, "before");
+      p5Later(function(){ setCardState(card, "after"); }, 950);
+    } else if (motionOK() && card.dataset.replaying){
+      setCardState(card, "before");
+      p5Later(function(){ setCardState(card, "after"); }, 950);
+    } else {
+      setCardState(card, "after");
+    }
+    delete card.dataset.replaying;
+    if (id === "ach-hajj"){
+      var dots = card.querySelectorAll(".dotgrid i");
+      dots.forEach(function(d, i){ d.style.animationDelay = (i * 45) + "ms"; });
+      var big = card.querySelector(".hajj-count");
+      if (big && motionOK()){
+        big.textContent = fmtNum(0);
+        p5Later(function(){
+        var start = null;
+        (function frame(ts){
+          if (start === null) start = ts;
+          var p = Math.min(1, (ts - start) / 1500);
+          big.textContent = fmtNum(Math.round(5000 * (1 - Math.pow(1 - p, 3))));
+          if (p < 1) requestAnimationFrame(frame);
+        })(performance.now());
+        }, 950);
+      } else if (big) big.textContent = fmtNum(5000);
+      p5Later(function(){ card.classList.add("played"); }, 1010);
+    }
+    if (id === "ach-payment"){
+      var chips = card.querySelectorAll(".gw-chips span");
+      chips.forEach(function(c, i){ c.style.animationDelay = (i * 140) + "ms"; });
+      var steps = card.querySelectorAll('[data-pane="after"] .flow .step');
+      var packet = card.querySelector(".packet");
+      steps.forEach(function(st){ st.classList.remove("current"); });
+      steps.forEach(function(st, i){
+        p5Later(function(){
+          steps.forEach(function(x){ x.classList.remove("current"); });
+          st.classList.add("current");
+          if (packet && motionOK()){
+            packet.style.opacity = "1";
+            packet.style.transition = "inset-inline-start 500ms ease, opacity 200ms ease";
+            packet.style.insetInlineStart = ((i + 0.5) / steps.length * 100) + "%";
+          }
+          if (i === steps.length - 1) p5Later(function(){
+            st.classList.remove("current");
+            if (packet) packet.style.opacity = "0";
+          }, 700);
+        }, 1250 + i * 650);
+      });
+      p5Later(function(){ card.classList.add("played"); }, 60);
+    }
+    if (id === "ach-workflows") p5Later(function(){ playWorkflowAch(card); }, 950);
+    if (id === "ach-integrations"){
+      var nodes = card.querySelectorAll(".hub .node, .hub .core");
+      nodes.forEach(function(n){ n.classList.remove("on", "node-active"); });
+      nodes.forEach(function(n, i){
+        p5Later(function(){
+          n.classList.add("on", "node-active");
+          p5Later(function(){ n.classList.remove("node-active"); }, 650);
+        }, 1150 + i * 420);
+      });
+      p5Later(function(){ card.classList.add("played"); }, 1010);
+    }
+    if (id === "ach-legacy") p5Later(function(){ card.classList.add("played"); }, 1010);
+  }
+  var wfOutcome = "approved";
+  function playWorkflowAch(card){
+    var steps = card.querySelectorAll('[data-pane="after"] .flow .step');
+    var dot = card.querySelector(".req-dot");
+    if (!steps.length) return;
+    steps.forEach(function(st){ st.classList.remove("current", "rejected", "done"); });
+    if (dot){ dot.className = "req-dot"; dot.style.insetInlineStart = "4%"; }
+    card.classList.remove("played");
+    var last = steps[steps.length - 1];
+    var lastLabel = last.querySelector("span");
+    steps.forEach(function(st, i){
+      p5Later(function(){
+        steps.forEach(function(x){ x.classList.remove("current"); });
+        if (i < steps.length - 1 || wfOutcome === "approved") st.classList.add("current");
+        if (dot) dot.style.insetInlineStart = ((i + 0.5) / steps.length * 100) + "%";
+        if (i > 0) steps[i - 1].classList.add("done");
+        if (i === steps.length - 1){
+          p5Later(function(){
+            st.classList.remove("current");
+            if (wfOutcome === "approved"){
+              st.classList.add("done");
+              if (dot) dot.classList.add("done");
+              if (lastLabel){ lastLabel.setAttribute("data-en", "Audited ✓"); lastLabel.setAttribute("data-ar", "موثّق ✓"); lastLabel.textContent = lang === "ar" ? "موثّق ✓" : "Audited ✓"; }
+            } else {
+              st.classList.add("rejected");
+              if (dot) dot.classList.add("rejected");
+              if (lastLabel){ lastLabel.setAttribute("data-en", "Rejected ✕"); lastLabel.setAttribute("data-ar", "مرفوض ✕"); lastLabel.textContent = lang === "ar" ? "مرفوض ✕" : "Rejected ✕"; }
+            }
+            card.classList.add("played");
+          }, motionOK() ? 650 : 0);
+        }
+      }, 250 + i * 700);
+    });
+  }
+  document.querySelectorAll("[data-wf-outcome]").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      wfOutcome = btn.getAttribute("data-wf-outcome");
+      document.querySelectorAll("[data-wf-outcome]").forEach(function(b){
+        b.setAttribute("aria-pressed", b === btn ? "true" : "false");
+      });
+      var card = document.getElementById("ach-workflows");
+      if (card){ setCardState(card, "after"); playWorkflowAch(card); }
+    });
+  });
+  document.querySelectorAll("[data-replay]").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      var c = document.getElementById(btn.getAttribute("data-replay"));
+      if (c) c.dataset.replaying = "1";
+      playAch(btn.getAttribute("data-replay"));
+    });
+  });
+
+  /* ---- animated architecture diagrams (finite flow + node highlight + replay) ---- */
+  function diagramNodes(root){
+    return Array.prototype.slice.call(root.querySelectorAll(
+      ".funnel-bar, .wf-box, .jstep, .gw-chips span, .sk-arch .node, svg .d-box, svg .d-core, svg .d-state, svg .d-ok, svg .d-ext"));
+  }
+  function playDiagram(root){
+    if (!root) return;
+    root.classList.remove("flow-play");
+    void root.offsetWidth;
+    root.classList.add("flow-play");
+    var nodes = diagramNodes(root);
+    nodes.forEach(function(n){ n.classList.remove("node-active"); });
+    if (!motionOK()) return;
+    nodes.slice(0, 14).forEach(function(n, i){
+      p5Later(function(){
+        n.classList.add("node-active");
+        p5Later(function(){ n.classList.remove("node-active"); }, 700);
+      }, 200 + i * 320);
+    });
+    p5Later(function(){ root.classList.remove("flow-play"); }, 3200);
+  }
+  document.querySelectorAll(".case-visual").forEach(function(visual){
+    var tools = document.createElement("div");
+    tools.className = "diagram-tools";
+    var btn = document.createElement("button");
+    btn.type = "button"; btn.className = "replay-btn diagram-replay";
+    btn.innerHTML = '<span data-en="Replay flow ↻" data-ar="إعادة التدفق ↻">Replay flow ↻</span>';
+    tools.appendChild(btn);
+    visual.appendChild(tools);
+  });
+  var skArch = document.querySelector(".sk-arch");
+  if (skArch){
+    var skTools = document.createElement("div");
+    skTools.className = "diagram-tools";
+    skTools.innerHTML = '<button type="button" class="replay-btn diagram-replay"><span data-en="Replay flow ↻" data-ar="إعادة التدفق ↻">Replay flow ↻</span></button>';
+    skArch.parentNode.insertBefore(skTools, skArch.nextSibling);
+  }
+  document.addEventListener("click", function(e){
+    var btn = e.target.closest ? e.target.closest(".diagram-replay") : null;
+    if (!btn) return;
+    var root = btn.closest(".case-visual") || btn.closest(".sakinah") || btn.closest(".featured");
+    playDiagram(root);
+  });
+  /* play case diagrams when their modal opens */
+  document.querySelectorAll("[data-case-open]").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      p5Later(function(){
+        document.querySelectorAll("#case-modal-body .case-visual").forEach(playDiagram);
+      }, 350);
+    });
+  });
+
+  /* ---- featured technical-details modal ---- */
+  var featBtn = document.getElementById("feat-details-btn");
+  if (featBtn) featBtn.addEventListener("click", function(){
+    openProject("transaction-guard", featBtn, true);
+    p5Later(function(){ playDiagram(document.getElementById("case-modal-body")); }, 350);
+  });
+
+  /* ================= simulators (lazy-init on first visibility in modal) ================= */
+  var SIM5 = {
+    en:{
+      wfStart:"Create Request A on Workflow V1 to begin.",
+      wfA:"Request A created on Workflow V1 (Submitted → Officer → Manager → Approved).",
+      wfV2:"Workflow V2 published with a new Risk Review stage. Request A is untouched — it stays on V1.",
+      wfB:"Request B created on Workflow V2 — it includes the Risk Review stage.",
+      wfAdv:"Both requests advanced one stage on their own workflow version.",
+      wfDone:"Existing requests retain their original approval rules while new requests follow the updated configuration.",
+      stagesV1:["Submitted","Officer","Manager","Approved"],
+      stagesV2:["Submitted","Officer","Risk Review","Manager","Approved"],
+      payStart:"Order DEMO-1001 is Pending. Send a payment webhook to begin.",
+      payPaid:"Webhook processed inside a transaction: order locked, marked Paid, committed. Payment updates: 1.",
+      payDup:"Duplicate webhook detected by its stable reference — ignored. The order stays Paid with no extra update.",
+      payConc:"Simulated concurrent deliveries: the order lock lets exactly one transition through; the rest are duplicates.",
+      payFinal:"Five webhook deliveries. One payment state transition.",
+      payFinalN:function(n){ return n + " webhook deliveries. One payment state transition."; },
+      logRecv:"Webhook received", logValid:"Payment reference validated", logLock:"Order locked",
+      logPaid:"Order marked as PAID", logCommit:"Transaction committed",
+      logDupRecv:"Duplicate webhook received", logDup:"Duplicate event detected",
+      logNoUpdate:"No additional payment update", logConc:"Concurrent webhook received (simulated)",
+      meetStart:"Submit a meeting request to enter PENDING1.",
+      meetP1:"Request submitted — state PENDING1. The first approver is the current handler.",
+      meetP2:"First approval recorded — state PENDING2. The final approver is the current handler.",
+      meetOk:"Final approval recorded — state APPROVED. Terminal state: no further actions.",
+      meetNo:"Request rejected — state REJECTED. Terminal state: no further actions.",
+      handlerNone:"Current handler: —",
+      handler1:"Current handler: first-level approver (Chain of Responsibility, handler 1)",
+      handler2:"Current handler: final approver (Chain of Responsibility, handler 2)",
+      handlerDone:"Current handler: none — the request reached a terminal state",
+      histSubmit:"Meeting request submitted → PENDING1",
+      histApprove1:"First approval → PENDING2",
+      histApprove2:"Final approval → APPROVED",
+      histReject:function(s){ return "Rejected at " + s + " → REJECTED"; }
+    },
+    ar:{
+      wfStart:"أنشئ الطلب A على إصدار المسار V1 للبدء.",
+      wfA:"أُنشئ الطلب A على إصدار المسار V1 (تم التقديم ← الموظف ← المدير ← معتمد).",
+      wfV2:"نُشر إصدار المسار V2 مع مرحلة مراجعة مخاطر جديدة. الطلب A لم يتأثر — يبقى على V1.",
+      wfB:"أُنشئ الطلب B على إصدار المسار V2 — ويشمل مرحلة مراجعة المخاطر.",
+      wfAdv:"تقدّم الطلبان مرحلة واحدة، كلٌّ على إصدار مساره.",
+      wfDone:"الطلبات القائمة تحتفظ بقواعد موافقتها الأصلية، بينما الطلبات الجديدة تتبع الإعدادات المحدّثة.",
+      stagesV1:["تم التقديم","الموظف","المدير","معتمد"],
+      stagesV2:["تم التقديم","الموظف","مراجعة المخاطر","المدير","معتمد"],
+      payStart:"الطلب DEMO-1001 حالته Pending. أرسل Webhook دفع للبدء.",
+      payPaid:"عُولج الـ Webhook داخل معاملة: قُفل الطلب، وعُلّم مدفوعًا، واعتُمدت المعاملة. تحديثات الدفع: 1.",
+      payDup:"اكتُشف Webhook مكرر بمرجعه الثابت — وتُجاهل. يبقى الطلب مدفوعًا دون تحديث إضافي.",
+      payConc:"تسليمات متزامنة مُحاكاة: قفل الطلب يسمح بانتقال واحد بالضبط، والباقي تكرارات.",
+      payFinal:"خمسة تسليمات Webhook. انتقال واحد لحالة الدفع.",
+      payFinalN:function(n){ return n + " تسليمات Webhook. انتقال واحد لحالة الدفع."; },
+      logRecv:"استُلم Webhook", logValid:"تم التحقق من مرجع الدفع", logLock:"قُفل الطلب",
+      logPaid:"عُلّم الطلب مدفوعًا (PAID)", logCommit:"اعتُمدت المعاملة",
+      logDupRecv:"استُلم Webhook مكرر", logDup:"اكتُشف حدث مكرر",
+      logNoUpdate:"لا تحديث دفع إضافي", logConc:"استُلم Webhook متزامن (مُحاكى)",
+      meetStart:"قدّم طلب اجتماع للدخول في حالة PENDING1.",
+      meetP1:"قُدّم الطلب — الحالة PENDING1. الموافق الأول هو المسؤول الحالي.",
+      meetP2:"سُجّلت الموافقة الأولى — الحالة PENDING2. الموافق النهائي هو المسؤول الحالي.",
+      meetOk:"سُجّلت الموافقة النهائية — الحالة APPROVED. حالة نهائية: لا إجراءات أخرى.",
+      meetNo:"رُفض الطلب — الحالة REJECTED. حالة نهائية: لا إجراءات أخرى.",
+      handlerNone:"المسؤول الحالي: —",
+      handler1:"المسؤول الحالي: موافق المستوى الأول (Chain of Responsibility، المنظّم 1)",
+      handler2:"المسؤول الحالي: الموافق النهائي (Chain of Responsibility، المنظّم 2)",
+      handlerDone:"المسؤول الحالي: لا أحد — وصل الطلب إلى حالة نهائية",
+      histSubmit:"قُدّم طلب الاجتماع ← PENDING1",
+      histApprove1:"الموافقة الأولى ← PENDING2",
+      histApprove2:"الموافقة النهائية ← APPROVED",
+      histReject:function(s){ return "رُفض في " + s + " ← REJECTED"; }
+    }
+  };
+  function T(){ return SIM5[lang] || SIM5.en; }
+
+  /* ---- workflow versioning simulator ---- */
+  var wfState = null;
+  function initWorkflow(){
+    var root = document.getElementById("sim-workflow"); if (!root || root.dataset.ready) return;
+    root.dataset.ready = "1";
+    wfState = { a:false, v2:false, b:false, posA:-1, posB:-1 };
+    root.querySelectorAll("[data-wf]").forEach(function(btn){
+      btn.addEventListener("click", function(){ wfAction(btn.getAttribute("data-wf")); });
+    });
+    renderWorkflow(T().wfStart, "");
+  }
+  function wfAction(action){
+    var t = T(), msg = "", cls = "";
+    if (action === "reset"){ wfState = { a:false, v2:false, b:false, posA:-1, posB:-1 }; msg = t.wfStart; }
+    else if (action === "create-a" && !wfState.a){ wfState.a = true; wfState.posA = 0; msg = t.wfA; }
+    else if (action === "publish-v2" && wfState.a && !wfState.v2){ wfState.v2 = true; msg = t.wfV2; }
+    else if (action === "create-b" && wfState.v2 && !wfState.b){ wfState.b = true; wfState.posB = 0; msg = t.wfB; }
+    else if (action === "advance"){
+      var moved = false;
+      if (wfState.a && wfState.posA < t.stagesV1.length - 1){ wfState.posA++; moved = true; }
+      if (wfState.b && wfState.posB < t.stagesV2.length - 1){ wfState.posB++; moved = true; }
+      var doneA = wfState.a && wfState.posA === t.stagesV1.length - 1;
+      var doneB = wfState.b && wfState.posB === t.stagesV2.length - 1;
+      if (doneA && doneB){ msg = t.wfDone; cls = "good"; }
+      else if (moved) msg = t.wfAdv;
+    }
+    if (msg) renderWorkflow(msg, cls);
+  }
+  function renderWorkflow(msg, cls){
+    var root = document.getElementById("sim-workflow"); if (!root || !wfState) return;
+    var t = T();
+    var msgEl = root.querySelector("[data-wf-msg]");
+    msgEl.textContent = msg; msgEl.className = "sim-msg" + (cls ? " " + cls : "");
+    function lane(name, created, pos, stages){
+      var el = root.querySelector('[data-wf-lane="' + name + '"]');
+      el.querySelector("[data-wf-badge]").hidden = !created;
+      var box = el.querySelector("[data-wf-stages]");
+      if (!created){
+        box.innerHTML = '<span class="sim-empty">' + esc(lang === "ar" ? "لم يُنشأ بعد." : "Not created yet.") + "</span>";
+        return;
+      }
+      box.innerHTML = stages.map(function(st, i){
+        var c = "sim-stage" + (st === t.stagesV2[2] && stages === t.stagesV2 ? " new-stage" : "") +
+          (i < pos ? " done" : "") + (i === pos ? (pos === stages.length - 1 ? " done" : " current") : "");
+        return (i ? '<span class="sim-sep" aria-hidden="true">→</span>' : "") +
+          '<span class="' + c + '">' + esc(st) + (i < pos || (i === pos && pos === stages.length - 1) ? " ✓" : "") + "</span>";
+      }).join("");
+    }
+    lane("a", wfState.a, wfState.posA, t.stagesV1);
+    lane("b", wfState.b, wfState.posB, t.stagesV2);
+    var doneA = wfState.a && wfState.posA === t.stagesV1.length - 1;
+    var doneB = wfState.b && wfState.posB === t.stagesV2.length - 1;
+    var canAdvance = (wfState.a && !doneA) || (wfState.b && !doneB);
+    root.querySelector('[data-wf="create-a"]').disabled = wfState.a;
+    root.querySelector('[data-wf="publish-v2"]').disabled = !wfState.a || wfState.v2;
+    root.querySelector('[data-wf="create-b"]').disabled = !wfState.v2 || wfState.b;
+    root.querySelector('[data-wf="advance"]').disabled = !canAdvance;
+  }
+
+  /* ---- payment webhook simulator ---- */
+  var payState = null;
+  function initPayment(){
+    var root = document.getElementById("sim-payment"); if (!root || root.dataset.ready) return;
+    root.dataset.ready = "1";
+    payState = { received:0, updates:0, duplicates:0, paid:false, log:[], busy:false };
+    root.querySelectorAll("[data-pay]").forEach(function(btn){
+      btn.addEventListener("click", function(){ payAction(btn.getAttribute("data-pay")); });
+    });
+    renderPayment(T().payStart, "");
+  }
+  function payLog(key, cls){
+    payState.log.push({ n: payState.log.length + 1, key: key, cls: cls || "" });
+  }
+  function payDeliver(concurrent){
+    var t = T();
+    payState.received++;
+    if (!payState.paid){
+      payState.paid = true; payState.updates++;
+      payLog(concurrent ? "logConc" : t.logRecv);
+      payLog("logValid"); payLog("logLock"); payLog("logPaid", "ok"); payLog("logCommit", "ok");
+      return "paid";
+    }
+    payState.duplicates++;
+    payLog(concurrent ? "logConc" : t.logDupRecv, "dup");
+    payLog("logDup", "dup"); payLog("logNoUpdate", "dup");
+    return "dup";
+  }
+  function payAction(action){
+    var t = T();
+    if (action === "reset"){
+      payState = { received:0, updates:0, duplicates:0, paid:false, log:[], busy:false };
+      renderPayment(t.payStart, ""); return;
+    }
+    if (payState.busy) return;
+    if (action === "send" || action === "resend"){
+      var res = payDeliver(false);
+      renderPayment(res === "paid" ? t.payPaid : t.payDup, res === "paid" ? "good" : "");
+    } else if (action === "concurrent"){
+      payState.busy = true; renderPayment(t.payConc, "");
+      var n = 0;
+      (function step(){
+        payDeliver(true); n++;
+        renderPayment(t.payConc, "");
+        if (n < 3) p5Later(step, 420);
+        else { payState.busy = false; renderPayment(t.payConc, "good"); }
+      })();
+    }
+  }
+  function renderPayment(msg, cls){
+    var root = document.getElementById("sim-payment"); if (!root || !payState) return;
+    var t = T();
+    var msgEl = root.querySelector("[data-pay-msg]");
+    msgEl.textContent = msg; msgEl.className = "sim-msg" + (cls ? " " + cls : "");
+    root.querySelector('[data-pay-count="received"]').textContent = fmtNum(payState.received);
+    root.querySelector('[data-pay-count="updates"]').textContent = fmtNum(payState.updates);
+    root.querySelector('[data-pay-count="duplicates"]').textContent = fmtNum(payState.duplicates);
+    var status = root.querySelector("[data-pay-status]");
+    status.textContent = payState.paid ? "Paid" : "Pending";
+    root.querySelector("[data-pay-status-wrap]").classList.toggle("paid", payState.paid);
+    root.querySelector("[data-pay-log]").innerHTML = payState.log.map(function(l){
+      return '<li class="' + l.cls + '">[' + (l.n < 10 ? "0" : "") + l.n + "] " + esc(t[l.key] || l.key) + "</li>";
+    }).join("");
+    var fin = root.querySelector("[data-pay-final]");
+    fin.textContent = (payState.received >= 5 && payState.updates === 1)
+      ? (payState.received === 5 ? t.payFinal : t.payFinalN(fmtNum(payState.received))) : "";
+    root.querySelector('[data-pay="resend"]').disabled = payState.received === 0 || payState.busy;
+    root.querySelector('[data-pay="send"]').disabled = payState.busy;
+    root.querySelector('[data-pay="concurrent"]').disabled = payState.busy;
+  }
+
+  /* ---- meeting approval simulator ---- */
+  var meetState = null;
+  function initMeeting(){
+    var root = document.getElementById("sim-meeting"); if (!root || root.dataset.ready) return;
+    root.dataset.ready = "1";
+    meetState = { state:null, history:[] };
+    root.querySelectorAll("[data-meet]").forEach(function(btn){
+      btn.addEventListener("click", function(){ meetAction(btn.getAttribute("data-meet")); });
+    });
+    renderMeeting(T().meetStart, "");
+  }
+  function meetAction(action){
+    var t = T(), msg = "", cls = "";
+    if (action === "reset"){ meetState = { state:null, history:[] }; msg = t.meetStart; }
+    else if (action === "submit" && !meetState.state){
+      meetState.state = "PENDING1"; meetState.history.push("submit"); msg = t.meetP1;
+    } else if (action === "approve" && meetState.state === "PENDING1"){
+      meetState.state = "PENDING2"; meetState.history.push("approve1"); msg = t.meetP2;
+    } else if (action === "approve" && meetState.state === "PENDING2"){
+      meetState.state = "APPROVED"; meetState.history.push("approve2"); msg = t.meetOk; cls = "good";
+    } else if (action === "reject" && (meetState.state === "PENDING1" || meetState.state === "PENDING2")){
+      meetState.history.push("reject:" + meetState.state);
+      meetState.state = "REJECTED"; msg = t.meetNo; cls = "bad";
+    }
+    if (msg) renderMeeting(msg, cls);
+  }
+  function renderMeeting(msg, cls){
+    var root = document.getElementById("sim-meeting"); if (!root || !meetState) return;
+    var t = T(), st = meetState.state;
+    var msgEl = root.querySelector("[data-meet-msg]");
+    msgEl.textContent = msg; msgEl.className = "sim-msg" + (cls ? " " + cls : "");
+    root.querySelectorAll("[data-meet-state]").forEach(function(chip){
+      var name = chip.getAttribute("data-meet-state");
+      chip.classList.toggle("current", name === st);
+      chip.classList.toggle("done",
+        (name === "PENDING1" && (st === "PENDING2" || st === "APPROVED")) ||
+        (name === "PENDING2" && st === "APPROVED"));
+    });
+    var terminal = st === "APPROVED" || st === "REJECTED";
+    root.querySelector('[data-meet="submit"]').disabled = !!st;
+    root.querySelector('[data-meet="approve"]').disabled = !(st === "PENDING1" || st === "PENDING2");
+    root.querySelector('[data-meet="reject"]').disabled = !(st === "PENDING1" || st === "PENDING2");
+    root.querySelector("[data-meet-handler]").innerHTML = "<b>" + esc(
+      st === "PENDING1" ? t.handler1 : st === "PENDING2" ? t.handler2 :
+      terminal ? t.handlerDone : t.handlerNone) + "</b>";
+    root.querySelector("[data-meet-history]").innerHTML = meetState.history.map(function(h){
+      var txt = h === "submit" ? t.histSubmit : h === "approve1" ? t.histApprove1 :
+        h === "approve2" ? t.histApprove2 : t.histReject(h.slice(7));
+      return '<li><span class="mark" aria-hidden="true">•</span><span>' + esc(txt) + "</span></li>";
+    }).join("");
+  }
+
+  /* lazy-init simulators when they first become visible (case modal open) */
+  var simInits = { "sim-workflow": initWorkflow, "sim-payment": initPayment, "sim-meeting": initMeeting };
+  if ("IntersectionObserver" in window){
+    var simObs = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if (en.isIntersecting && simInits[en.target.id]){
+          simInits[en.target.id]();
+          simObs.unobserve(en.target);
+        }
+      });
+    }, { threshold: 0.05 });
+    Object.keys(simInits).forEach(function(id){
+      var el = document.getElementById(id);
+      if (el) simObs.observe(el);
+    });
+  } else {
+    Object.keys(simInits).forEach(function(id){ simInits[id](); });
+  }
+
+  /* language switch: re-render dynamic Phase 5 text in the new language */
+  window.__p5Render = function(){
+    renderCountersFinal();
+    if (racePlayed && !raceRunning) raceFinal();
+    var hajj = document.querySelector(".hajj-count");
+    if (hajj) hajj.textContent = fmtNum(5000);
+    if (wfState) renderWorkflow(T().wfStart, "");
+    if (payState) renderPayment(payState.paid ? T().payPaid : T().payStart, "");
+    if (meetState) renderMeeting(T().meetStart, "");
+    renderStatsUpdated();
+  };
+  function renderStatsUpdated(){
+    var el = document.getElementById("stats-updated");
+    if (!el) return;
+    if (!stats.lastUpdated){ el.textContent = ""; return; }
+    var d = new Date(stats.lastUpdated + "T00:00:00");
+    var when = isNaN(d) ? stats.lastUpdated
+      : d.toLocaleDateString(lang === "ar" ? "ar-EG" : "en-GB", { day:"numeric", month:"short", year:"numeric" });
+    el.textContent = (lang === "ar" ? "آخر تحديث للإحصائيات: " : "Statistics last updated: ") + when;
+  }
+  renderStatsUpdated();
 
 })();
 </script>
