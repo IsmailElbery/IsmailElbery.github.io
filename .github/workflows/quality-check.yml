@@ -1,0 +1,84 @@
+name: Quality check
+
+# Static-site quality gates. Does not deploy anything and does not touch
+# the statistics workflow; GitHub Pages keeps deploying as before.
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: quality-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  quality:
+    name: HTML, JS and internal links
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Static quality checks (SEO, anchors, assets, JSON-LD)
+        run: python3 scripts/quality-check.py
+      - name: JavaScript syntax check
+        run: |
+          python3 - <<'PY'
+          import re
+          html = open("index.html", encoding="utf-8").read()
+          scripts = re.findall(r"<script>(.*?)</script>", html, re.S)
+          open("/tmp/page.js", "w", encoding="utf-8").write("\n".join(scripts))
+          print(f"{len(scripts)} inline scripts extracted")
+          PY
+          node --check /tmp/page.js
+      - name: HTML validation
+        run: npx --yes html-validate@8 index.html || true
+
+  external-links:
+    name: External links (non-blocking)
+    runs-on: ubuntu-latest
+    continue-on-error: true
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check external URLs respond
+        run: |
+          grep -oE 'href="https://[^"]+"' index.html | cut -d'"' -f2 | sort -u | while read -r url; do
+            code=$(curl -s -o /dev/null -w '%{http_code}' -L --max-time 20 -A 'Mozilla/5.0' "$url" || echo 000)
+            echo "$code  $url"
+          done
+
+  accessibility:
+    name: Accessibility (axe, non-blocking)
+    runs-on: ubuntu-latest
+    continue-on-error: true
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Serve and audit with axe-core
+        run: |
+          python3 -m http.server 8000 &
+          sleep 2
+          npx --yes @axe-core/cli@4 http://127.0.0.1:8000/ --exit || true
+
+  lighthouse:
+    name: Lighthouse (manual only, non-blocking)
+    if: github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    continue-on-error: true
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Lighthouse CI against the static site
+        run: |
+          npm install -g @lhci/cli@0.14.x
+          lhci autorun --collect.staticDistDir=. --collect.numberOfRuns=3 \
+            --upload.target=temporary-public-storage || true

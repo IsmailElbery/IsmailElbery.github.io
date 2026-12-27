@@ -5,27 +5,33 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
 <script>document.documentElement.classList.add("js");try{var t=localStorage.getItem("theme");if(t==="dark"||t==="light"){document.documentElement.setAttribute("data-theme",t);}}catch(e){}</script>
-<meta name="description" content="Senior Backend Engineer in Riyadh with 6+ years of experience building enterprise Laravel applications, REST APIs, payment integrations, and full-stack solutions using Angular and Vue.js. | إسماعيل البرّي — مهندس Backend أول في الرياض">
-<meta property="og:title" content="Ismail Elbery — Senior Backend Engineer &amp; Full-Stack Developer">
-<meta property="og:description" content="Explore enterprise systems, engineering case studies, open-source Laravel packages, and full-stack applications built with PHP, Laravel, Angular, and Vue.js.">
+<meta name="description" id="meta-description" content="Senior Backend Engineer in Riyadh with 6+ years of experience in PHP, Laravel, enterprise APIs, payment integrations, Angular and Vue.js.">
+<meta name="author" content="Ismail Elbery">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta property="og:title" content="Ismail Elbery | Senior Backend Engineer">
+<meta property="og:description" content="Enterprise applications, Laravel packages, payment integrations and interactive engineering case studies.">
 <meta property="og:type" content="profile">
 <meta property="og:url" content="https://ismailelbery.github.io/">
 <meta property="og:image" content="https://ismailelbery.github.io/assets/og-image.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Ismail Elbery — Senior Backend Engineer | Full-Stack Experience, Riyadh">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:alt" content="Ismail Elbery — Senior Backend Engineer | Full-Stack Experience, Riyadh, Saudi Arabia">
 <meta property="og:locale" content="en_US">
 <meta property="og:locale:alternate" content="ar_SA">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Ismail Elbery — Senior Backend Engineer &amp; Full-Stack Developer">
-<meta name="twitter:description" content="Explore enterprise systems, engineering case studies, open-source Laravel packages, and full-stack applications built with PHP, Laravel, Angular, and Vue.js.">
+<meta name="twitter:title" content="Ismail Elbery | Senior Backend Engineer">
+<meta name="twitter:description" content="PHP, Laravel, Angular, Vue.js and enterprise software engineering.">
 <meta name="twitter:image" content="https://ismailelbery.github.io/assets/og-image.png">
 <meta name="twitter:image:alt" content="Ismail Elbery — Senior Backend Engineer | Full-Stack Experience, Riyadh">
 <meta name="theme-color" content="#0d1424">
 <link rel="canonical" href="https://ismailelbery.github.io/">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23e8261a'/%3E%3Ctext x='32' y='43' font-family='Arial,sans-serif' font-size='28' font-weight='700' fill='%23ffffff' text-anchor='middle'%3EIE%3C/text%3E%3C/svg%3E">
 <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png">
-<title>Ismail Elbery | Senior Backend Engineer | Laravel, Angular &amp; Vue.js</title>
+<link rel="icon" href="assets/favicon.ico" sizes="16x16 32x32 48x48">
+<link rel="manifest" href="assets/site.webmanifest">
+<link rel="preload" as="image" href="assets/ismail-elbery.webp" type="image/webp" fetchpriority="high">
+<title>Ismail Elbery | Senior Backend Engineer | PHP &amp; Laravel</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -1099,9 +1105,161 @@ html[lang="ar"] .sim-log{direction:rtl;text-align:right}
   html.js .featured .feat-details-store{display:block}
 }
 
+
+/* ===== Phase 6: performance, SEO, accessibility & final polish ===== */
+:root{--warn:#b45309}
+:root[data-theme="dark"]{--warn:#f0a04b}
+body{overflow-x:clip}
+img,svg,video{max-width:100%}
+section[id],footer[id],.job[id],article[id],.demo[id],.featured[id],.sakinah[id]{scroll-margin-top:78px}
+main:focus{outline:none}
+/* skip link */
+.skip-link{position:absolute;top:-60px;inset-inline-start:16px;z-index:100;background:var(--ink);color:var(--bg);font-weight:700;text-decoration:none;padding:12px 18px;border-radius:0 0 12px 12px;transition:top var(--motion-fast) ease}
+.skip-link:focus{top:0}
+/* stronger, consistent focus */
+:focus-visible{outline:3px solid var(--php);outline-offset:2px}
+/* comfortable touch targets */
+.lang button{min-height:44px}
+.theme-btn{width:44px;height:44px;min-height:44px}
+.replay-btn,.wf-outcome button{min-height:40px;padding:8px 14px}
+.case-permalink{padding:10px 2px;min-height:40px}
+.tabbar a{min-height:52px}
+/* --- achievement compaction (rows toward 650-800px) --- */
+.ach-grid{gap:14px}
+.ach{padding:18px}
+.ach h3{font-size:1.08rem}
+.ach .where{margin-bottom:10px}
+.ba-switch{margin-bottom:12px}
+.ach.enhanced .ba .box{min-height:78px;padding:11px 14px}
+.chart{margin-top:12px;padding:12px 14px 10px}
+.chart-head{margin-bottom:10px}
+.chart-pane{min-height:66px}
+.ach .impact{padding-top:12px;font-size:.93rem}
+.ach-more{margin-top:12px;border-top:1px solid var(--line);padding-top:6px}
+.ach-more summary{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:40px;font-weight:600;font-size:.9rem;color:var(--php);cursor:pointer;list-style:none}
+.ach-more summary::-webkit-details-marker{display:none}
+.ach-more summary .chev{flex:none;width:8px;height:8px;border-inline-end:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg);transition:transform .25s ease;margin-inline-end:3px}
+.ach-more[open] summary .chev{transform:rotate(225deg)}
+.ach-more .ach-tech{margin-top:8px}
+.ach-more .ach-rel{margin:10px 0 2px}
+/* --- case-study compaction (cards toward 550-750px) + sim badge/actions --- */
+.case-grid{gap:14px}
+.case{padding:18px}
+.case .where{margin-bottom:10px}
+.case-stats{padding:10px 6px;margin-bottom:12px}
+.case dl{gap:10px;margin-bottom:10px}
+.case dd{font-size:.93rem}
+.case-grid .key-decision{padding:13px 15px;margin-bottom:12px}
+.key-decision p{font-size:.93rem}
+.sim-badge{margin:14px 0 10px}
+.sim-badge span{display:inline-flex;align-items:center;gap:6px;font-size:.8rem;font-weight:700;color:var(--php);background:var(--chip);border:1px solid color-mix(in srgb,var(--php) 40%,var(--line));border-radius:999px;padding:5px 12px}
+.case-actions{display:grid;gap:8px;margin-top:0}
+.case-actions .case-explore{margin-top:0}
+.case-sim-btn{justify-content:center;width:100%}
+html:not(.js) .case-sim-btn,html:not(.js) .sim-badge{display:none}
+.modal-panel .case-actions,.modal-panel .sim-badge{display:none}
+/* --- API comparison: static proportional final state --- */
+.race-fill{transition:width 600ms var(--ease-out)}
+.race-knob{transition:left 600ms var(--ease-out)}
+.race-saved{position:absolute;top:0;bottom:0;left:70%;width:30%;border-radius:0 7px 7px 0;background:repeating-linear-gradient(45deg,color-mix(in srgb,var(--ok) 26%,var(--surface)) 0 7px,color-mix(in srgb,var(--ok) 12%,var(--surface)) 7px 14px);border-inline-start:2px dashed var(--ok);display:flex;align-items:center;justify-content:center;opacity:0;transition:opacity 500ms ease 250ms;overflow:hidden}
+.race-saved span{font-size:.72rem;font-weight:800;color:var(--ok);white-space:nowrap;padding:0 4px}
+.api-race.proportional .race-saved{opacity:1}
+.api-race.proportional .race-check{right:auto;left:70%;transform:translate(-50%,-50%) scale(1);transition:left 600ms var(--ease-out),transform var(--motion-medium) var(--ease-out)}
+.api-race.proportional #race-knob-after{opacity:0}
+.race-result b{font-size:1.6rem}
+#race-replay:disabled{opacity:.5;cursor:not-allowed}
+/* contact availability */
+.availability{display:flex;align-items:center;gap:9px;font-weight:600;color:var(--ok);margin:0 0 20px}
+.avail-dot{flex:none;width:10px;height:10px;border-radius:50%;background:var(--fill-ok);box-shadow:0 0 0 4px color-mix(in srgb,var(--ok) 18%,transparent)}
+/* 200% zoom / narrow widths: keep lanes and counters readable */
+@media(max-width:380px){
+  .race-lane{grid-template-columns:44px 1fr 38px;gap:7px}
+  .race-saved span{font-size:.64rem}
+  .sim-counters{grid-template-columns:1fr 1fr}
+  .case-stats{grid-template-columns:1fr 1fr}
+}
+@media (prefers-reduced-motion:reduce){
+  .race-fill,.race-knob,.race-saved,.skip-link{transition:none!important}
+}
+@media print{
+  .skip-link,.tabbar,header{display:none!important}
+  .ach-more{display:block}
+}
+
+/* Phase 6 compaction round 2 (measured against audit capture) */
+.ach{padding:16px}
+.ach.enhanced .ba .box{min-height:0;font-size:.92rem;line-height:1.55}
+.chart-pane{min-height:56px}
+.race-tags{margin-top:5px}
+.race-tags span{font-size:.7rem;padding:1px 8px}
+.race-result{align-items:center}
+.race-result b{font-size:1.45rem}
+.race-knob{width:14px;height:14px}
+.case h3{font-size:1.06rem;line-height:1.4}
+.case-stats b{font-size:1.08rem}
+.case-grid .case dl dd,.case-grid .key-decision p{
+  font-size:.9rem;line-height:1.55;display:-webkit-box;-webkit-line-clamp:4;
+  -webkit-box-orient:vertical;overflow:hidden}
+.key-decision h4{font-size:1.02rem;margin:4px 0 6px}
+.tech-wrap{padding-top:12px}
+.sim-badge{margin:10px 0 8px}
 </style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Person",
+      "@id": "https://ismailelbery.github.io/#person",
+      "name": "Ismail Elbery",
+      "alternateName": "إسماعيل البرّي",
+      "url": "https://ismailelbery.github.io/",
+      "image": "https://ismailelbery.github.io/assets/ismail-elbery.jpg",
+      "jobTitle": "Senior Backend Engineer",
+      "email": "mailto:ismail.bery@gmail.com",
+      "address": { "@type": "PostalAddress", "addressLocality": "Riyadh", "addressCountry": "SA" },
+      "alumniOf": { "@type": "CollegeOrUniversity", "name": "Mansoura University" },
+      "knowsAbout": ["PHP", "Laravel", "Angular", "Vue.js", "Software Architecture", "REST APIs", "Database Optimization", "Payment Integrations", "Enterprise Integrations", "Software Testing"],
+      "sameAs": ["https://github.com/IsmailElbery", "https://www.linkedin.com/in/ismail-elbery"]
+    },
+    {
+      "@type": "ProfilePage",
+      "@id": "https://ismailelbery.github.io/#profile",
+      "url": "https://ismailelbery.github.io/",
+      "name": "Ismail Elbery | Senior Backend Engineer | PHP & Laravel",
+      "inLanguage": ["en", "ar"],
+      "mainEntity": { "@id": "https://ismailelbery.github.io/#person" }
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://ismailelbery.github.io/#website",
+      "url": "https://ismailelbery.github.io/",
+      "name": "Ismail Elbery — Portfolio",
+      "inLanguage": ["en", "ar"],
+      "publisher": { "@id": "https://ismailelbery.github.io/#person" }
+    },
+    {
+      "@type": "SoftwareSourceCode",
+      "name": "Laravel Transaction Guard",
+      "codeRepository": "https://github.com/IsmailElbery/laravel-transaction-guard",
+      "programmingLanguage": "PHP",
+      "runtimePlatform": "Laravel",
+      "author": { "@id": "https://ismailelbery.github.io/#person" }
+    },
+    {
+      "@type": "SoftwareApplication",
+      "name": "Sakinah — Qur'an & Sunnah",
+      "operatingSystem": "Android",
+      "applicationCategory": "LifestyleApplication",
+      "url": "https://play.google.com/store/apps/details?id=website.sakinah.app",
+      "author": { "@id": "https://ismailelbery.github.io/#person" }
+    }
+  ]
+}
+</script>
 </head>
 <body>
+<a class="skip-link" href="#top" data-en="Skip to main content" data-ar="تخطَّ إلى المحتوى الرئيسي">Skip to main content</a>
 
 <header>
   <div class="wrap bar">
@@ -1122,7 +1280,7 @@ html[lang="ar"] .sim-log{direction:rtl;text-align:right}
   </div>
 </header>
 
-<main id="top" class="wrap">
+<main id="top" class="wrap" tabindex="-1">
 
   <!-- HERO -->
   <div class="hero" id="home">
@@ -1132,7 +1290,7 @@ html[lang="ar"] .sim-log{direction:rtl;text-align:right}
         <h1 class="hero-anim" style="--d:0ms" data-en="Ismail Elbery" data-ar="إسماعيل البرّي">Ismail Elbery</h1>
         <div class="hero-intro">
           <figure class="hero-photo hero-anim-fade" style="--d:100ms">
-            <img id="hero-img" src="assets/ismail-elbery.jpg" width="480" height="600" alt="Portrait of Ismail Elbery" fetchpriority="high" decoding="async">
+            <picture><source srcset="assets/ismail-elbery.webp" type="image/webp"><img id="hero-img" src="assets/ismail-elbery.jpg" width="480" height="600" alt="Portrait of Ismail Elbery" fetchpriority="high" decoding="async"></picture>
           </figure>
           <p class="role hero-anim" style="--d:80ms" data-en="Senior Backend Engineer | <span class=&quot;nb&quot;>Full-Stack Experience</span>" data-ar="Senior Backend Engineer | <span class=&quot;nb&quot;>Full-Stack Experience</span>">Senior Backend Engineer | <span class="nb">Full-Stack Experience</span></p>
           <p class="lede hero-anim" style="--d:150ms" data-en="Senior Backend Engineer with 6+ years of experience building enterprise applications across government, finance, education, and logistics. Specialized in PHP, Laravel, scalable APIs, and system integrations, with hands-on Angular and Vue.js experience."
@@ -1284,7 +1442,7 @@ html[lang="ar"] .sim-log{direction:rtl;text-align:right}
             <div>
               <div class="race-lane after">
                 <span class="rl" data-en="After" data-ar="بعد">After</span>
-                <div class="race-track" aria-hidden="true"><div class="race-fill after" id="race-fill-after"></div><span class="race-knob" id="race-knob-after"></span><span class="race-check" id="race-check" aria-hidden="true">✓</span></div>
+                <div class="race-track" aria-hidden="true"><div class="race-fill after" id="race-fill-after"></div><div class="race-saved" id="race-saved"><span dir="ltr">−30%</span></div><span class="race-knob" id="race-knob-after"></span><span class="race-check" id="race-check" aria-hidden="true">✓</span></div>
                 <span class="rv" id="race-val-after">70</span>
               </div>
               <div class="race-tags" id="race-tags-after">
@@ -1304,7 +1462,7 @@ html[lang="ar"] .sim-log{direction:rtl;text-align:right}
             <button type="button" class="replay-btn" id="race-replay"><span data-en="Replay comparison ↻" data-ar="إعادة المقارنة ↻">Replay comparison ↻</span></button>
             <a class="rel-link" href="#expertise-practices" data-en="View optimization details →" data-ar="عرض تفاصيل التحسين ←">View optimization details →</a>
           </div>
-          <p class="chart-note" style="margin:10px 0 0" data-en="Illustrative comparison based on the measured relative improvement. Before optimization is indexed at 100, after at 70 — animation durations are illustrative, not measured response times." data-ar="مقارنة توضيحية مبنية على التحسّن النسبي المقاس. قبل التحسين مؤشره 100 وبعده 70 — مدد الأنيميشن توضيحية وليست أزمنة استجابة مقاسة.">Illustrative comparison based on the measured relative improvement. Before optimization is indexed at 100, after at 70 — animation durations are illustrative, not measured response times.</p>
+          <p class="chart-note ach-note" style="margin:10px 0 0" data-en="Illustrative comparison based on the measured relative improvement. Before optimization is indexed at 100, after at 70 — animation durations are illustrative, not measured response times." data-ar="مقارنة توضيحية مبنية على التحسّن النسبي المقاس. قبل التحسين مؤشره 100 وبعده 70 — مدد الأنيميشن توضيحية وليست أزمنة استجابة مقاسة.">Illustrative comparison based on the measured relative improvement. Before optimization is indexed at 100, after at 70 — animation durations are illustrative, not measured response times.</p>
         </div>
         <p class="impact" data-en="Impact: <b>~30% lower response time</b> on optimized endpoints and fewer unnecessary database operations." data-ar="الأثر: <b>انخفاض زمن الاستجابة بنحو 30%</b> في الـ endpoints المحسّنة وعمليات قاعدة بيانات غير ضرورية أقل.">Impact: <b>~30% lower response time</b> on optimized endpoints and fewer unnecessary database operations.</p>
       <p class="ach-rel"><a href="#expertise-practices" data-en="Related: Engineering Practices →" data-ar="مرتبط: الممارسات الهندسية ←">Related: Engineering Practices →</a></p>
@@ -1450,7 +1608,7 @@ foreach ($users as $user) {
     <div class="job current" id="job-tvis">
       <div class="when"><span data-en="Feb 2025 — " data-ar="فبراير 2025 — ">Feb 2025 — </span><span class="now" data-en="Present" data-ar="حتى الآن">Present</span><span class="current-badge" data-en="Current position" data-ar="الوظيفة الحالية">Current position</span><span class="duration" data-start="2025-02" data-end="present"></span></div>
       <div>
-        <h3 data-en="Senior Backend Engineer" data-ar="مهندس Backend أول">Senior Backend Engineer</h3>
+        <h3 data-en="Senior Backend Engineer" data-ar="Senior Backend Engineer">Senior Backend Engineer</h3>
         <p class="org">TVIS · <span data-en="Riyadh, Saudi Arabia" data-ar="الرياض، السعودية">Riyadh, Saudi Arabia</span></p>
         <ul>
           <li data-en="Built a <b>Hajj and Umrah logistics platform serving 5,000+ users</b>, integrating payment gateways and SMS services." data-ar="بنيت <b>منصّة لوجستيات حج وعمرة تخدم أكثر من 5,000 مستخدم</b>، مع تكامل بوابات دفع وخدمات رسائل SMS.">Built a <b>Hajj and Umrah logistics platform serving 5,000+ users</b>, integrating payment gateways and SMS services.</li>
@@ -1643,8 +1801,12 @@ foreach ($users as $user) {
           </div>
         </div>
       
+        <p class="sim-badge"><span data-en="▶ Interactive Workflow" data-ar="▶ مسار تفاعلي">▶ Interactive Workflow</span></p>
+        <div class="case-actions">
         <button type="button" class="btn primary case-explore" data-case-open="case-massar" aria-haspopup="dialog"><span data-en="Explore Case Study" data-ar="استكشف دراسة الحالة">Explore Case Study</span><span aria-hidden="true">→</span></button>
+        <button type="button" class="btn case-sim-btn" data-case-sim="case-massar" aria-haspopup="dialog" aria-label="Try the interactive workflow simulation" data-aria-en="Try the interactive workflow simulation" data-aria-ar="جرّب محاكاة مسار الموافقة التفاعلية"><span data-en="Try Simulation" data-ar="جرّب المحاكاة">Try Simulation</span><span aria-hidden="true">▶</span></button>
         <a class="case-permalink" href="#case-massar" data-en="Direct link to this case study" data-ar="رابط مباشر لدراسة الحالة">Direct link to this case study</a>
+        </div>
       </article>
     <article class="case payment" id="case-payment">
         <h3 data-en="Payment Gateway Integrations" data-ar="تكاملات بوابات الدفع">Payment Gateway Integrations</h3>
@@ -1776,8 +1938,12 @@ foreach ($users as $user) {
           </div>
         </div>
       
+        <p class="sim-badge"><span data-en="▶ Webhook Simulator" data-ar="▶ محاكي Webhook">▶ Webhook Simulator</span></p>
+        <div class="case-actions">
         <button type="button" class="btn primary case-explore" data-case-open="case-payment" aria-haspopup="dialog"><span data-en="Explore Case Study" data-ar="استكشف دراسة الحالة">Explore Case Study</span><span aria-hidden="true">→</span></button>
+        <button type="button" class="btn case-sim-btn" data-case-sim="case-payment" aria-haspopup="dialog" aria-label="Try the payment webhook simulator" data-aria-en="Try the payment webhook simulator" data-aria-ar="جرّب محاكي Webhook الدفع"><span data-en="Try Simulation" data-ar="جرّب المحاكاة">Try Simulation</span><span aria-hidden="true">▶</span></button>
         <a class="case-permalink" href="#case-payment" data-en="Direct link to this case study" data-ar="رابط مباشر لدراسة الحالة">Direct link to this case study</a>
+        </div>
       </article>
     <article class="case meeting" id="case-meeting">
         <h3 data-en="Enterprise Meeting &amp; Approval Management System" data-ar="نظام مؤسسي لإدارة الاجتماعات والموافقات">Enterprise Meeting &amp; Approval Management System</h3>
@@ -1975,8 +2141,12 @@ foreach ($users as $user) {
           </div>
         </div>
       
+        <p class="sim-badge"><span data-en="▶ Approval Simulator" data-ar="▶ محاكي الموافقة">▶ Approval Simulator</span></p>
+        <div class="case-actions">
         <button type="button" class="btn primary case-explore" data-case-open="case-meeting" aria-haspopup="dialog"><span data-en="Explore Case Study" data-ar="استكشف دراسة الحالة">Explore Case Study</span><span aria-hidden="true">→</span></button>
+        <button type="button" class="btn case-sim-btn" data-case-sim="case-meeting" aria-haspopup="dialog" aria-label="Try the meeting approval simulator" data-aria-en="Try the meeting approval simulator" data-aria-ar="جرّب محاكي موافقة الاجتماعات"><span data-en="Try Simulation" data-ar="جرّب المحاكاة">Try Simulation</span><span aria-hidden="true">▶</span></button>
         <a class="case-permalink" href="#case-meeting" data-en="Direct link to this case study" data-ar="رابط مباشر لدراسة الحالة">Direct link to this case study</a>
+        </div>
       </article>
     </div>
   </section>
@@ -2304,7 +2474,7 @@ foreach ($users as $user) {
 
       <div class="sk-phone-wrap">
         <figure class="sk-phone" style="margin:0">
-          <img id="sakinah-shot" src="assets/sakinah-home.jpg" width="620" height="1253" loading="lazy" decoding="async" alt="Sakinah app home screen: next-prayer countdown, continue reading and memorization, and quick shortcuts">
+          <img id="sakinah-shot" src="assets/sakinah-home.webp" width="620" height="1253" loading="lazy" decoding="async" alt="Sakinah app home screen: next-prayer countdown, continue reading and memorization, and quick shortcuts">
         </figure>
         <div class="sk-gallery-controls">
           <button type="button" id="sk-prev" aria-label="Previous screenshot / اللقطة السابقة">‹</button>
@@ -2704,15 +2874,18 @@ foreach ($users as $user) {
 
 <footer id="contact">
   <div class="wrap">
-    <h2 data-en="Let's build something that holds up." data-ar="لنطوّر أنظمة يمكن الاعتماد عليها.">Let's build something that holds up.</h2>
-    <p data-en="Based in Riyadh, working on enterprise Laravel systems — and open to the right next challenge. The fastest way to reach me is email."
-       data-ar="مقيم في الرياض وأعمل على أنظمة Laravel مؤسسية — ومنفتح على التحدي التالي المناسب. أسرع طريقة للوصول إليّ هي البريد الإلكتروني.">Based in Riyadh, working on enterprise Laravel systems — and open to the right next challenge. The fastest way to reach me is email.</p>
+    <h2 data-en="Let's Build Reliable Software Together" data-ar="لنبنِ برمجيات موثوقة معًا">Let's Build Reliable Software Together</h2>
+    <p data-en="Based in Riyadh, Saudi Arabia, and open to senior backend and full-stack engineering opportunities involving enterprise applications, complex integrations, and scalable Laravel systems."
+       data-ar="مقيم في الرياض، السعودية، ومنفتح على فرص هندسية في الـ Backend والـ Full-Stack تشمل الأنظمة المؤسسية والتكاملات المعقدة وأنظمة Laravel القابلة للتوسع.">Based in Riyadh, Saudi Arabia, and open to senior backend and full-stack engineering opportunities involving enterprise applications, complex integrations, and scalable Laravel systems.</p>
+    <p class="availability"><span class="avail-dot" aria-hidden="true"></span><span data-en="Open to senior backend and full-stack opportunities" data-ar="منفتح على فرص Senior Backend وFull-Stack">Open to senior backend and full-stack opportunities</span></p>
     <div class="foot-links">
       <a class="btn primary" href="mailto:ismail.bery@gmail.com">ismail.bery@gmail.com</a>
+      <button type="button" class="btn" id="copy-email" data-en="Copy Email" data-ar="نسخ البريد">Copy Email</button>
       <a class="btn" href="https://www.linkedin.com/in/ismail-elbery" target="_blank" rel="noopener">LinkedIn</a>
       <a class="btn" href="https://github.com/IsmailElbery" target="_blank" rel="noopener">GitHub</a>
       <a class="btn" href="assets/Ismail_Elbery_CV.pdf" download="Ismail_Elbery_CV.pdf" type="application/pdf" data-en="Download CV" data-ar="تحميل السيرة الذاتية">Download CV</a>
     </div>
+    <p class="sr-only" role="status" id="copy-email-status"></p>
     <div class="fine">
       <span data-en="© 2026 Ismail Elbery · Riyadh" data-ar="© 2026 إسماعيل البرّي · الرياض">© 2026 Ismail Elbery · Riyadh</span>
       <span class="mono">PHP · Laravel · Angular · Vue.js</span>
@@ -2857,6 +3030,16 @@ foreach ($users as $user) {
     input.placeholder = input.getAttribute("data-" + next + "-ph") || "";
     var heroImg = document.getElementById("hero-img");
     if (heroImg) heroImg.alt = next === "ar" ? "صورة إسماعيل البرّي" : "Portrait of Ismail Elbery";
+    document.title = next === "ar"
+      ? "إسماعيل البرّي | Senior Backend Engineer | PHP & Laravel"
+      : "Ismail Elbery | Senior Backend Engineer | PHP & Laravel";
+    var metaDesc = document.getElementById("meta-description");
+    if (metaDesc) metaDesc.setAttribute("content", next === "ar"
+      ? "مهندس برمجيات مقيم في الرياض بخبرة تزيد على 6 سنوات في تطوير الأنظمة المؤسسية باستخدام PHP وLaravel وتكامل أنظمة الدفع وAngular وVue.js."
+      : "Senior Backend Engineer in Riyadh with 6+ years of experience in PHP, Laravel, enterprise APIs, payment integrations, Angular and Vue.js.");
+    Array.prototype.forEach.call(document.querySelectorAll("[data-aria-en]"), function(el){
+      el.setAttribute("aria-label", el.getAttribute("data-aria-" + next) || el.getAttribute("data-aria-en"));
+    });
     renderDemo();
     if (window.__p4Render) window.__p4Render();
     if (window.__p5Render) window.__p5Render();
@@ -3206,6 +3389,10 @@ foreach ($users as $user) {
     if (explore) explore.hidden = true;
     var permalink = article.querySelector(".case-permalink");
     if (permalink) permalink.hidden = true;
+    var actions = article.querySelector(".case-actions");
+    if (actions) actions.hidden = true;
+    var badge = article.querySelector(".sim-badge");
+    if (badge) badge.hidden = true;
     Array.prototype.forEach.call(article.querySelectorAll("details.case-acc"), function(d){ d.open = true; });
     modal.hidden = false;
     document.body.classList.add("modal-open");
@@ -3224,6 +3411,10 @@ foreach ($users as $user) {
     if (explore) explore.hidden = false;
     var permalink = st.article.querySelector(".case-permalink");
     if (permalink) permalink.hidden = false;
+    var actions = st.article.querySelector(".case-actions");
+    if (actions) actions.hidden = false;
+    var badge = st.article.querySelector(".sim-badge");
+    if (badge) badge.hidden = false;
     var title = st.article.querySelector("h3");
     if (title) title.removeAttribute("id");
     st.placeholder.parentNode.insertBefore(st.article, st.placeholder);
@@ -3901,25 +4092,25 @@ foreach ($users as $user) {
   /* ---- Sakinah screenshot gallery (real screenshots only; add entries
          here + the image file under assets/ to extend) ---- */
   var SAKINAH_SHOTS = [
-    { src:"assets/sakinah-home.jpg", en:"Home", ar:"الرئيسية",
+    { src:"assets/sakinah-home.webp", fallback:"assets/sakinah-home.jpg", en:"Home", ar:"الرئيسية",
       altEn:"Sakinah app home screen: next-prayer countdown, continue reading and memorization, and quick shortcuts",
       altAr:"الشاشة الرئيسية لتطبيق سكينة: عدّاد الصلاة القادمة، وتتابع القراءة والحفظ، واختصارات سريعة" },
-    { src:"assets/sakinah-qibla.jpg", en:"Qibla compass", ar:"اتجاه القبلة",
+    { src:"assets/sakinah-qibla.webp", fallback:"assets/sakinah-qibla.jpg", en:"Qibla compass", ar:"اتجاه القبلة",
       altEn:"Sakinah qibla compass showing direction and distance to Makkah",
       altAr:"بوصلة القبلة في سكينة تعرض الاتجاه والمسافة إلى مكة" },
-    { src:"assets/sakinah-tasbih.jpg", en:"Tasbih counter", ar:"المسبحة",
+    { src:"assets/sakinah-tasbih.webp", fallback:"assets/sakinah-tasbih.jpg", en:"Tasbih counter", ar:"المسبحة",
       altEn:"Sakinah tasbih counter with daily totals and goals",
       altAr:"مسبحة سكينة مع إجمالي اليوم والأهداف" },
-    { src:"assets/sakinah-names.jpg", en:"99 Names of Allah", ar:"أسماء الله الحسنى",
+    { src:"assets/sakinah-names.webp", fallback:"assets/sakinah-names.jpg", en:"99 Names of Allah", ar:"أسماء الله الحسنى",
       altEn:"Sakinah 99 Names of Allah with meanings",
       altAr:"أسماء الله الحسنى في سكينة مع معانيها" },
-    { src:"assets/sakinah-seerah.jpg", en:"Prophetic biography", ar:"السيرة النبوية",
+    { src:"assets/sakinah-seerah.webp", fallback:"assets/sakinah-seerah.jpg", en:"Prophetic biography", ar:"السيرة النبوية",
       altEn:"Sakinah Prophetic biography timeline with 107 events",
       altAr:"الخط الزمني للسيرة النبوية في سكينة مع 107 أحداث" },
-    { src:"assets/sakinah-zakat.jpg", en:"Zakat calculator", ar:"حاسبة الزكاة",
+    { src:"assets/sakinah-zakat.webp", fallback:"assets/sakinah-zakat.jpg", en:"Zakat calculator", ar:"حاسبة الزكاة",
       altEn:"Sakinah zakat calculator with nisab basis and currency options",
       altAr:"حاسبة الزكاة في سكينة مع أساس النصاب وخيارات العملة" },
-    { src:"assets/sakinah-services.jpg", en:"All services", ar:"كل الخدمات",
+    { src:"assets/sakinah-services.webp", fallback:"assets/sakinah-services.jpg", en:"All services", ar:"كل الخدمات",
       altEn:"Sakinah all-services sheet: companion biographies, creed, wudu and prayer, Hajj and Umrah, zakat",
       altAr:"قائمة كل خدمات سكينة: سير الصحابة، العقيدة، الوضوء والصلاة، الحج والعمرة، الزكاة" }
   ];
@@ -3928,6 +4119,7 @@ foreach ($users as $user) {
     var img = document.getElementById("sakinah-shot");
     if (!img) return;
     var shot = SAKINAH_SHOTS[shotIdx];
+    img.onerror = function(){ img.onerror = null; if (shot.fallback) img.src = shot.fallback; };
     img.src = shot.src;
     img.alt = lang === "ar" ? shot.altAr : shot.altEn;
     var cap = document.getElementById("sk-cap");
@@ -3949,6 +4141,7 @@ foreach ($users as $user) {
       var img = document.getElementById("sakinah-shot");
       var wrap = document.createElement("div");
       var big = document.createElement("img");
+      big.onerror = function(){ big.onerror = null; big.src = SAKINAH_SHOTS[shotIdx].fallback || SAKINAH_SHOTS[shotIdx].src; };
       big.src = SAKINAH_SHOTS[shotIdx].src;
       big.alt = img.alt;
       big.style.cssText = "display:block;max-width:min(440px,100%);height:auto;margin:0 auto;border-radius:18px";
@@ -4057,7 +4250,14 @@ foreach ($users as $user) {
   function p5ClearTimers(){ p5Timers.forEach(clearTimeout); p5Timers = []; }
   /* stop simulation timers when the modal closes */
   if (window.MutationObserver && modal){
-    new MutationObserver(function(){ if (modal.hidden) p5ClearTimers(); })
+    new MutationObserver(function(){
+      if (!modal.hidden) return;
+      p5ClearTimers();
+      if (typeof payState !== "undefined" && payState && payState.busy){
+        payGen++; payState.busy = false;
+        if (typeof renderPayment === "function") renderPayment(T().payConc, "");
+      }
+    })
       .observe(modal, { attributes:true, attributeFilter:["hidden"] });
   }
   function fmtNum(n){ return Number(n).toLocaleString(lang === "ar" ? "ar-EG" : "en-US"); }
@@ -4180,12 +4380,15 @@ foreach ($users as $user) {
       status: document.getElementById("race-status")
     };
   }
+  var raceRaf = null;
   function raceFinal(){
     var r = raceEls(); if (!r.fb) return;
     var raceBox = document.getElementById("api-race");
-    if (raceBox) raceBox.classList.remove("running");
-    r.fb.style.width = "100%"; r.fa.style.width = "100%";
-    r.kb.style.left = "100%"; r.ka.style.left = "100%";
+    if (raceBox){ raceBox.classList.remove("running"); raceBox.classList.add("proportional"); }
+    r.fb.style.width = "100%"; r.fa.style.width = "70%";
+    r.kb.style.left = "100%"; r.ka.style.left = "70%";
+    var replay = document.getElementById("race-replay");
+    if (replay) replay.disabled = false;
     r.vb.textContent = fmtNum(100); r.va.textContent = fmtNum(70);
     r.check.classList.add("show");
     r.imp.textContent = "~" + fmtNum(30) + "%";
@@ -4198,8 +4401,11 @@ foreach ($users as $user) {
     var r = raceEls(); if (!r.fb || raceRunning) return;
     if (!motionOK()){ raceFinal(); racePlayed = true; return; }
     raceRunning = true; racePlayed = true;
+    var replay = document.getElementById("race-replay");
+    if (replay) replay.disabled = true;
     var raceBox = document.getElementById("api-race");
-    if (raceBox) raceBox.classList.add("running");
+    if (raceBox){ raceBox.classList.add("running"); raceBox.classList.remove("proportional"); }
+    r.fa.style.width = "0%"; r.fb.style.width = "0%";
     r.check.classList.remove("show");
     r.status.textContent = "";
     document.querySelectorAll("#api-race .race-tags span").forEach(function(t){ t.classList.remove("on"); });
@@ -4218,7 +4424,10 @@ foreach ($users as $user) {
         var pi = Math.min(1, (ts - impStart) / 600);
         r.imp.textContent = "~" + fmtNum(Math.round(pi * 30)) + "%";
         if (pi >= 1){
-          raceRunning = false;
+          raceRunning = false; raceRaf = null;
+          if (raceBox){ raceBox.classList.remove("running"); raceBox.classList.add("proportional"); }
+          r.fa.style.width = "70%"; r.ka.style.left = "70%";
+          if (replay) replay.disabled = false;
           document.querySelectorAll("#api-race .race-tags span").forEach(function(tag, i){
             p5Later(function(){ tag.classList.add("on"); }, i * 110);
           });
@@ -4230,12 +4439,18 @@ foreach ($users as $user) {
       } else {
         r.imp.textContent = "~" + fmtNum(0) + "%";
       }
-      requestAnimationFrame(frame);
+      raceRaf = requestAnimationFrame(frame);
     }
-    requestAnimationFrame(frame);
+    raceRaf = requestAnimationFrame(frame);
   }
   var raceReplay = document.getElementById("race-replay");
-  if (raceReplay) raceReplay.addEventListener("click", function(){ raceRunning = false; runRace(); });
+  if (raceReplay) raceReplay.addEventListener("click", function(){ runRace(); });
+  document.addEventListener("visibilitychange", function(){
+    if (document.hidden && raceRunning){
+      if (raceRaf) cancelAnimationFrame(raceRaf);
+      raceRaf = null; raceRunning = false; raceFinal();
+    }
+  });
   raceFinal(); /* static final state by default; reset only when the race runs */
 
   /* ---- animated achievements ---- */
@@ -4553,7 +4768,7 @@ foreach ($users as $user) {
   }
 
   /* ---- payment webhook simulator ---- */
-  var payState = null;
+  var payState = null, payGen = 0;
   function initPayment(){
     var root = document.getElementById("sim-payment"); if (!root || root.dataset.ready) return;
     root.dataset.ready = "1";
@@ -4583,6 +4798,7 @@ foreach ($users as $user) {
   function payAction(action){
     var t = T();
     if (action === "reset"){
+      payGen++;
       payState = { received:0, updates:0, duplicates:0, paid:false, log:[], busy:false };
       renderPayment(t.payStart, ""); return;
     }
@@ -4592,8 +4808,9 @@ foreach ($users as $user) {
       renderPayment(res === "paid" ? t.payPaid : t.payDup, res === "paid" ? "good" : "");
     } else if (action === "concurrent"){
       payState.busy = true; renderPayment(t.payConc, "");
-      var n = 0;
+      var n = 0, gen = payGen;
       (function step(){
+        if (gen !== payGen) return;
         payDeliver(true); n++;
         renderPayment(t.payConc, "");
         if (n < 3) p5Later(step, 420);
@@ -4675,24 +4892,10 @@ foreach ($users as $user) {
     }).join("");
   }
 
-  /* lazy-init simulators when they first become visible (case modal open) */
-  var simInits = { "sim-workflow": initWorkflow, "sim-payment": initPayment, "sim-meeting": initMeeting };
-  if ("IntersectionObserver" in window){
-    var simObs = new IntersectionObserver(function(entries){
-      entries.forEach(function(en){
-        if (en.isIntersecting && simInits[en.target.id]){
-          simInits[en.target.id]();
-          simObs.unobserve(en.target);
-        }
-      });
-    }, { threshold: 0.05 });
-    Object.keys(simInits).forEach(function(id){
-      var el = document.getElementById(id);
-      if (el) simObs.observe(el);
-    });
-  } else {
-    Object.keys(simInits).forEach(function(id){ simInits[id](); });
-  }
+  /* Initialize simulators immediately: state and listeners are ready before
+     any modal opens, so the first click always works. Each init is guarded
+     by dataset.ready, so reopening never duplicates listeners. */
+  initWorkflow(); initPayment(); initMeeting();
 
   /* language switch: re-render dynamic Phase 5 text in the new language */
   window.__p5Render = function(){
@@ -4715,6 +4918,81 @@ foreach ($users as $user) {
     el.textContent = (lang === "ar" ? "آخر تحديث للإحصائيات: " : "Statistics last updated: ") + when;
   }
   renderStatsUpdated();
+
+  /* ================= Phase 6: final polish ================= */
+  /* achievement secondary details (tech chips + related link) expandable */
+  Array.prototype.forEach.call(document.querySelectorAll(".ach"), function(card){
+    var extras = card.querySelectorAll(".ach-note, .ach-tech, .ach-rel");
+    if (!extras.length || card.querySelector(".ach-more")) return;
+    var det = document.createElement("details");
+    det.className = "ach-more";
+    var sum = document.createElement("summary");
+    sum.innerHTML = '<span data-en="Technologies &amp; related work" data-ar="التقنيات والعمل المرتبط">' +
+      (lang === "ar" ? "التقنيات والعمل المرتبط" : "Technologies &amp; related work") +
+      '</span><span class="chev" aria-hidden="true"></span>';
+    det.appendChild(sum);
+    var anchor = card.querySelector(".ach-tech") || extras[0];
+    anchor.parentNode.insertBefore(det, anchor);
+    Array.prototype.forEach.call(extras, function(el){ det.appendChild(el); });
+  });
+
+  /* Try Simulation: open the case modal and go straight to its simulator */
+  function goToSimulation(caseId, trigger){
+    if (!openCase(caseId, trigger, true)) return;
+    var sim = document.querySelector("#case-modal-body .simulator");
+    var panel = modal ? modal.querySelector(".modal-panel") : null;
+    if (!sim || !panel) return;
+    var jump = function(){
+      panel.scrollTop += sim.getBoundingClientRect().top - panel.getBoundingClientRect().top - 70;
+      var first = sim.querySelector(".sim-btns .btn:not([disabled])");
+      if (first) first.focus({ preventScroll: true });
+    };
+    if (motionOK()) p5Later(jump, 360); else jump();
+  }
+  Array.prototype.forEach.call(document.querySelectorAll("[data-case-sim]"), function(btn){
+    btn.addEventListener("click", function(){
+      goToSimulation(btn.getAttribute("data-case-sim"), btn);
+    });
+  });
+  /* deep link: #case-massar-sim etc. */
+  (function(){
+    var m = /^#case-(massar|payment|meeting)-sim$/.exec(location.hash || "");
+    if (m) goToSimulation("case-" + m[1], null);
+  })();
+
+  /* Copy Email with feedback + status announcement */
+  var copyEmailBtn = document.getElementById("copy-email");
+  if (copyEmailBtn) copyEmailBtn.addEventListener("click", function(){
+    var status = document.getElementById("copy-email-status");
+    function done(){
+      copyEmailBtn.textContent = lang === "ar" ? "تم النسخ ✓" : "Copied ✓";
+      copyEmailBtn.classList.add("copy-ok"); copyEmailBtn.classList.remove("copy-fail");
+      if (status) status.textContent = lang === "ar" ? "نُسخ البريد الإلكتروني." : "Email address copied.";
+      setTimeout(function(){
+        copyEmailBtn.textContent = copyEmailBtn.getAttribute("data-" + lang);
+        copyEmailBtn.classList.remove("copy-ok");
+      }, 2000);
+    }
+    function failed(){
+      copyEmailBtn.textContent = lang === "ar" ? "فشل النسخ" : "Copy failed";
+      copyEmailBtn.classList.add("copy-fail");
+      if (status) status.textContent = lang === "ar" ? "فشل النسخ — البريد ظاهر أعلاه." : "Copy failed — the address is shown above.";
+      setTimeout(function(){
+        copyEmailBtn.textContent = copyEmailBtn.getAttribute("data-" + lang);
+        copyEmailBtn.classList.remove("copy-fail");
+      }, 2000);
+    }
+    var email = "ismail.bery@gmail.com";
+    if (navigator.clipboard && navigator.clipboard.writeText)
+      navigator.clipboard.writeText(email).then(done, failed);
+    else {
+      var ta = document.createElement("textarea");
+      ta.value = email; ta.style.position = "fixed"; ta.style.opacity = "0";
+      document.body.appendChild(ta); ta.select();
+      try { if (document.execCommand("copy")) done(); else failed(); } catch (e) { failed(); }
+      document.body.removeChild(ta);
+    }
+  });
 
 })();
 </script>
