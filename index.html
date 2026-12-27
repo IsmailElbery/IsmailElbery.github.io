@@ -7,7 +7,7 @@
 <script>try{var t=localStorage.getItem("theme");if(t==="dark"||t==="light"){document.documentElement.setAttribute("data-theme",t);}}catch(e){}</script>
 <meta name="description" content="Ismail Elbery — Senior Backend Engineer | PHP &amp; Laravel, Riyadh. 6+ years building enterprise systems, APIs, integrations and approval workflows — including a Hajj platform serving 5,000+ users — with full-stack experience in Vue and Angular. Payment gateways: HyperPay, Amazon Payment Services, Fawaterk, Fawry, Paymob. | إسماعيل البرّي — مهندس Backend أول في الرياض">
 <meta property="og:title" content="Ismail Elbery — Senior Backend Engineer | PHP &amp; Laravel">
-<meta property="og:description" content="6+ years PHP/Laravel · 5,000+ Hajj-platform users · ~30% lower API response time · 7 open-source projects">
+<meta property="og:description" content="6+ years PHP/Laravel · 5,000+ Hajj-platform users · ~30% lower API response time · 7 open-source projects + 1 live product">
 <meta property="og:type" content="profile">
 <meta property="og:url" content="https://ismailelbery.github.io/">
 <meta property="og:image" content="https://ismailelbery.github.io/assets/og-image.png">
@@ -18,7 +18,7 @@
 <meta property="og:locale:alternate" content="ar_SA">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Ismail Elbery — Senior Backend Engineer | PHP &amp; Laravel">
-<meta name="twitter:description" content="6+ years PHP/Laravel · 5,000+ Hajj-platform users · ~30% lower API response time · 7 open-source projects">
+<meta name="twitter:description" content="6+ years PHP/Laravel · 5,000+ Hajj-platform users · ~30% lower API response time · 7 open-source projects + 1 live product">
 <meta name="twitter:image" content="https://ismailelbery.github.io/assets/og-image.png">
 <meta name="twitter:image:alt" content="Ismail Elbery — Senior Backend Engineer | PHP &amp; Laravel, Riyadh">
 <meta name="theme-color" content="#0d1424">
@@ -118,6 +118,7 @@ section[id],footer[id]{scroll-margin-top:78px}
   }
   .tabbar a.active{color:var(--accent-ink)}
   .tabbar a.active::before{opacity:1}
+  .tabbar a[href="#opensource"] span{white-space:nowrap}
 }
 @media print{.tabbar{display:none!important}}
 /* hero */
@@ -188,7 +189,7 @@ html[dir="rtl"] .hero-photo::before{transform:translate(-12px,12px)}
 .metric+.metric{border-inline-start:1px solid var(--line)}
 .metric b{display:block;font-size:1.9rem;line-height:1.1;letter-spacing:-.02em}
 .metric b em{font-style:normal;color:var(--accent-ink)}
-.metric span{color:var(--muted);font-size:.92rem}
+.metric>span{color:var(--muted);font-size:.92rem}
 .metric .m-note{display:block;color:var(--muted);font-size:.8rem;line-height:1.55;margin-top:6px}
 @media(max-width:760px){
   .metrics{grid-template-columns:1fr 1fr}
@@ -437,6 +438,81 @@ html[lang="ar"] .feat-pane .tag{letter-spacing:0;font-family:inherit;font-size:.
 .btn.small{padding:9px 15px;min-height:42px;font-size:.92rem}
 .feat-limits{color:var(--muted);font-size:.92rem;margin:16px 0 0}
 .feat-limits b{color:var(--ink)}
+/* sakinah — shipped product */
+.sakinah{
+  margin-top:28px;border-radius:20px;padding:34px;color:#f7f3ec;
+  background:linear-gradient(135deg,#0d3b2e 0%,#14532d 100%);
+  border:1px solid color-mix(in srgb,#c9a227 45%,transparent);
+  box-shadow:var(--shadow);
+  display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:44px;row-gap:22px;
+  grid-template-areas:"head phone" "stats phone" "foot phone";
+}
+.sakinah>*{min-width:0}
+.sk-head{grid-area:head}
+.sk-stats{grid-area:stats}
+.sk-foot{grid-area:foot}
+.sk-phone-wrap{grid-area:phone;align-self:center;position:relative}
+.sk-phone-wrap::before{
+  content:"";position:absolute;inset:8% -12%;border-radius:50%;
+  background:radial-gradient(closest-side,color-mix(in srgb,#c9a227 26%,transparent),transparent);
+  pointer-events:none;
+}
+.sk-badge{
+  display:inline-flex;align-items:center;gap:8px;font-weight:700;font-size:.82rem;
+  color:#0d3b2e;background:#c9a227;padding:5px 13px;border-radius:999px;margin-bottom:18px;
+}
+.sk-badge i{width:8px;height:8px;border-radius:50%;background:#0d3b2e;flex:none}
+.sk-title{display:flex;align-items:center;gap:16px;margin-bottom:14px}
+.sk-logo{
+  width:60px;height:60px;flex:none;border-radius:16px;padding:7px;
+  background:rgba(247,243,236,.07);border:1px solid color-mix(in srgb,#c9a227 40%,transparent);
+}
+.sk-title h3{margin:0;font-size:clamp(1.7rem,4vw,2.3rem);line-height:1.15;letter-spacing:-.01em}
+html[lang="ar"] .sk-title h3{letter-spacing:0}
+.sk-title .sk-sub{margin:2px 0 0;color:#e3c888;font-weight:600;font-size:.98rem}
+.sk-desc{margin:0;color:rgba(247,243,236,.88);font-size:1.02rem;max-width:40em}
+.sk-stats{
+  display:grid;grid-template-columns:repeat(4,1fr);gap:14px;
+  border-top:1px solid color-mix(in srgb,#c9a227 32%,transparent);
+  border-bottom:1px solid color-mix(in srgb,#c9a227 32%,transparent);
+  padding:18px 0;
+}
+.sk-stat b{display:block;font-size:1.55rem;line-height:1.15;color:#e3c888;letter-spacing:-.01em}
+.sk-stat>span{display:block;color:rgba(247,243,236,.75);font-size:.88rem;line-height:1.5}
+html[dir="rtl"] .sk-stat{text-align:center}
+.sk-chips{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:20px}
+.sk-chips span{
+  font-family:"IBM Plex Mono","IBM Plex Sans Arabic",monospace;font-size:.78rem;
+  background:rgba(247,243,236,.08);border:1px solid color-mix(in srgb,#c9a227 35%,transparent);
+  border-radius:7px;padding:4px 10px;color:#f7f3ec;white-space:nowrap;
+}
+.sk-btns{display:flex;flex-wrap:wrap;gap:10px}
+.sk-btn{
+  display:inline-flex;align-items:center;gap:9px;text-decoration:none;font-weight:700;font-size:.95rem;
+  padding:11px 18px;min-height:46px;border-radius:11px;border:1px solid transparent;
+}
+.sk-btn svg{width:17px;height:17px;flex:none}
+.sk-btn.play{background:#c9a227;color:#0d3b2e}
+.sk-btn.play:hover{background:#dcb63e}
+.sk-btn.site{background:transparent;color:#f7f3ec;border-color:color-mix(in srgb,#c9a227 55%,transparent)}
+.sk-btn.site:hover{border-color:#e3c888;color:#e3c888}
+.sk-btn:focus-visible{outline:2px solid #e3c888;outline-offset:2px}
+.sk-closing{margin:18px 0 0;color:rgba(247,243,236,.82);font-size:.95rem;max-width:40em}
+.sk-phone{
+  position:relative;width:246px;padding:10px;border-radius:38px;background:#101312;
+  border:1px solid rgba(247,243,236,.22);
+  box-shadow:0 26px 54px rgba(0,0,0,.42);
+}
+.sk-phone img{display:block;width:100%;height:auto;border-radius:29px}
+@media(max-width:860px){
+  .sakinah{grid-template-columns:minmax(0,1fr);grid-template-areas:"head" "phone" "stats" "foot";row-gap:24px;padding:26px 22px}
+  .sk-phone-wrap{justify-self:center}
+  .sk-phone{width:min(238px,72vw)}
+}
+@media(max-width:560px){
+  .sk-stats{grid-template-columns:1fr 1fr;gap:16px 14px}
+  .sk-logo{width:52px;height:52px}
+}
 /* experience */
 .job{display:grid;grid-template-columns:210px 1fr;gap:28px;padding:26px 0;border-top:1px solid var(--line)}
 .job:first-of-type{border-top:0}
@@ -477,7 +553,7 @@ footer p{color:var(--muted);max-width:40em}
     <nav>
       <a href="#achievements" data-en="Achievements" data-ar="الإنجازات">Achievements</a>
       <a href="#casestudies" data-en="Case studies" data-ar="دراسات حالة">Case studies</a>
-      <a href="#opensource" data-en="Open source" data-ar="المصدر المفتوح">Open source</a>
+      <a href="#opensource" data-en="Projects" data-ar="المشاريع">Projects</a>
       <a href="#experience" data-en="Experience" data-ar="الخبرة">Experience</a>
       <a href="#stack" data-en="Stack" data-ar="التقنيات">Stack</a>
       <a href="#contact" data-en="Contact" data-ar="تواصل">Contact</a>
@@ -524,15 +600,16 @@ footer p{color:var(--muted);max-width:40em}
                  <span class="c-str">'Vue'</span>, <span class="c-str">'Angular'</span>],
   <span class="c-str">'focus'</span>    =&gt; [<span class="c-str">'APIs'</span>, <span class="c-str">'payments'</span>,
                  <span class="c-str">'identity'</span>, <span class="c-str">'approvals'</span>],
-  <span class="c-str">'oss'</span>      =&gt; <span class="c-num">7</span> <span class="c-com">// projects on GitHub</span>
+  <span class="c-str">'oss'</span>      =&gt; <span class="c-num">7</span>, <span class="c-com">// open-source projects</span>
+  <span class="c-str">'product'</span>  =&gt; <span class="c-num">1</span> <span class="c-com">// live product: Sakinah</span>
 ];</pre>
       </div>
 
     <div class="metrics">
-      <div class="metric"><b>6<em>+</em></b><span data-en="years building with PHP / Laravel" data-ar="سنوات خبرة في PHP / Laravel">years building with PHP / Laravel</span></div>
-      <div class="metric"><b>5,000<em>+</em></b><span data-en="users on the Hajj platform I built at TVIS" data-ar="مستخدم على منصّة الحج التي بنيتها في TVIS">users on the Hajj platform I built at TVIS</span></div>
-      <div class="metric"><b>30<em>%</em></b><span data-en="lower API response time after optimization" data-ar="انخفاض في زمن استجابة الـ APIs بعد التحسين">lower API response time after optimization</span><small class="m-note" data-en="Indexed, before = 100 — on the endpoints I optimized." data-ar="مؤشر نسبي، قبل = 100 — على الـ endpoints التي حسّنتها.">Indexed, before = 100 — on the endpoints I optimized.</small></div>
-      <div class="metric"><b>7</b><span data-en="open-source projects published" data-ar="مشاريع مفتوحة المصدر منشورة">open-source projects published</span></div>
+      <div class="metric"><b><span dir="ltr">6<em>+</em></span></b><span data-en="years building with PHP / Laravel" data-ar="سنوات خبرة في PHP / Laravel">years building with PHP / Laravel</span></div>
+      <div class="metric"><b><span dir="ltr">5,000<em>+</em></span></b><span data-en="users on the Hajj platform I built at TVIS" data-ar="مستخدم على منصّة الحج التي بنيتها في TVIS">users on the Hajj platform I built at TVIS</span></div>
+      <div class="metric"><b><span dir="ltr">30<em>%</em></span></b><span data-en="lower API response time after optimization" data-ar="انخفاض في زمن استجابة الـ APIs بعد التحسين">lower API response time after optimization</span><small class="m-note" data-en="Indexed, before = 100 — on the endpoints I optimized." data-ar="مؤشر نسبي، قبل = 100 — على الـ endpoints التي حسّنتها.">Indexed, before = 100 — on the endpoints I optimized.</small></div>
+      <div class="metric"><b>7</b><span data-en="open-source projects + 1 live product" data-ar="مشاريع مفتوحة المصدر + منتج حي واحد">open-source projects + 1 live product</span></div>
     </div>
     </div>
   </div>
@@ -780,11 +857,11 @@ footer p{color:var(--muted);max-width:40em}
     </div>
   </section>
 
-  <!-- OPEN SOURCE -->
+  <!-- OPEN SOURCE & LIVE PRODUCT -->
   <section id="opensource">
-    <div class="sec-head"><span class="no">03</span><h2 data-en="Open source" data-ar="المصدر المفتوح">Open source</h2></div>
-    <p class="sec-sub" data-en="Tools born from real Arabic-language and Laravel problems at work — published so other teams don't solve them twice."
-       data-ar="أدوات نشأت من مشكلات حقيقية واجهتها في العمل مع العربية وLaravel — نشرتها ليستفيد منها الآخرون دون البدء من الصفر.">Tools born from real Arabic-language and Laravel problems at work — published so other teams don't solve them twice.</p>
+    <div class="sec-head"><span class="no">03</span><h2 data-en="Open source &amp; live product" data-ar="المصدر المفتوح ومنتج حي">Open source &amp; live product</h2></div>
+    <p class="sec-sub" data-en="Tools born from real Arabic-language and Laravel problems at work, published so other teams don't solve them twice — plus Sakinah, a live Qur'an &amp; Sunnah product shipped to real users."
+       data-ar="أدوات نشأت من مشكلات حقيقية واجهتها في العمل مع العربية وLaravel، نشرتها ليستفيد منها الآخرون دون البدء من الصفر — ومعها سكينة، منتج حي للقرآن والسنة منشور لمستخدمين حقيقيين.">Tools born from real Arabic-language and Laravel problems at work, published so other teams don't solve them twice — plus Sakinah, a live Qur'an &amp; Sunnah product shipped to real users.</p>
 
     <div class="demo">
       <h3 data-en="Try it: Arabic search normalization" data-ar="جرّبها: تطبيع البحث العربي">Try it: Arabic search normalization</h3>
@@ -999,6 +1076,46 @@ footer p{color:var(--muted);max-width:40em}
         <a href="https://github.com/IsmailElbery/pdf-question-generator" target="_blank" rel="noopener" data-en="View repository ↗" data-ar="المستودع على GitHub ↗">View repository ↗</a>
       </article>
     </div>
+
+    <article class="sakinah">
+      <div class="sk-head">
+        <span class="sk-badge"><i aria-hidden="true"></i><span data-en="Live product" data-ar="منتج حي">Live product</span></span>
+        <div class="sk-title">
+          <img class="sk-logo" src="assets/sakinah-logo.svg" width="60" height="60" alt="" decoding="async">
+          <div>
+            <h3 data-en="Sakinah" data-ar="سكينة">Sakinah</h3>
+            <p class="sk-sub" data-en="Qur'an &amp; Sunnah app" data-ar="تطبيق قرآن وسنة">Qur'an &amp; Sunnah app</p>
+          </div>
+        </div>
+        <p class="sk-desc" data-en="I designed, built, and published a complete Qur'an &amp; Sunnah app end to end: a paginated mushaf with tafsir, background audio recitation, prayer times and adhan, qibla and adhkar, accounts with progress sync, and subscriptions — plus a website for reading without the app."
+           data-ar="صممت وبنيت ونشرت تطبيق قرآن وسنة كامل من الأول للآخر: مصحف بصفحات وتفسير، تلاوة صوتية تعمل في الخلفية، مواقيت صلاة وأذان، قبلة وأذكار، حسابات ومزامنة تقدم، واشتراكات — مع موقع ويب للقراءة من غير تطبيق.">I designed, built, and published a complete Qur'an &amp; Sunnah app end to end: a paginated mushaf with tafsir, background audio recitation, prayer times and adhan, qibla and adhkar, accounts with progress sync, and subscriptions — plus a website for reading without the app.</p>
+      </div>
+
+      <div class="sk-phone-wrap">
+        <figure class="sk-phone" style="margin:0">
+          <img id="sakinah-shot" src="assets/sakinah-home.jpg" width="620" height="1253" alt="Sakinah app home screen: next-prayer countdown, continue reading and memorization, and quick shortcuts">
+        </figure>
+      </div>
+
+      <div class="sk-stats">
+        <div class="sk-stat"><b><span dir="ltr">150+</span></b><span data-en="downloads" data-ar="تحميل">downloads</span></div>
+        <div class="sk-stat"><b>114</b><span data-en="surahs in Uthmani script" data-ar="سورة بالرسم العثماني">surahs in Uthmani script</span></div>
+        <div class="sk-stat"><b>5</b><span data-en="tafsirs" data-ar="تفاسير">tafsirs</span></div>
+        <div class="sk-stat"><b>0</b><span data-en="ads" data-ar="إعلانات">ads</span></div>
+      </div>
+
+      <div class="sk-foot">
+        <div class="sk-chips">
+          <span>Flutter</span><span>Firebase</span><span>RevenueCat</span><span>Riverpod</span><span data-en="Arabic RTL UI" data-ar="واجهة عربية RTL">Arabic RTL UI</span>
+        </div>
+        <div class="sk-btns">
+          <a class="sk-btn play" href="https://play.google.com/store/apps/details?id=website.sakinah.app" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M6 4.5v15c0 .8.9 1.3 1.6.9l12-7.5c.6-.4.6-1.4 0-1.8l-12-7.5C6.9 3.2 6 3.7 6 4.5z"/></svg>Google Play</a>
+          <a class="sk-btn site" href="https://sakinah.website/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.9 5.7 3.9 9S14.5 18.4 12 21c-2.5-2.6-3.9-5.7-3.9-9S9.5 5.6 12 3z"/></svg><span dir="ltr">sakinah.website</span></a>
+        </div>
+        <p class="sk-closing" data-en="A published personal project with real users — my core expertise is backend, and Sakinah is proof I can ship a complete product."
+           data-ar="مشروع شخصي منشور بمستخدمين حقيقيين — خبرتي الأساسية باك إند، وسكينة دليل تسليم منتج كامل.">A published personal project with real users — my core expertise is backend, and Sakinah is proof I can ship a complete product.</p>
+      </div>
+    </article>
   </section>
 
   <!-- EXPERIENCE -->
@@ -1127,7 +1244,7 @@ footer p{color:var(--muted);max-width:40em}
 <nav class="tabbar" aria-label="Sections / الأقسام">
   <a href="#achievements"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M5 20v-6M12 20V5M19 20v-9"/></svg><span data-en="Achievements" data-ar="الإنجازات">Achievements</span></a>
   <a href="#casestudies"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg><span data-en="Case studies" data-ar="دراسات حالة">Case studies</span></a>
-  <a href="#opensource"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><polyline points="8 6 3 12 8 18"/><polyline points="16 6 21 12 16 18"/></svg><span data-en="Open source" data-ar="المصدر المفتوح">Open source</span></a>
+  <a href="#opensource"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><polyline points="8 6 3 12 8 18"/><polyline points="16 6 21 12 16 18"/></svg><span data-en="Projects" data-ar="المشاريع">Projects</span></a>
   <a href="#experience"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5"/></svg><span data-en="Experience" data-ar="الخبرة">Experience</span></a>
   <a href="#contact"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg><span data-en="Contact" data-ar="تواصل">Contact</span></a>
 </nav>
@@ -1246,6 +1363,10 @@ footer p{color:var(--muted);max-width:40em}
     input.placeholder = input.getAttribute("data-" + next + "-ph") || "";
     var heroImg = document.getElementById("hero-img");
     if (heroImg) heroImg.alt = next === "ar" ? "صورة إسماعيل البرّي" : "Portrait of Ismail Elbery";
+    var sakinahShot = document.getElementById("sakinah-shot");
+    if (sakinahShot) sakinahShot.alt = next === "ar"
+      ? "الشاشة الرئيسية لتطبيق سكينة: عدّاد الصلاة القادمة، وتتابع القراءة والحفظ، واختصارات سريعة"
+      : "Sakinah app home screen: next-prayer countdown, continue reading and memorization, and quick shortcuts";
     renderDemo();
   }
   document.getElementById("btn-en").addEventListener("click", function(){ setLang("en"); });
