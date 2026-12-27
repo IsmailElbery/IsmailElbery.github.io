@@ -792,6 +792,107 @@ section{padding:34px 0 2px}
 .fe-card{padding:18px}
 .tabs{margin-bottom:18px}
 .sec-sub{margin-bottom:16px}
+
+/* ===== Phase 4: open source & products ===== */
+.stats-bar{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:0;border:1px solid var(--line);border-radius:16px;background:var(--surface);overflow:hidden;box-shadow:var(--shadow-sm);margin:0 0 20px;min-height:92px}
+.stat-cell{padding:16px 18px}
+.stat-cell+.stat-cell{border-inline-start:1px solid var(--line)}
+.stat-cell b{display:block;font-size:1.7rem;line-height:1.1;letter-spacing:-.02em}
+.stat-cell>span{color:var(--muted);font-size:.9rem}
+.stat-cell small{display:block;color:var(--muted);font-size:.78rem;margin-top:3px}
+@media(max-width:680px){.stats-bar{grid-template-columns:1fr 1fr}.stat-cell{border-top:1px solid var(--line)}.stat-cell:nth-child(-n+2){border-top:0}.stat-cell:nth-child(odd){border-inline-start:0}}
+.os-panel{animation:baIn .3s ease both}
+@media (prefers-reduced-motion:reduce){.os-panel{animation:none}}
+.feat-badges{display:flex;flex-wrap:wrap;gap:7px;margin:14px 0 0}
+.feat-badges span,.feat-badges a{font-family:"IBM Plex Mono",monospace;font-size:.76rem;font-weight:600;background:var(--chip);border:1px solid var(--line);border-radius:999px;padding:5px 11px;color:var(--php);text-decoration:none;white-space:nowrap}
+.feat-badges a:hover{color:var(--accent-ink);border-color:var(--accent)}
+.feat-badges .ok{color:var(--ok)}
+.feat-challenge{margin:0 0 20px;padding:18px;border-radius:14px;border:1px solid color-mix(in srgb,var(--php) 45%,var(--line));background:linear-gradient(135deg,color-mix(in srgb,var(--php) 14%,var(--surface)),color-mix(in srgb,var(--php) 5%,var(--surface)))}
+.feat-challenge .kd-tag{display:block;font-family:"IBM Plex Mono",monospace;font-size:.72rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--php)}
+html[lang="ar"] .feat-challenge .kd-tag{letter-spacing:0;font-family:inherit;font-size:.9rem}
+.feat-challenge h4{margin:6px 0 8px;font-size:1.08rem}
+.feat-challenge p{margin:0 0 8px;color:var(--muted);font-size:.96rem}
+.feat-challenge p:last-child{margin-bottom:0}
+.code-tabs{margin-top:20px;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--code-bg)}
+.code-tabbar{display:flex;flex-wrap:wrap;gap:4px;padding:8px;background:color-mix(in srgb,var(--code-bg) 82%,#ffffff);border-bottom:1px solid rgba(255,255,255,.12)}
+.code-tabbar button{font:inherit;font-weight:600;font-size:.88rem;color:#a3b0c7;background:transparent;border:1px solid transparent;border-radius:8px;padding:8px 13px;min-height:40px;cursor:pointer}
+.code-tabbar button[aria-selected="true"]{color:#fff;background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.25)}
+.code-tabbar .spacer{flex:1}
+.code-copy{font:inherit;font-weight:600;font-size:.85rem;color:#dbe4f5;background:transparent;border:1px solid rgba(255,255,255,.3);border-radius:8px;padding:8px 13px;min-height:40px;cursor:pointer}
+.code-pane{padding:16px 18px;direction:ltr;text-align:left}
+.code-pane pre{margin:0;font-family:"IBM Plex Mono",monospace;font-size:.8rem;line-height:1.75;color:var(--code-ink);overflow-x:auto;max-width:100%}
+@media(max-width:480px){.code-pane pre{font-size:.7rem}}
+.code-pane .line-bad{display:block;background:rgba(232,38,26,.22);border-inline-start:3px solid #ff4438;padding-inline-start:8px;margin-inline-start:-11px}
+.code-pane .line-good{display:block;background:rgba(62,201,167,.16);border-inline-start:3px solid #3ec9a7;padding-inline-start:8px;margin-inline-start:-11px}
+.code-note{margin:0;padding:12px 18px;color:var(--muted);font-size:.93rem;background:var(--surface);border-top:1px solid var(--line)}
+.limit-list{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:8px;color:var(--muted);font-size:.93rem}
+.limit-list li{display:flex;gap:9px;align-items:flex-start}
+.limit-list .mark{flex:none;color:var(--accent-ink);font-weight:700;line-height:1.65}
+.proj .cat{color:var(--php);font-weight:600;font-size:.82rem;margin:0 0 8px}
+.proj .pstats{display:flex;flex-wrap:wrap;gap:6px 14px;color:var(--muted);font-size:.85rem;margin:0 0 12px;font-family:"IBM Plex Mono",monospace}
+.proj .pstats:empty{display:none}
+.proj-actions{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:auto;align-items:center}
+.proj-actions button{font:inherit;font-weight:700;font-size:.92rem;color:var(--accent-ink);background:none;border:0;padding:8px 0;cursor:pointer}
+.proj-actions button:hover{text-decoration:underline}
+.demo-compare{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px}
+@media(max-width:620px){.demo-compare{grid-template-columns:1fr}}
+.compare-box{border:1px solid var(--line);border-radius:12px;padding:14px 16px;background:var(--bg)}
+.compare-box.good{border-color:color-mix(in srgb,var(--ok) 50%,var(--line))}
+.compare-box h4{margin:0 0 4px;font-size:.95rem}
+.compare-box p{margin:0 0 10px;font-size:.88rem}
+.compare-box .hits{display:flex;flex-wrap:wrap;gap:6px}
+.compare-box .hits span{padding:5px 10px;border-radius:8px;border:1px solid var(--line);font-size:.92rem;background:var(--surface)}
+.compare-box.good .hits span{border-color:var(--ok)}
+.compare-box .none{color:var(--muted);font-size:.9rem}
+.res mark{background:color-mix(in srgb,var(--ok) 35%,transparent);color:inherit;border-radius:4px;padding:0 3px}
+.demo-actions{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:16px}
+.sim{margin-top:16px}
+.sim-controls{display:flex;flex-wrap:wrap;gap:9px;margin:0 0 16px}
+.sim-controls .seg{display:inline-flex;border:1px solid var(--line);border-radius:999px;overflow:hidden;background:var(--surface2)}
+.sim-controls .seg button{font:inherit;font-weight:600;font-size:.9rem;border:0;background:transparent;color:var(--muted);padding:9px 15px;min-height:42px;cursor:pointer}
+.sim-controls .seg button[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
+.sim-steps{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.sim-steps li{display:flex;gap:11px;align-items:flex-start;border:1px solid var(--line);border-radius:11px;padding:11px 14px;background:var(--bg);color:var(--muted);opacity:.45;transition:opacity .3s ease,border-color .3s ease}
+.sim-steps li.on{opacity:1;color:var(--ink);border-color:var(--php)}
+.sim-steps li.bad{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 8%,var(--surface))}
+.sim-steps li.good{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 9%,var(--surface))}
+.sim-steps .n{flex:none;width:24px;height:24px;border-radius:50%;border:1.5px solid var(--php);color:var(--php);font-family:"IBM Plex Mono",monospace;font-size:.8rem;font-weight:700;display:inline-flex;align-items:center;justify-content:center}
+.sim-result{margin-top:16px;font-weight:600}
+.sim-result:empty{display:none}
+.sim-table{width:100%;border-collapse:collapse;margin-top:16px;font-size:.92rem}
+.sim-table th,.sim-table td{border:1px solid var(--line);padding:10px 12px;text-align:start;vertical-align:top}
+.sim-table th{background:var(--surface2)}
+@media(max-width:620px){.sim-table{font-size:.85rem}.sim-table th,.sim-table td{padding:8px}}
+.translit-out{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:14px}
+.translit-out output{font-family:"IBM Plex Mono",monospace;font-size:1.25rem;font-weight:600;direction:ltr;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px 16px;min-width:180px;text-align:center}
+.chip[aria-pressed="true"]{border-color:var(--php);color:var(--php);font-weight:700}
+.sk-extra{grid-column:1/-1;border-top:1px solid color-mix(in srgb,#c9a227 32%,transparent);padding-top:22px;display:grid;gap:22px}
+.sk-extra h4{margin:0 0 10px;font-size:1.05rem;color:#e3c888}
+.sk-extra p{margin:0;color:rgba(247,243,236,.88)}
+.sk-two{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+@media(max-width:760px){.sk-two{grid-template-columns:1fr}}
+.sk-list{list-style:none;margin:0;padding:0;display:grid;gap:8px;color:rgba(247,243,236,.88);font-size:.95rem}
+.sk-list li{display:flex;gap:9px;align-items:flex-start}
+.sk-list .mark{flex:none;color:#e3c888;font-weight:700;line-height:1.65}
+.sk-arch{display:flex;flex-wrap:wrap;gap:8px;align-items:center;direction:ltr}
+.sk-arch .node{border:1px solid color-mix(in srgb,#c9a227 45%,transparent);background:rgba(247,243,236,.07);border-radius:10px;padding:8px 12px;font-weight:600;font-size:.88rem;text-align:center}
+.sk-arch .arr{color:#e3c888;font-weight:700}
+.sk-arch-note{font-size:.82rem;color:rgba(247,243,236,.65);margin-top:8px}
+.sk-gallery-controls{display:flex;gap:8px;justify-content:center;align-items:center;margin-top:14px;position:relative;z-index:1}
+.sk-gallery-controls button{width:42px;height:42px;border-radius:999px;border:1px solid color-mix(in srgb,#c9a227 55%,transparent);background:rgba(13,59,46,.85);color:#f7f3ec;cursor:pointer;font-size:1rem;display:inline-flex;align-items:center;justify-content:center}
+.sk-gallery-controls button:disabled{opacity:.35;cursor:default}
+.sk-gallery-controls .cap{font-size:.86rem;color:rgba(247,243,236,.85);min-width:90px;text-align:center}
+.sk-phone{cursor:zoom-in}
+.proj-modal h3{margin:0 0 4px;font-size:1.4rem;direction:ltr;text-align:start}
+html[dir="rtl"] .proj-modal h3{text-align:right}
+.proj-modal .cat{color:var(--php);font-weight:600;margin:0 0 16px}
+.proj-modal h4{margin:20px 0 7px;font-size:1rem}
+.proj-modal p,.proj-modal li{color:var(--muted)}
+.proj-modal ul{margin:0;padding-inline-start:1.2em}
+.proj-modal pre{background:var(--code-bg);color:var(--code-ink);border-radius:11px;padding:14px 16px;overflow-x:auto;direction:ltr;text-align:left;font-family:"IBM Plex Mono",monospace;font-size:.8rem;line-height:1.7}
+.proj-modal .feat-links{margin-top:20px}
+@media print{.stats-bar,.code-tabbar,.sim-controls,.sk-gallery-controls{display:none!important}html.js .os-panel[hidden]{display:block!important}}
+
 </style>
 </head>
 <body>
@@ -862,7 +963,7 @@ section{padding:34px 0 2px}
         <span class="c-str">'Performance Optimization'</span>,
     ],
 
-    <span class="c-str">'open_source'</span>   =&gt; <span class="c-num">7</span>,
+    <span class="c-str">'open_source'</span>   =&gt; <span class="c-num" id="hero-code-count">7</span>,
     <span class="c-str">'live_products'</span> =&gt; <span class="c-num">1</span>,
 ];</pre>
       </div>
@@ -871,7 +972,7 @@ section{padding:34px 0 2px}
       <div class="metric"><b><span dir="ltr">6<em>+</em></span></b><span data-en="Years of Professional Experience" data-ar="سنوات خبرة مهنية">Years of Professional Experience</span></div>
       <div class="metric"><b><span dir="ltr">5,000<em>+</em></span></b><span data-en="Hajj Platform Users" data-ar="مستخدم على منصّة الحج">Hajj Platform Users</span></div>
       <div class="metric"><b><span dir="ltr"><em>~</em>30<em>%</em></span></b><span data-en="API Response Time Reduction" data-ar="انخفاض زمن استجابة الـ APIs">API Response Time Reduction</span><small class="m-note" data-en="Indexed, before = 100 — on the endpoints I optimized." data-ar="مؤشر نسبي، قبل = 100 — على الـ endpoints التي حسّنتها.">Indexed, before = 100 — on the endpoints I optimized.</small></div>
-      <div class="metric"><b>7</b><span data-en="Open-Source Projects" data-ar="مشاريع مفتوحة المصدر">Open-Source Projects</span></div>
+      <div class="metric"><b id="hero-proj-count">7</b><span data-en="Open-Source Projects" data-ar="مشاريع مفتوحة المصدر">Open-Source Projects</span></div>
       <div class="metric"><b>1</b><span data-en="Published Mobile Product" data-ar="منتج موبايل منشور">Published Mobile Product</span></div>
     </div>
     </div>
@@ -1596,23 +1697,18 @@ section{padding:34px 0 2px}
 
   <section id="opensource">
     <div class="sec-head"><span class="no">04</span><h2 data-en="Open Source &amp; Live Products" data-ar="المصدر المفتوح والمنتجات الحية">Open Source &amp; Live Products</h2></div>
-    <p class="sec-sub" data-en="Tools born from real Arabic-language and Laravel problems at work, published so other teams don't solve them twice — plus Sakinah, a live Qur'an &amp; Sunnah product shipped to real users."
-       data-ar="أدوات نشأت من مشكلات حقيقية واجهتها في العمل مع العربية وLaravel، نشرتها ليستفيد منها الآخرون دون البدء من الصفر — ومعها سكينة، منتج حي للقرآن والسنة منشور لمستخدمين حقيقيين.">Tools born from real Arabic-language and Laravel problems at work, published so other teams don't solve them twice — plus Sakinah, a live Qur'an &amp; Sunnah product shipped to real users.</p>
+    <p class="sec-sub" data-en="Open-source packages, developer tools, and production applications built to solve real engineering and user problems."
+       data-ar="حزم مفتوحة المصدر وأدوات للمطوّرين وتطبيقات إنتاجية بُنيت لحل مشكلات هندسية ومشكلات مستخدمين حقيقية.">Open-source packages, developer tools, and production applications built to solve real engineering and user problems.</p>
 
-    <div class="demo">
-      <h3 data-en="Try it: Arabic search normalization" data-ar="جرّبها: تطبيع البحث العربي">Try it: Arabic search normalization</h3>
-      <p data-en="Arabic names get typed many ways — أمير, امير, الأمير. Laravel Arabic Search normalizes both the query and the stored names, so every spelling finds the same person. Type below and watch which records match."
-         data-ar="الأسماء العربية تُكتب بصور كثيرة — أمير، امير، الأمير. حزمة Laravel Arabic Search توحّد صورة الاسم في البحث وفي البيانات المخزنة معًا، فتصل كل صورة إلى الشخص نفسه. جرّب أدناه وشاهد السجلات المطابقة.">Arabic names get typed many ways — أمير, امير, الأمير. Laravel Arabic Search normalizes both the query and the stored names, so every spelling finds the same person. Type below and watch which records match.</p>
-      <div class="demo-row">
-        <input id="demo-input" type="text" dir="rtl" value="امير" autocomplete="off"
-               aria-label="Search Arabic names / ابحث في الأسماء العربية"
-               data-en-ph="Type a name… e.g. اسماعيل" data-ar-ph="اكتب اسمًا… مثل: اسماعيل" placeholder="Type a name… e.g. اسماعيل">
-      </div>
-      <div class="chips" id="demo-chips"></div>
-      <div class="norm-line" id="demo-norm"></div>
-      <div class="results" id="demo-results"></div>
-      <p class="count" id="demo-count"></p>
+
+    <div class="stats-bar" id="stats-bar" aria-label="Open source statistics / إحصائيات المصدر المفتوح"></div>
+    <div class="tabs" role="tablist" data-tabs="opensource" aria-label="Open source and products / المصدر المفتوح والمنتجات">
+      <button type="button" class="tab-btn" role="tab" id="tab-os-packages" aria-controls="panel-os-packages" aria-selected="true" data-ostab="packages"><span data-en="Open Source" data-ar="المصدر المفتوح">Open Source</span></button>
+      <button type="button" class="tab-btn" role="tab" id="tab-os-demos" aria-controls="panel-os-demos" aria-selected="false" tabindex="-1" data-ostab="demos"><span data-en="Interactive Demos" data-ar="عروض تفاعلية">Interactive Demos</span></button>
+      <button type="button" class="tab-btn" role="tab" id="tab-os-products" aria-controls="panel-os-products" aria-selected="false" tabindex="-1" data-ostab="products"><span data-en="Live Products" data-ar="منتجات حية">Live Products</span></button>
     </div>
+    <span class="alias" id="opensource-packages"></span>
+    <div class="os-panel" role="tabpanel" id="panel-os-packages" aria-labelledby="tab-os-packages" tabindex="0">
 
     <article class="featured" id="transaction-guard">
       <div class="feat-head">
@@ -1627,6 +1723,16 @@ section{padding:34px 0 2px}
         </div>
       </div>
 
+      <div class="feat-badges" id="feat-badges" aria-label="Package badges / شارات الحزمة"></div>
+      <div class="feat-challenge">
+        <span class="kd-tag" data-en="Engineering challenge" data-ar="التحدي الهندسي">Engineering challenge</span>
+        <h4 data-en="What happens when an external API request succeeds but the surrounding database transaction fails?" data-ar="ماذا يحدث عندما ينجح طلب API خارجي لكن معاملة قاعدة البيانات المحيطة به تفشل؟">What happens when an external API request succeeds but the surrounding database transaction fails?</h4>
+        <p data-en="<b>Problem:</b> database transactions can roll back database operations, but external HTTP requests may already have reached another system — creating inconsistent application state and unintended external side effects."
+           data-ar="<b>المشكلة:</b> معاملات قاعدة البيانات تستطيع التراجع عن عمليات قاعدة البيانات، لكن طلبات HTTP الخارجية قد تكون وصلت بالفعل إلى نظام آخر — فينشأ عدم اتساق في حالة التطبيق وآثار جانبية خارجية غير مقصودة."><b>Problem:</b> database transactions can roll back database operations, but external HTTP requests may already have reached another system — creating inconsistent application state and unintended external side effects.</p>
+        <p data-en="<b>Solution:</b> Laravel Transaction Guard detects Laravel HTTP client calls made during active database transactions, helping developers identify and refactor potentially unsafe operations."
+           data-ar="<b>الحل:</b> حزمة Laravel Transaction Guard تكتشف طلبات Laravel HTTP client التي تُرسل أثناء معاملات قاعدة بيانات نشطة، فتساعد المطوّرين على تحديد العمليات غير الآمنة المحتملة وإعادة هيكلتها."><b>Solution:</b> Laravel Transaction Guard detects Laravel HTTP client calls made during active database transactions, helping developers identify and refactor potentially unsafe operations.</p>
+        <div class="feat-tags" style="margin-top:12px"><span>Database Transactions</span><span>Side Effects</span><span>Laravel HTTP Client</span><span>Developer Tooling</span><span>Automated Testing</span></div>
+      </div>
       <div class="feat-ba">
         <div class="feat-pane before">
           <span class="tag" data-en="Before" data-ar="قبل">Before</span>
@@ -1743,9 +1849,39 @@ section{padding:34px 0 2px}
           </figure>
           <ul>
             <li><span class="mark" aria-hidden="true">✓</span><span data-en="The guard flags the call inside the transaction, before it leaves the app." data-ar="الـ guard يرصد الطلب داخل الـ Transaction، قبل أن يغادر التطبيق.">The guard flags the call inside the transaction, before it leaves the app.</span></li>
-            <li><span class="mark" aria-hidden="true">✓</span><span data-en="The side effect moves to DB::afterCommit — it runs once, after the commit." data-ar="ينتقل الأثر الجانبي إلى DB::afterCommit — فيعمل مرة واحدة، بعد الـ Commit.">The side effect moves to DB::afterCommit — it runs once, after the commit.</span></li>
+            <li><span class="mark" aria-hidden="true">✓</span><span data-en="The HTTP request is deferred until the database transaction commits successfully." data-ar="يُؤجَّل تنفيذ طلب HTTP حتى تنجح معاملة قاعدة البيانات ويتم اعتمادها.">The HTTP request is deferred until the database transaction commits successfully.</span></li>
           </ul>
         </div>
+      </div>
+
+
+      <div class="code-tabs" id="tg-code">
+        <div class="code-tabbar" role="tablist" aria-label="Code example / مثال برمجي">
+          <button type="button" role="tab" id="ct-unsafe" aria-controls="cp-unsafe" aria-selected="true" data-codetab="unsafe"><span data-en="Unsafe implementation" data-ar="تنفيذ غير آمن">Unsafe implementation</span></button>
+          <button type="button" role="tab" id="ct-improved" aria-controls="cp-improved" aria-selected="false" tabindex="-1" data-codetab="improved"><span data-en="Improved implementation" data-ar="تنفيذ محسّن">Improved implementation</span></button>
+          <button type="button" role="tab" id="ct-install" aria-controls="cp-install" aria-selected="false" tabindex="-1" data-codetab="install"><span data-en="Installation" data-ar="التثبيت">Installation</span></button>
+          <span class="spacer"></span>
+          <button type="button" class="code-copy" id="code-copy" data-en="Copy code" data-ar="نسخ الكود">Copy code</button>
+        </div>
+        <div class="code-pane" role="tabpanel" id="cp-unsafe" aria-labelledby="ct-unsafe" tabindex="0"><pre><code id="code-unsafe"><span class="c-key">DB</span>::transaction(<span class="c-key">function</span> () {
+    <span class="c-key">$order</span> = <span class="c-key">Order</span>::create([
+        <span class="c-str">'status'</span> =&gt; <span class="c-str">'pending'</span>,
+    ]);
+<span class="line-bad">    <span class="c-key">Http</span>::post(<span class="c-str">'https://example.com/orders'</span>, [</span><span class="line-bad">        <span class="c-str">'order_id'</span> =&gt; <span class="c-key">$order</span>-&gt;id,</span><span class="line-bad">    ]);</span>
+    <span class="c-key">throw new</span> <span class="c-key">RuntimeException</span>(<span class="c-str">'Operation failed'</span>);
+});</code></pre></div>
+        <p class="code-note" data-codenote="unsafe" data-en="The database changes are rolled back, but the external HTTP request may already have been processed. The guard flags the highlighted call."
+           data-ar="تُتراجع تغييرات قاعدة البيانات، لكن طلب HTTP الخارجي قد يكون عُولج بالفعل. الحزمة ترصد الطلب المميز.">The database changes are rolled back, but the external HTTP request may already have been processed. The guard flags the highlighted call.</p>
+        <div class="code-pane" role="tabpanel" id="cp-improved" aria-labelledby="ct-improved" tabindex="0" hidden><pre><code id="code-improved"><span class="c-key">DB</span>::transaction(<span class="c-key">function</span> () {
+    <span class="c-key">$order</span> = <span class="c-key">Order</span>::create([
+        <span class="c-str">'status'</span> =&gt; <span class="c-str">'pending'</span>,
+    ]);
+<span class="line-good">    <span class="c-key">DB</span>::afterCommit(<span class="c-key">function</span> () <span class="c-key">use</span> (<span class="c-key">$order</span>) {</span><span class="line-good">        <span class="c-key">Http</span>::post(<span class="c-str">'https://example.com/orders'</span>, [</span><span class="line-good">            <span class="c-str">'order_id'</span> =&gt; <span class="c-key">$order</span>-&gt;id,</span><span class="line-good">        ]);</span><span class="line-good">    });</span>
+});</code></pre></div>
+        <p class="code-note" data-codenote="improved" hidden data-en="The HTTP request is deferred until the database transaction commits successfully. Additional reliability measures may still be required for failed requests and retries."
+           data-ar="يُؤجَّل تنفيذ طلب HTTP حتى تنجح معاملة قاعدة البيانات ويتم اعتمادها. وقد تظل هناك حاجة إلى تدابير موثوقية إضافية للطلبات الفاشلة وإعادة المحاولة.">The HTTP request is deferred until the database transaction commits successfully. Additional reliability measures may still be required for failed requests and retries.</p>
+        <div class="code-pane" role="tabpanel" id="cp-install" aria-labelledby="ct-install" tabindex="0" hidden><pre><code id="code-install">composer require ismailelbery/laravel-transaction-guard</code></pre></div>
+        <p class="code-note" data-codenote="install" hidden data-en="Static example — nothing here sends a real request." data-ar="مثال ثابت — لا شيء هنا يرسل طلبًا حقيقيًا.">Static example — nothing here sends a real request.</p>
       </div>
 
       <details class="case-acc feat-acc">
@@ -1771,40 +1907,97 @@ section{padding:34px 0 2px}
           <div class="feat-links">
             <a class="btn primary small" href="https://github.com/IsmailElbery/laravel-transaction-guard" target="_blank" rel="noopener" data-en="View on GitHub ↗" data-ar="على GitHub ↗">View on GitHub ↗</a>
             <a class="btn small" href="https://packagist.org/packages/ismailelbery/laravel-transaction-guard" target="_blank" rel="noopener">Packagist ↗</a>
+            <a class="btn small" href="https://github.com/IsmailElbery/laravel-transaction-guard#readme" target="_blank" rel="noopener" data-en="Documentation ↗" data-ar="التوثيق ↗">Documentation ↗</a>
           </div>
-          <p class="feat-limits" data-en="<b>Honest limits:</b> Http facade only — raw Guzzle or cURL calls aren't covered. And it's a detection aid, not a replacement for DB::afterCommit or the outbox pattern."
-             data-ar="<b>حدود صريحة:</b> تغطي Http facade فقط — طلبات Guzzle أو cURL المباشرة خارج نطاقها. وهي أداة اكتشاف وتنبيه، لا بديل عن DB::afterCommit أو الـ Outbox Pattern."><b>Honest limits:</b> Http facade only — raw Guzzle or cURL calls aren't covered. And it's a detection aid, not a replacement for DB::afterCommit or the outbox pattern.</p>
+          <h4 style="margin-top:20px" data-en="Design considerations &amp; limitations" data-ar="اعتبارات التصميم والحدود">Design considerations &amp; limitations</h4>
+          <ul class="limit-list">
+            <li><span class="mark" aria-hidden="true">—</span><span data-en="Detects supported Laravel HTTP client calls (Http facade)." data-ar="تكتشف طلبات Laravel HTTP client المدعومة (Http facade).">Detects supported Laravel HTTP client calls (Http facade).</span></li>
+            <li><span class="mark" aria-hidden="true">—</span><span data-en="Raw Guzzle and cURL requests are outside the package's current detection scope." data-ar="طلبات Guzzle وcURL المباشرة خارج نطاق الاكتشاف الحالي للحزمة.">Raw Guzzle and cURL requests are outside the package's current detection scope.</span></li>
+            <li><span class="mark" aria-hidden="true">—</span><span data-en="Detection does not automatically guarantee successful external delivery." data-ar="الاكتشاف لا يضمن تلقائيًا نجاح التسليم الخارجي.">Detection does not automatically guarantee successful external delivery.</span></li>
+            <li><span class="mark" aria-hidden="true">—</span><span data-en="Developers remain responsible for selecting an appropriate execution strategy." data-ar="يبقى المطوّرون مسؤولين عن اختيار استراتيجية التنفيذ المناسبة.">Developers remain responsible for selecting an appropriate execution strategy.</span></li>
+            <li><span class="mark" aria-hidden="true">—</span><span data-en="Reliable delivery may require retries, idempotency, or the transactional outbox pattern." data-ar="التسليم الموثوق قد يتطلب إعادة محاولة أو idempotency أو نمط transactional outbox.">Reliable delivery may require retries, idempotency, or the transactional outbox pattern.</span></li>
+          </ul>
         </div>
       </div>
     </article>
 
-    <div class="proj-grid">
-      <article class="proj">
-        <h3>Laravel Arabic Search</h3>
-        <p data-en="Problem: searching Arabic names fails when spellings differ (أ/ا, ة/ه, ى/ي). Solution: normalization-aware search for Eloquent models, so every variant matches." data-ar="المشكلة: البحث عن اسم عربي يفشل عند اختلاف صورة كتابته (أ/ا، ة/ه، ى/ي). الحل: بحث يوحّد صور الكتابة لنماذج Eloquent، فتتطابق كل الصور.">Problem: searching Arabic names fails when spellings differ (أ/ا, ة/ه, ى/ي). Solution: normalization-aware search for Eloquent models, so every variant matches.</p>
-        <div class="tags"><span>PHP</span><span>Laravel</span><span>Arabic</span></div>
-        <a href="https://github.com/IsmailElbery/laravel-arabic-search" target="_blank" rel="noopener" data-en="View repository ↗" data-ar="المستودع على GitHub ↗">View repository ↗</a>
-      </article>
-      <article class="proj">
-        <h3>Arabic Name Transliterator</h3>
-        <p data-en="Problem: Arabic names must appear in Latin characters on documents and systems, consistently. Solution: rule-based transliteration from Arabic script to readable Latin forms." data-ar="المشكلة: الأسماء العربية يجب أن تظهر بحروف لاتينية في المستندات والأنظمة وبصورة موحدة. الحل: تحويل الأسماء من الحرف العربي إلى حروف لاتينية مقروءة بقواعد ثابتة.">Problem: Arabic names must appear in Latin characters on documents and systems, consistently. Solution: rule-based transliteration from Arabic script to readable Latin forms.</p>
-        <div class="tags"><span>PHP</span><span>Arabic</span><span>Transliteration</span></div>
-        <a href="https://github.com/IsmailElbery/arabic-name-translit" target="_blank" rel="noopener" data-en="View repository ↗" data-ar="المستودع على GitHub ↗">View repository ↗</a>
-      </article>
-      <article class="proj">
-        <h3>Laravel API Performance Analyzer</h3>
-        <p data-en="Problem: slow endpoints hide until users complain. Solution: profiling that surfaces heavy queries and response bottlenecks before they reach production." data-ar="المشكلة: الـ endpoints البطيئة لا تظهر إلا عندما يشتكي المستخدمون. الحل: تحليل أداء يكشف الاستعلامات الثقيلة واختناقات الاستجابة قبل وصولها إلى الإنتاج.">Problem: slow endpoints hide until users complain. Solution: profiling that surfaces heavy queries and response bottlenecks before they reach production.</p>
-        <div class="tags"><span>PHP</span><span>Laravel</span><span>Performance</span></div>
-        <a href="https://github.com/IsmailElbery/Laravel-API-Performance-Analyzer" target="_blank" rel="noopener" data-en="View repository ↗" data-ar="المستودع على GitHub ↗">View repository ↗</a>
-      </article>
+    <div class="proj-grid" id="proj-grid"></div>
+    <noscript><p class="proj-more">Projects: <a href="https://github.com/IsmailElbery/laravel-transaction-guard">Laravel Transaction Guard</a> · <a href="https://github.com/IsmailElbery/laravel-arabic-search">Laravel Arabic Search</a> · <a href="https://github.com/IsmailElbery/arabic-name-translit">Arabic Name Transliterator</a> · <a href="https://github.com/IsmailElbery/Laravel-API-Performance-Analyzer">Laravel API Performance Analyzer</a> · <a href="https://github.com/IsmailElbery/laravel-ldap-sync">Laravel LDAP Sync</a> · <a href="https://github.com/IsmailElbery/pdf-watermark-service">PDF Watermark Service</a> · <a href="https://github.com/IsmailElbery/pdf-question-generator">PDF Question Generator</a></p></noscript>
     </div>
-    <button type="button" class="show-more" id="proj-view-all" aria-expanded="false" aria-controls="proj-more"><span data-en="View all projects" data-ar="عرض كل المشاريع">View all projects</span><span class="chev" aria-hidden="true"></span></button>
-    <p class="proj-more" id="proj-more"><span data-en="Also published:" data-ar="ومن المنشور أيضًا:">Also published:</span>
-      <a href="https://github.com/IsmailElbery/laravel-ldap-sync" target="_blank" rel="noopener" dir="ltr">Laravel LDAP Sync ↗</a> ·
-      <a href="https://github.com/IsmailElbery/pdf-watermark-service" target="_blank" rel="noopener" dir="ltr">PDF Watermark Service ↗</a> ·
-      <a href="https://github.com/IsmailElbery/pdf-question-generator" target="_blank" rel="noopener" dir="ltr">PDF Question Generator ↗</a>
-    </p>
+    <span class="alias" id="opensource-demos"></span>
+    <div class="os-panel" role="tabpanel" id="panel-os-demos" aria-labelledby="tab-os-demos" tabindex="0" hidden>
+    <div class="demo" id="demo-arabic-search">
+      <h3 data-en="Try it: Arabic search normalization" data-ar="جرّبها: تطبيع البحث العربي">Try it: Arabic search normalization</h3>
+      <p data-en="Arabic names get typed many ways — أمير, امير, الأمير. Laravel Arabic Search normalizes both the query and the stored names, so every spelling finds the same person. Type below and watch which records match."
+         data-ar="الأسماء العربية تُكتب بصور كثيرة — أمير، امير، الأمير. حزمة Laravel Arabic Search توحّد صورة الاسم في البحث وفي البيانات المخزنة معًا، فتصل كل صورة إلى الشخص نفسه. جرّب أدناه وشاهد السجلات المطابقة.">Arabic names get typed many ways — أمير, امير, الأمير. Laravel Arabic Search normalizes both the query and the stored names, so every spelling finds the same person. Type below and watch which records match.</p>
+      <div class="demo-row">
+        <input id="demo-input" type="text" dir="rtl" value="امير" autocomplete="off"
+               aria-label="Search Arabic names / ابحث في الأسماء العربية"
+               data-en-ph="Type a name… e.g. اسماعيل" data-ar-ph="اكتب اسمًا… مثل: اسماعيل" placeholder="Type a name… e.g. اسماعيل">
+      </div>
+      <div class="chips" id="demo-chips"></div>
+      <div class="norm-line" id="demo-norm"></div>
+      <div class="results" id="demo-results"></div>
+      <p class="count" id="demo-count"></p>
+    
+      <div class="demo-compare">
+        <div class="compare-box"><h4 data-en="Standard search" data-ar="البحث العادي">Standard search</h4>
+          <p data-en="Exact spelling comparison — variants are missed." data-ar="مقارنة حرفية للصورة المكتوبة — الصور المختلفة تُفوَّت.">Exact spelling comparison — variants are missed.</p>
+          <div class="hits" id="demo-std"></div></div>
+        <div class="compare-box good"><h4 data-en="Normalized search" data-ar="البحث بعد التطبيع">Normalized search</h4>
+          <p data-en="Normalization-aware comparison — every variant matches." data-ar="مقارنة واعية بالتطبيع — كل الصور تتطابق.">Normalization-aware comparison — every variant matches.</p>
+          <div class="hits" id="demo-nrm"></div></div>
+      </div>
+      <div class="demo-actions">
+        <button type="button" class="btn small" id="demo-reset" data-en="Reset" data-ar="إعادة تعيين">Reset</button>
+        <a class="rel-link" href="https://github.com/IsmailElbery/laravel-arabic-search" target="_blank" rel="noopener" data-en="Laravel Arabic Search on GitHub ↗" data-ar="Laravel Arabic Search على GitHub ↗">Laravel Arabic Search on GitHub ↗</a>
+      </div>
+    </div>
 
+    <div class="demo sim" id="demo-transaction-simulator">
+      <h3 data-en="Transaction Guard Simulator" data-ar="محاكي Transaction Guard">Transaction Guard Simulator</h3>
+      <p data-en="<b>Simulation only</b> — client-side, no database and no real HTTP requests. What happens when a database transaction fails? Pick where the HTTP call lives, then run a rollback or a success. The package <b>detects</b> the unsafe call; moving it to Laravel's DB::afterCommit is the fix the developer applies."
+         data-ar="<b>محاكاة فقط</b> — تعمل في المتصفح، بلا قاعدة بيانات وبلا طلبات HTTP حقيقية. ماذا يحدث عندما تفشل معاملة قاعدة البيانات؟ اختر مكان طلب HTTP، ثم شغّل Rollback أو نجاحًا. الحزمة <b>تكتشف</b> الطلب غير الآمن؛ ونقله إلى DB::afterCommit في Laravel هو الإصلاح الذي يطبّقه المطوّر."><b>Simulation only</b> — client-side, no database and no real HTTP requests. What happens when a database transaction fails? Pick where the HTTP call lives, then run a rollback or a success. The package <b>detects</b> the unsafe call; moving it to Laravel's DB::afterCommit is the fix the developer applies.</p>
+      <div class="sim-controls">
+        <span class="seg" role="group" aria-label="Execution strategy / استراتيجية التنفيذ">
+          <button type="button" id="sim-inside" aria-pressed="true" data-en="HTTP inside transaction" data-ar="HTTP داخل المعاملة">HTTP inside transaction</button>
+          <button type="button" id="sim-after" aria-pressed="false" data-en="HTTP after commit" data-ar="HTTP بعد الـ Commit">HTTP after commit</button>
+        </span>
+        <button type="button" class="btn primary small" id="sim-rollback" data-en="Run: simulate rollback" data-ar="تشغيل: محاكاة Rollback">Run: simulate rollback</button>
+        <button type="button" class="btn small" id="sim-success" data-en="Run: simulate success" data-ar="تشغيل: محاكاة نجاح">Run: simulate success</button>
+        <button type="button" class="btn small" id="sim-reset" data-en="Reset" data-ar="إعادة تعيين">Reset</button>
+      </div>
+      <ol class="sim-steps" id="sim-steps" aria-live="polite"></ol>
+      <p class="sim-result" id="sim-result" aria-live="polite"></p>
+      <table class="sim-table">
+        <thead><tr><th data-en="Operation" data-ar="العملية">Operation</th><th data-en="Inside transaction" data-ar="داخل المعاملة">Inside transaction</th><th data-en="After commit" data-ar="بعد الـ Commit">After commit</th></tr></thead>
+        <tbody>
+          <tr><td data-en="Database rollback" data-ar="Rollback قاعدة البيانات">Database rollback</td><td data-en="Rolled back" data-ar="يُتراجع عنه">Rolled back</td><td data-en="Rolled back" data-ar="يُتراجع عنه">Rolled back</td></tr>
+          <tr><td data-en="HTTP execution on rollback" data-ar="تنفيذ HTTP عند الـ Rollback">HTTP execution on rollback</td><td data-en="May have executed" data-ar="قد يكون نُفّذ">May have executed</td><td data-en="Skipped" data-ar="يُتخطّى">Skipped</td></tr>
+          <tr><td data-en="External side effect on rollback" data-ar="الأثر الجانبي الخارجي عند الـ Rollback">External side effect on rollback</td><td data-en="Possible" data-ar="ممكن">Possible</td><td data-en="Prevented for this callback" data-ar="ممنوع لهذا الـ callback">Prevented for this callback</td></tr>
+        </tbody>
+      </table>
+      <div class="demo-actions"><a class="rel-link" href="#project-transaction-guard" data-en="About Laravel Transaction Guard →" data-ar="عن Laravel Transaction Guard ←">About Laravel Transaction Guard →</a></div>
+    </div>
+
+    <div class="demo sim" id="demo-transliteration">
+      <h3 data-en="Arabic Name Transliteration — verified examples" data-ar="تحويل الأسماء العربية — أمثلة موثقة">Arabic Name Transliteration — verified examples</h3>
+      <p data-en="These outputs are taken verbatim from the package README, so they match its actual behavior — including regional styles and the ICAO passport standard. Pick an example:"
+         data-ar="هذه المخرجات مأخوذة حرفيًا من README الحزمة، فهي تطابق سلوكها الفعلي — بما فيه الأساليب الإقليمية ومعيار ICAO لجوازات السفر. اختر مثالًا:">These outputs are taken verbatim from the package README, so they match its actual behavior — including regional styles and the ICAO passport standard. Pick an example:</p>
+      <div class="chips" id="translit-chips"></div>
+      <div class="translit-out">
+        <output id="translit-out" dir="ltr">Amir</output>
+        <button type="button" class="btn small" id="translit-copy" data-en="Copy result" data-ar="نسخ النتيجة">Copy result</button>
+        <button type="button" class="btn small" id="translit-reset" data-en="Reset" data-ar="إعادة تعيين">Reset</button>
+      </div>
+      <p class="count" id="translit-note" dir="ltr"></p>
+      <div class="demo-actions"><a class="rel-link" href="https://github.com/IsmailElbery/arabic-name-translit" target="_blank" rel="noopener" data-en="Arabic Name Transliterator on GitHub ↗" data-ar="Arabic Name Transliterator على GitHub ↗">Arabic Name Transliterator on GitHub ↗</a></div>
+    </div>
+    </div>
+    <span class="alias" id="opensource-products"></span>
+    <div class="os-panel" role="tabpanel" id="panel-os-products" aria-labelledby="tab-os-products" tabindex="0" hidden>
+
+    <span class="alias" id="product-sakinah"></span>
     <article class="sakinah" id="sakinah">
       <div class="sk-head">
         <span class="sk-badge"><i aria-hidden="true"></i><span data-en="Live product" data-ar="منتج حي">Live product</span></span>
@@ -1821,8 +2014,14 @@ section{padding:34px 0 2px}
 
       <div class="sk-phone-wrap">
         <figure class="sk-phone" style="margin:0">
-          <img id="sakinah-shot" src="assets/sakinah-home.jpg" width="620" height="1253" alt="Sakinah app home screen: next-prayer countdown, continue reading and memorization, and quick shortcuts">
+          <img id="sakinah-shot" src="assets/sakinah-home.jpg" width="620" height="1253" loading="lazy" decoding="async" alt="Sakinah app home screen: next-prayer countdown, continue reading and memorization, and quick shortcuts">
         </figure>
+        <div class="sk-gallery-controls">
+          <button type="button" id="sk-prev" aria-label="Previous screenshot / اللقطة السابقة">‹</button>
+          <span class="cap" id="sk-cap" aria-live="polite"></span>
+          <button type="button" id="sk-next" aria-label="Next screenshot / اللقطة التالية">›</button>
+          <button type="button" id="sk-full" aria-label="Fullscreen screenshot / ملء الشاشة">⛶</button>
+        </div>
       </div>
 
       <div class="sk-stats">
@@ -1843,7 +2042,55 @@ section{padding:34px 0 2px}
         <p class="sk-closing" data-en="A published personal project with real users — my core expertise is backend, and Sakinah is proof I can ship a complete product."
            data-ar="مشروع شخصي منشور بمستخدمين حقيقيين — خبرتي الأساسية باك إند، وسكينة دليل تسليم منتج كامل.">A published personal project with real users — my core expertise is backend, and Sakinah is proof I can ship a complete product.</p>
       </div>
+
+      <div class="sk-extra">
+        <div>
+          <h4 data-en="My role &amp; ownership" data-ar="دوري والملكية">My role &amp; ownership</h4>
+          <p data-en="Independently designed, developed, and published Sakinah, taking ownership of product requirements, application architecture, user experience, third-party integrations, release management, and ongoing improvements."
+             data-ar="صممت سكينة وطوّرتها ونشرتها باستقلالية، متحملًا مسؤولية متطلبات المنتج ومعمارية التطبيق وتجربة المستخدم وتكاملات الطرف الثالث وإدارة الإصدارات والتحسينات المستمرة.">Independently designed, developed, and published Sakinah, taking ownership of product requirements, application architecture, user experience, third-party integrations, release management, and ongoing improvements.</p>
+        </div>
+        <div class="sk-two">
+          <div>
+            <h4 data-en="Product engineering highlights" data-ar="أبرز نقاط هندسة المنتج">Product engineering highlights</h4>
+            <ul class="sk-list">
+              <li><span class="mark" aria-hidden="true">✓</span><span data-en="Paginated Qur'an reading experience with 5 tafsir sources" data-ar="تجربة قراءة مصحف بصفحات مع 5 مصادر تفسير">Paginated Qur'an reading experience with 5 tafsir sources</span></li>
+              <li><span class="mark" aria-hidden="true">✓</span><span data-en="Arabic RTL interface" data-ar="واجهة عربية RTL">Arabic RTL interface</span></li>
+              <li><span class="mark" aria-hidden="true">✓</span><span data-en="Background audio recitation" data-ar="تلاوة صوتية في الخلفية">Background audio recitation</span></li>
+              <li><span class="mark" aria-hidden="true">✓</span><span data-en="Prayer times, adhan notifications, and qibla" data-ar="مواقيت الصلاة وإشعارات الأذان والقبلة">Prayer times, adhan notifications, and qibla</span></li>
+              <li><span class="mark" aria-hidden="true">✓</span><span data-en="Location-based services" data-ar="خدمات مبنية على الموقع">Location-based services</span></li>
+              <li><span class="mark" aria-hidden="true">✓</span><span data-en="Cross-device reading progress synchronization" data-ar="مزامنة تقدم القراءة عبر الأجهزة">Cross-device reading progress synchronization</span></li>
+              <li><span class="mark" aria-hidden="true">✓</span><span data-en="Firebase integration and RevenueCat subscription management" data-ar="تكامل Firebase وإدارة الاشتراكات عبر RevenueCat">Firebase integration and RevenueCat subscription management</span></li>
+              <li><span class="mark" aria-hidden="true">✓</span><span data-en="Web-based reading experience alongside the app" data-ar="تجربة قراءة على الويب بجانب التطبيق">Web-based reading experience alongside the app</span></li>
+            </ul>
+          </div>
+          <div>
+            <h4 data-en="Product engineering challenges" data-ar="تحديات هندسة المنتج">Product engineering challenges</h4>
+            <ul class="sk-list">
+              <li><span class="mark" aria-hidden="true">—</span><span data-en="<b>Arabic typography &amp; RTL:</b> accurate Arabic rendering, verse numbering, and right-to-left layout consistency across screen sizes and reading modes."
+                    data-ar="<b>الخط العربي وRTL:</b> عرض عربي دقيق وترقيم آيات واتساق تخطيط من اليمين لليسار عبر أحجام الشاشات وأوضاع القراءة."><b>Arabic typography &amp; RTL:</b> accurate Arabic rendering, verse numbering, and right-to-left layout consistency across screen sizes and reading modes.</span></li>
+              <li><span class="mark" aria-hidden="true">—</span><span data-en="<b>Background audio:</b> a continuous recitation experience while users navigate between screens or move the app into the background."
+                    data-ar="<b>الصوت في الخلفية:</b> تجربة تلاوة مستمرة بينما يتنقل المستخدمون بين الشاشات أو ينقلون التطبيق إلى الخلفية."><b>Background audio:</b> a continuous recitation experience while users navigate between screens or move the app into the background.</span></li>
+              <li><span class="mark" aria-hidden="true">—</span><span data-en="<b>Cross-device synchronization:</b> consistent reading progress across authenticated devices with a straightforward user experience."
+                    data-ar="<b>المزامنة عبر الأجهزة:</b> تقدم قراءة متسق عبر الأجهزة المسجلة مع تجربة مستخدم بسيطة."><b>Cross-device synchronization:</b> consistent reading progress across authenticated devices with a straightforward user experience.</span></li>
+              <li><span class="mark" aria-hidden="true">—</span><span data-en="<b>Subscription management:</b> entitlement handling while keeping the core reading experience accessible."
+                    data-ar="<b>إدارة الاشتراكات:</b> معالجة الاستحقاقات مع إبقاء تجربة القراءة الأساسية متاحة."><b>Subscription management:</b> entitlement handling while keeping the core reading experience accessible.</span></li>
+            </ul>
+          </div>
+        </div>
+        <div>
+          <h4 data-en="Product architecture" data-ar="معمارية المنتج">Product architecture</h4>
+          <div class="sk-arch" role="img" aria-label="Illustrative architecture: Flutter UI, Riverpod state management, application services, then Quran content, audio, prayer services, Firebase, and RevenueCat.">
+            <span class="node">Flutter UI</span><span class="arr" aria-hidden="true">→</span>
+            <span class="node">Riverpod</span><span class="arr" aria-hidden="true">→</span>
+            <span class="node">Application Services</span><span class="arr" aria-hidden="true">→</span>
+            <span class="node">Qur'an Content</span><span class="node">Audio</span><span class="node">Prayer</span><span class="node">Firebase</span><span class="node">RevenueCat</span>
+          </div>
+          <p class="sk-arch-note" data-en="Illustrative diagram of the app's layered structure. Stack: Flutter · Dart · Riverpod · Firebase · RevenueCat · Arabic RTL."
+             data-ar="رسم توضيحي لبنية التطبيق الطبقية. المكدس: Flutter · Dart · Riverpod · Firebase · RevenueCat · عربي RTL.">Illustrative diagram of the app's layered structure. Stack: Flutter · Dart · Riverpod · Firebase · RevenueCat · Arabic RTL.</p>
+        </div>
+      </div>
     </article>
+    </div>
   </section>
 
   <section id="expertise">
@@ -1851,7 +2098,7 @@ section{padding:34px 0 2px}
     <div class="sec-head"><span class="no">05</span><h2 data-en="Technical Expertise" data-ar="الخبرة التقنية">Technical Expertise</h2></div>
     <p class="sec-sub" data-en="Technologies, architectural decisions, and engineering practices I apply when building and maintaining enterprise applications."
        data-ar="التقنيات والقرارات المعمارية والممارسات الهندسية التي أطبقها في بناء الأنظمة المؤسسية وصيانتها.">Technologies, architectural decisions, and engineering practices I apply when building and maintaining enterprise applications.</p>
-    <div class="tabs" role="tablist" aria-label="Technical expertise / الخبرة التقنية">
+    <div class="tabs" role="tablist" data-tabs="expertise" aria-label="Technical expertise / الخبرة التقنية">
       <button type="button" class="tab-btn" role="tab" id="tab-technologies" aria-controls="panel-technologies" aria-selected="true" data-tab="technologies"><span data-en="Technologies" data-ar="التقنيات">Technologies</span></button>
       <button type="button" class="tab-btn" role="tab" id="tab-architecture" aria-controls="panel-architecture" aria-selected="false" tabindex="-1" data-tab="architecture"><span data-en="Architecture" data-ar="المعمارية">Architecture</span></button>
       <button type="button" class="tab-btn" role="tab" id="tab-testing" aria-controls="panel-testing" aria-selected="false" tabindex="-1" data-tab="testing"><span data-en="Testing" data-ar="الاختبارات">Testing</span></button>
@@ -2320,11 +2567,8 @@ section{padding:34px 0 2px}
     input.placeholder = input.getAttribute("data-" + next + "-ph") || "";
     var heroImg = document.getElementById("hero-img");
     if (heroImg) heroImg.alt = next === "ar" ? "صورة إسماعيل البرّي" : "Portrait of Ismail Elbery";
-    var sakinahShot = document.getElementById("sakinah-shot");
-    if (sakinahShot) sakinahShot.alt = next === "ar"
-      ? "الشاشة الرئيسية لتطبيق سكينة: عدّاد الصلاة القادمة، وتتابع القراءة والحفظ، واختصارات سريعة"
-      : "Sakinah app home screen: next-prayer countdown, continue reading and memorization, and quick shortcuts";
     renderDemo();
+    if (window.__p4Render) window.__p4Render();
   }
   document.getElementById("btn-en").addEventListener("click", function(){ setLang("en"); });
   document.getElementById("btn-ar").addEventListener("click", function(){ setLang("ar"); });
@@ -2370,16 +2614,16 @@ section{padding:34px 0 2px}
       .trim();
   }
   var NAMES = [
-    "أمير الشريف","امير الشريف","الأمير خالد",
     "إسماعيل البرّي","اسماعيل البري",
+    "أحمد محمد","احمد محمد",
+    "إيمان علي","ايمان علي",
+    "هدى السالم","هدي السالم",
     "فاطمة الزهراء","فاطمه الزهراء",
+    "أمير الشريف","امير الشريف","الأمير خالد",
     "يحيى حسن","يحيي حسن",
-    "مؤمن علي","مومن علي",
-    "رؤى السالم","روى السالم",
-    "آية محمود","ايه محمود",
-    "سارة النجار","ساره النجار"
+    "مؤمن علي","مومن علي"
   ];
-  var PRESETS = ["امير","إسماعيل","فاطمه","يحيي","مومن","روى","ايه","ساره"];
+  var PRESETS = ["إسماعيل","أحمد","إيمان","هدى","فاطمة","امير","يحيي","مومن"];
   var input = document.getElementById("demo-input");
   var chipsBox = document.getElementById("demo-chips");
   PRESETS.forEach(function(p){
@@ -2396,24 +2640,37 @@ section{padding:34px 0 2px}
     var q = input.value;
     var nq = normalize(q);
     var t = STR[lang];
-    var hits = 0, html = "";
+    var hits = 0, stdHits = 0, html = "", stdHtml = "", nrmHtml = "";
     NAMES.forEach(function(name){
       var nn = normalize(name);
       var hit = nq.length > 0 && nn.indexOf(nq) !== -1;
-      if (hit) hits++;
-      html += '<span class="res' + (hit ? " hit" : "") + '" dir="rtl">' + esc(name) +
+      var std = q.trim().length > 0 && name.indexOf(q.trim()) !== -1;
+      if (hit){ hits++; nrmHtml += '<span dir="rtl">' + esc(name) + "</span>"; }
+      if (std){ stdHits++; stdHtml += '<span dir="rtl">' + esc(name) + "</span>"; }
+      html += '<span class="res' + (hit ? " hit" : "") + '" dir="rtl">' +
+              (hit ? "<mark>" + esc(name) + "</mark>" : esc(name)) +
               '<span class="n" dir="rtl">' + esc(nn) + "</span></span>";
     });
     document.getElementById("demo-results").innerHTML = html;
+    var noneTxt = lang === "ar" ? "لا نتائج" : "No matches";
+    var stdBox = document.getElementById("demo-std");
+    var nrmBox = document.getElementById("demo-nrm");
+    if (stdBox) stdBox.innerHTML = stdHtml || '<span class="none">' + noneTxt + "</span>";
+    if (nrmBox) nrmBox.innerHTML = nrmHtml || '<span class="none">' + noneTxt + "</span>";
     document.getElementById("demo-norm").innerHTML =
       t.norm + '"<span dir="rtl">' + esc(q || "…") + '</span>"' + t.arrow +
       '<b dir="rtl">' + esc(nq || "…") + "</b>";
     document.getElementById("demo-count").innerHTML = nq
       ? "<b>" + hits + "</b> " + t.of + " " + NAMES.length + " " + t.records + " " + t.matched +
+        " · " + (lang === "ar" ? "البحث العادي: " : "standard search: ") + stdHits +
         (hits === 0 ? " — " + t.none : "")
       : "";
   }
   input.addEventListener("input", renderDemo);
+  var demoReset = document.getElementById("demo-reset");
+  if (demoReset) demoReset.addEventListener("click", function(){
+    input.value = "امير"; renderDemo(); input.focus();
+  });
   renderDemo();
 
   /* ---------- mobile tab bar: scrollspy + hide while typing ---------- */
@@ -2590,7 +2847,7 @@ section{padding:34px 0 2px}
   });
 
   /* ---------- phase 3: expertise tabs ---------- */
-  var tabBtns = Array.prototype.slice.call(document.querySelectorAll(".tab-btn"));
+  var tabBtns = Array.prototype.slice.call(document.querySelectorAll('.tabs[data-tabs="expertise"] .tab-btn, #expertise .tab-btn'));
   var tabNames = tabBtns.map(function(b){ return b.getAttribute("data-tab"); });
   var activeTab = "technologies";
   function activateTab(name, focus){
@@ -2768,7 +3025,7 @@ section{padding:34px 0 2px}
     else if (hash === "expertise") tab = activeTab;
     var target = document.getElementById(hash);
     if (!tab && target){
-      var panel = target.closest ? target.closest(".tab-panel") : null;
+      var panel = target.closest ? target.closest("#expertise .tab-panel") : null;
       if (panel) tab = panel.id.replace("panel-", "");
     }
     if (tab){
@@ -2835,6 +3092,630 @@ section{padding:34px 0 2px}
   if ("MutationObserver" in window){
     new MutationObserver(function(){ renderDurations(); })
       .observe(document.documentElement, { attributes: true, attributeFilter: ["lang"] });
+  }
+
+
+  /* ================= Phase 4: open source & products =================
+     Single source of truth for projects (mirrors data/projects.json in the
+     repo export). Adding a future project = one new entry here + in
+     data/projects.json; counts, cards and stats derive from this list. */
+  var PROJECTS = [
+    { id:"transaction-guard", featured:true, title:"Laravel Transaction Guard",
+      category:{en:"Developer Tooling",ar:"أدوات مطوّرين"},
+      desc:{en:"Detects Laravel HTTP client calls made inside database transactions, so external side effects a rollback cannot reverse get caught before they leave the app.",
+            ar:"يكتشف طلبات Laravel HTTP client داخل معاملات قاعدة البيانات، فتُمسك الآثار الجانبية الخارجية التي لا يستطيع الـ Rollback إلغاءها قبل مغادرة التطبيق."},
+      tech:["PHP","Laravel","HTTP Client","Transactions"],
+      repo:"IsmailElbery/laravel-transaction-guard", pkg:"ismailelbery/laravel-transaction-guard",
+      demo:"#opensource-demos",
+      problem:{en:"An external API request can succeed while the surrounding database transaction fails — the database rolls back, the side effect does not.",
+               ar:"قد ينجح طلب API خارجي بينما تفشل معاملة قاعدة البيانات المحيطة — تتراجع قاعدة البيانات ولا يتراجع الأثر الجانبي."},
+      solution:{en:"The package detects supported Laravel HTTP client calls made during active transactions and flags them, so developers can defer the call with DB::afterCommit.",
+                ar:"تكتشف الحزمة طلبات Laravel HTTP client المدعومة أثناء المعاملات النشطة وترصدها، فيؤجل المطوّر الطلب عبر DB::afterCommit."},
+      features:{en:["Ignore allowlist for trusted methods, hosts, and connections","Detection event you can log or build alerts on","Tests against real MySQL","Full CI matrix across Laravel 11/12/13 and PHP 8.2–8.5"],
+                ar:["قائمة تجاهل للـ methods والـ hosts والـ connections الموثوقة","حدث اكتشاف يمكن تسجيله أو بناء تنبيهات عليه","اختبارات على MySQL حقيقي","مصفوفة CI كاملة عبر Laravel 11 و12 و13 وPHP من 8.2 إلى 8.5"]},
+      install:"composer require ismailelbery/laravel-transaction-guard",
+      support:{en:"PHP ^8.2 · Laravel 11 / 12 / 13 (CI-verified on PHP 8.2–8.5)",ar:"PHP ^8.2 · Laravel 11 / 12 / 13 (موثق بـ CI على PHP من 8.2 إلى 8.5)"},
+      limitations:{en:["Http facade only — raw Guzzle or cURL calls are not covered","Detection does not guarantee successful external delivery","Reliable delivery may still need retries, idempotency, or the transactional outbox pattern"],
+                   ar:["Http facade فقط — طلبات Guzzle أو cURL المباشرة غير مغطاة","الاكتشاف لا يضمن نجاح التسليم الخارجي","التسليم الموثوق قد يحتاج إعادة محاولة أو idempotency أو نمط transactional outbox"]} },
+    { id:"arabic-search", title:"Laravel Arabic Search",
+      category:{en:"Search & Localization",ar:"بحث وتعريب"},
+      desc:{en:"Arabic-aware search for Laravel applications that handles common spelling variations (أ/ا, ة/ه, ى/ي) through text normalization — no external search engine required.",
+            ar:"بحث واعٍ بالعربية لتطبيقات Laravel يتعامل مع صور الكتابة الشائعة (أ/ا، ة/ه، ى/ي) عبر تطبيع النص — دون محرك بحث خارجي."},
+      tech:["PHP","Laravel","Eloquent","Arabic"],
+      repo:"IsmailElbery/laravel-arabic-search", pkg:"ismailelbery/laravel-arabic-search",
+      demo:"#opensource-demos",
+      problem:{en:"Searching Arabic names fails when the typed spelling differs from the stored one.",ar:"البحث عن اسم عربي يفشل عندما تختلف صورة الكتابة عن المخزنة."},
+      solution:{en:"Both the query and stored names are normalized, so every spelling variant matches the same record over plain MySQL / PostgreSQL / SQLite.",
+                ar:"يُطبَّع الاستعلام والأسماء المخزنة معًا، فتطابق كل صورة السجل نفسه على MySQL / PostgreSQL / SQLite مباشرة."},
+      install:"composer require ismailelbery/laravel-arabic-search",
+      support:{en:"PHP ^8.1 · Laravel 10 / 11 / 12",ar:"PHP ^8.1 · Laravel 10 / 11 / 12"} },
+    { id:"arabic-name-translit", title:"Arabic Name Transliterator",
+      category:{en:"Arabic Language Processing",ar:"معالجة لغة عربية"},
+      desc:{en:"Name-aware transliteration of Arabic personal names into Latin script — it transliterates, never translates (أمير → Amir, not “prince”).",
+            ar:"تحويل واعٍ بالأسماء من العربية إلى الحروف اللاتينية — يحوّل صوتيًا ولا يترجم أبدًا (أمير ← Amir، لا «prince»)."},
+      tech:["PHP","Arabic","Transliteration","ICAO"],
+      repo:"IsmailElbery/arabic-name-translit", pkg:"ismailelbery/arabic-name-translit",
+      demo:"#opensource-demos",
+      problem:{en:"Generic engines translate names instead of transliterating them, and documents need one consistent Latin form.",
+               ar:"المحركات العامة تترجم الأسماء بدل تحويلها صوتيًا، والمستندات تحتاج صورة لاتينية موحدة."},
+      solution:{en:"A curated dictionary resolves known names first, compound names split on particles, and a phonetic rule engine covers the rest — with regional styles and the ICAO passport standard.",
+                ar:"قاموس منقّح يحل الأسماء المعروفة أولًا، والأسماء المركبة تُفكك على الأدوات، ومحرك قواعد صوتي يغطي الباقي — مع أساليب إقليمية ومعيار ICAO لجوازات السفر."},
+      features:{en:["Common + ICAO (Doc 9303) standards","Regional styles: default, Gulf, Egyptian","Laravel auto-discovery (service provider + facade)"],
+                ar:["معيارا Common وICAO (Doc 9303)","أساليب إقليمية: افتراضي وخليجي ومصري","اكتشاف تلقائي في Laravel (service provider + facade)"]},
+      install:"composer require ismailelbery/arabic-name-translit",
+      usage:"Transliterator::name('أمير');   // \"Amir\"\nTransliterator::name('فاطمة');  // \"Fatima\"\nTransliterator::name('محمد', style: 'egyptian'); // \"Mohamed\"",
+      support:{en:"PHP 8.1+",ar:"PHP 8.1+"} },
+    { id:"api-performance-analyzer", title:"Laravel API Performance Analyzer",
+      category:{en:"Performance & Profiling",ar:"أداء وتحليل"},
+      desc:{en:"Production-safe API performance profiler for Laravel — slow endpoints, query and N+1 analysis, health scores, alerts, and PDF digests.",
+            ar:"محلّل أداء APIs آمن للإنتاج في Laravel — endpoints بطيئة وتحليل استعلامات وN+1 ودرجات صحة وتنبيهات وملخصات PDF."},
+      tech:["PHP","Laravel","Performance","Profiling"],
+      repo:"IsmailElbery/Laravel-API-Performance-Analyzer", pkg:"ismailelbery/api-performance-analyzer",
+      problem:{en:"Slow endpoints hide until users complain.",ar:"الـ endpoints البطيئة لا تظهر إلا عندما يشتكي المستخدمون."},
+      solution:{en:"Profiling surfaces heavy queries and response bottlenecks before they reach production.",ar:"التحليل يكشف الاستعلامات الثقيلة واختناقات الاستجابة قبل وصولها إلى الإنتاج."},
+      install:"composer require ismailelbery/api-performance-analyzer" },
+    { id:"laravel-ldap-sync", title:"Laravel LDAP Sync",
+      category:{en:"Enterprise Integration",ar:"تكامل مؤسسي"},
+      desc:{en:"Syncs Active Directory users from multiple OUs into Eloquent, with live LDAP search, manager hierarchy resolution, stale-user strategies, and dry-run support.",
+            ar:"يزامن مستخدمي Active Directory من وحدات تنظيمية متعددة إلى Eloquent، مع بحث LDAP مباشر وحل تسلسل المديرين واستراتيجيات للمستخدمين القدامى ودعم dry-run."},
+      tech:["PHP","Laravel","LDAP","Active Directory"],
+      repo:"IsmailElbery/laravel-ldap-sync", pkg:"ismailelbery/laravel-ldap-sync",
+      problem:{en:"Enterprise identities live in Active Directory; application user tables drift out of sync with them.",
+               ar:"الهويات المؤسسية تعيش في Active Directory، وجداول مستخدمي التطبيق تنحرف عنها."},
+      solution:{en:"An opinionated sync built on LdapRecord keeps Eloquent users aligned with directory OUs, including manager hierarchy.",
+                ar:"مزامنة محددة الرأي مبنية على LdapRecord تبقي مستخدمي Eloquent متوافقين مع وحدات الدليل، بما فيه تسلسل المديرين."},
+      install:"composer require ismailelbery/laravel-ldap-sync",
+      support:{en:"PHP ^8.2",ar:"PHP ^8.2"} },
+    { id:"pdf-watermark-service", title:"PDF Watermark Service",
+      category:{en:"Document Processing",ar:"معالجة مستندات"},
+      desc:{en:"A service for applying watermarks to PDF documents.",ar:"خدمة لتطبيق علامات مائية على مستندات PDF."},
+      tech:["PDF","Documents"],
+      repo:"IsmailElbery/pdf-watermark-service", pkg:null },
+    { id:"pdf-question-generator", title:"PDF Question Generator",
+      category:{en:"Document Automation",ar:"أتمتة مستندات"},
+      desc:{en:"AI-powered tool that automatically generates educational questions from PDF documents.",ar:"أداة مدعومة بالذكاء الاصطناعي تولّد أسئلة تعليمية تلقائيًا من مستندات PDF."},
+      tech:["PDF","AI","Education"],
+      repo:"IsmailElbery/pdf-question-generator", pkg:null }
+  ];
+  var LIVE_PRODUCTS = 1;
+
+  /* Last-known verified statistics (Packagist, 2026-12-27). The page reads
+     data/project-stats.json when present (generated by the repo's scheduled
+     workflow) and falls back to these values; no external API is called. */
+  var FALLBACK_STATS = { lastUpdated:"2026-12-27", projects:{
+    "transaction-guard":{downloads:12,monthlyDownloads:12,latestVersion:"v0.2.0",license:"MIT",ciStatus:"passing",stars:null,forks:null},
+    "arabic-search":{downloads:0,monthlyDownloads:0,latestVersion:"v1.0.0",license:"MIT",ciStatus:null,stars:null,forks:null},
+    "arabic-name-translit":{downloads:23,monthlyDownloads:9,latestVersion:"v1.3.0",license:"MIT",ciStatus:null,stars:null,forks:null},
+    "api-performance-analyzer":{downloads:0,monthlyDownloads:0,latestVersion:null,license:"MIT",ciStatus:null,stars:null,forks:null},
+    "laravel-ldap-sync":{downloads:0,monthlyDownloads:0,latestVersion:"v1.0.0",license:"MIT",ciStatus:null,stars:null,forks:null},
+    "pdf-watermark-service":{downloads:null,monthlyDownloads:null,latestVersion:null,license:null,ciStatus:null,stars:null,forks:null},
+    "pdf-question-generator":{downloads:null,monthlyDownloads:null,latestVersion:null,license:null,ciStatus:null,stars:null,forks:null}
+  }};
+  var stats = FALLBACK_STATS;
+  function L(obj){ return obj ? (obj[lang] || obj.en || "") : ""; }
+  function fmt(n){ return n == null ? null : Number(n).toLocaleString(lang === "ar" ? "ar-EG" : "en-US"); }
+  function statOf(id){ return (stats.projects && stats.projects[id]) || {}; }
+
+  function renderStats(){
+    var totalDl = 0, monthlyDl = 0, hasDl = false, stars = 0, hasStars = false;
+    PROJECTS.forEach(function(p){
+      var st = statOf(p.id);
+      if (st.downloads != null){ totalDl += st.downloads; hasDl = true; }
+      if (st.monthlyDownloads != null) monthlyDl += st.monthlyDownloads;
+      if (st.stars != null){ stars += st.stars; hasStars = true; }
+    });
+    var cells = [
+      { v: fmt(PROJECTS.length), en:"Published projects", ar:"مشاريع منشورة" }
+    ];
+    if (hasDl && totalDl > 0) cells.push({ v: fmt(totalDl),
+      en:"Package downloads (total)", ar:"تحميلات الحزم (إجمالي)",
+      noteEn: monthlyDl > 0 ? fmt(monthlyDl) + " in the last 30 days · Packagist" : "Packagist",
+      noteAr: monthlyDl > 0 ? fmt(monthlyDl) + " في آخر 30 يومًا · Packagist" : "Packagist" });
+    if (hasStars && stars > 0) cells.push({ v: fmt(stars), en:"GitHub stars", ar:"نجوم GitHub" });
+    cells.push({ v: fmt(LIVE_PRODUCTS), en:"Live products", ar:"منتجات حية",
+      noteEn:"Sakinah — Qur'an & Sunnah", noteAr:"سكينة — قرآن وسنة" });
+    var bar = document.getElementById("stats-bar");
+    if (bar){
+      bar.innerHTML = cells.map(function(c){
+        var note = lang === "ar" ? c.noteAr : c.noteEn;
+        return '<div class="stat-cell"><b><span dir="ltr">' + c.v + "</span></b><span>" +
+          esc(lang === "ar" ? c.ar : c.en) + "</span>" +
+          (note ? "<small>" + esc(note) + "</small>" : "") + "</div>";
+      }).join("");
+    }
+    var hc = document.getElementById("hero-proj-count");
+    if (hc) hc.textContent = PROJECTS.length;
+    var cc = document.getElementById("hero-code-count");
+    if (cc) cc.textContent = PROJECTS.length;
+    renderBadges();
+  }
+  function renderBadges(){
+    var box = document.getElementById("feat-badges");
+    if (!box) return;
+    var st = statOf("transaction-guard");
+    var items = [];
+    if (st.latestVersion) items.push("<span>" + esc(st.latestVersion) + "</span>");
+    if (st.downloads != null && st.downloads > 0)
+      items.push("<span>" + fmt(st.downloads) + (lang === "ar" ? " تحميل إجمالي" : " total downloads") + "</span>");
+    if (st.ciStatus === "passing")
+      items.push('<a class="ok" href="https://github.com/IsmailElbery/laravel-transaction-guard/actions" target="_blank" rel="noopener">CI ✓</a>');
+    if (st.license) items.push("<span>" + esc(st.license) + "</span>");
+    items.push("<span>PHP 8.2–8.5</span><span>Laravel 11 · 12 · 13</span>");
+    box.innerHTML = items.join("");
+  }
+
+  function renderProjects(){
+    var grid = document.getElementById("proj-grid");
+    if (!grid) return;
+    grid.innerHTML = PROJECTS.map(function(p){
+      var st = statOf(p.id), bits = [];
+      if (st.latestVersion) bits.push(esc(st.latestVersion));
+      if (st.downloads != null && st.downloads > 0)
+        bits.push(fmt(st.downloads) + (lang === "ar" ? " تحميل" : " downloads"));
+      if (st.stars != null && st.stars > 0) bits.push("★ " + fmt(st.stars));
+      if (st.license) bits.push(esc(st.license));
+      return '<article class="proj" id="project-' + p.id + '">' +
+        '<p class="cat">' + esc(L(p.category)) + "</p>" +
+        "<h3>" + esc(p.title) + "</h3>" +
+        "<p>" + esc(L(p.desc)) + "</p>" +
+        '<div class="tags">' + p.tech.map(function(t){ return "<span>" + esc(t) + "</span>"; }).join("") + "</div>" +
+        '<p class="pstats">' + bits.map(function(b){ return "<span>" + b + "</span>"; }).join("") + "</p>" +
+        '<div class="proj-actions">' +
+          '<button type="button" data-project-open="' + p.id + '" aria-haspopup="dialog">' +
+            (lang === "ar" ? "عرض التفاصيل" : "View details") + "</button>" +
+          '<a href="https://github.com/' + p.repo + '" target="_blank" rel="noopener">GitHub ↗</a>' +
+          (p.pkg ? '<a href="https://packagist.org/packages/' + p.pkg + '" target="_blank" rel="noopener">Packagist ↗</a>' : "") +
+          (p.demo ? '<a href="' + p.demo + '">' + (lang === "ar" ? "عرض تفاعلي" : "Live demo") + "</a>" : "") +
+        "</div></article>";
+    }).join("");
+    Array.prototype.forEach.call(grid.querySelectorAll("[data-project-open]"), function(btn){
+      btn.addEventListener("click", function(){
+        openProject(btn.getAttribute("data-project-open"), btn, true);
+      });
+    });
+  }
+
+  /* ---- project details modal (reuses the Phase 3 modal shell) ---- */
+  var projState = null;
+  function projectById(id){
+    for (var i = 0; i < PROJECTS.length; i++) if (PROJECTS[i].id === id) return PROJECTS[i];
+    return null;
+  }
+  function openProject(id, trigger, push){
+    var p = projectById(id), modalEl = document.getElementById("case-modal");
+    if (!p || !modalEl) return false;
+    if (projState && projState.id === id) return true;
+    var st = statOf(id);
+    var h = '<div class="proj-modal"><p class="cat">' + esc(L(p.category)) + "</p><h3>" + esc(p.title) + "</h3>";
+    h += "<p>" + esc(L(p.desc)) + "</p>";
+    if (p.problem) h += "<h4>" + (lang === "ar" ? "المشكلة الهندسية" : "Engineering problem") + "</h4><p>" + esc(L(p.problem)) + "</p>";
+    if (p.solution) h += "<h4>" + (lang === "ar" ? "الحل المنفذ" : "Implemented solution") + "</h4><p>" + esc(L(p.solution)) + "</p>";
+    if (p.features) h += "<h4>" + (lang === "ar" ? "أبرز الميزات" : "Key features") + "</h4><ul>" +
+      (p.features[lang] || p.features.en).map(function(f){ return "<li>" + esc(f) + "</li>"; }).join("") + "</ul>";
+    if (p.install) h += "<h4>" + (lang === "ar" ? "التثبيت" : "Installation") + "</h4><pre>" + esc(p.install) + "</pre>";
+    if (p.usage) h += "<h4>" + (lang === "ar" ? "مثال استخدام" : "Usage example") + "</h4><pre>" + esc(p.usage) + "</pre>";
+    var meta = [];
+    if (st.latestVersion) meta.push((lang === "ar" ? "أحدث إصدار: " : "Latest version: ") + st.latestVersion);
+    if (st.downloads != null && st.downloads > 0) meta.push(fmt(st.downloads) + (lang === "ar" ? " تحميل إجمالي" : " total downloads"));
+    if (st.license) meta.push((lang === "ar" ? "الترخيص: " : "License: ") + st.license);
+    if (p.support) meta.push(L(p.support));
+    if (meta.length) h += "<h4>" + (lang === "ar" ? "الإصدارات والتوافق" : "Versions & compatibility") + "</h4><ul>" +
+      meta.map(function(m){ return "<li>" + esc(m) + "</li>"; }).join("") + "</ul>";
+    if (p.limitations) h += "<h4>" + (lang === "ar" ? "حدود التصميم" : "Design limitations") + "</h4><ul>" +
+      (p.limitations[lang] || p.limitations.en).map(function(f){ return "<li>" + esc(f) + "</li>"; }).join("") + "</ul>";
+    h += '<div class="feat-links"><a class="btn primary small" href="https://github.com/' + p.repo +
+      '" target="_blank" rel="noopener">GitHub ↗</a>' +
+      (p.pkg ? '<a class="btn small" href="https://packagist.org/packages/' + p.pkg + '" target="_blank" rel="noopener">Packagist ↗</a>' : "") +
+      (p.demo ? '<a class="btn small" href="' + p.demo + '">' + (lang === "ar" ? "عرض تفاعلي" : "Live demo") + "</a>" : "") +
+      "</div></div>";
+    document.getElementById("case-modal-body").innerHTML = h;
+    var title = document.querySelector("#case-modal-body h3");
+    if (title) title.id = "case-modal-title";
+    modalEl.hidden = false;
+    document.body.classList.add("modal-open");
+    projState = { id:id, trigger:trigger || null, pushed:!!push, scrollY:window.scrollY };
+    if (push && history.pushState) history.pushState(null, "", "#project-" + id);
+    modalEl.querySelector(".modal-panel").scrollTop = 0;
+    document.getElementById("case-modal-close").focus();
+    return true;
+  }
+  function closeProject(useHistory){
+    if (!projState) return;
+    var st = projState; projState = null;
+    var modalEl = document.getElementById("case-modal");
+    modalEl.hidden = true;
+    document.getElementById("case-modal-body").innerHTML = "";
+    document.body.classList.remove("modal-open");
+    window.scrollTo(0, st.scrollY);
+    if (st.trigger && document.contains(st.trigger)) st.trigger.focus();
+    if (useHistory){
+      if (st.pushed) history.back();
+      else if (history.replaceState) history.replaceState(null, "", "#opensource-packages");
+    }
+  }
+  var caseCloseBtn = document.getElementById("case-modal-close");
+  if (caseCloseBtn) caseCloseBtn.addEventListener("click", function(){
+    if (projState) closeProject(true);
+  });
+  var caseModalEl = document.getElementById("case-modal");
+  if (caseModalEl) caseModalEl.addEventListener("click", function(e){
+    if (e.target === caseModalEl && projState) closeProject(true);
+  });
+  document.addEventListener("keydown", function(e){
+    if (!projState) return;
+    if (e.key === "Escape"){ closeProject(true); return; }
+    if (e.key === "Tab"){
+      var panel = caseModalEl.querySelector(".modal-panel");
+      var f = Array.prototype.filter.call(
+        panel.querySelectorAll('a[href], button:not([hidden]), [tabindex]:not([tabindex="-1"])'),
+        function(el){ return el.offsetParent !== null || el === document.activeElement; });
+      if (!f.length) return;
+      if (e.shiftKey && document.activeElement === f[0]){ e.preventDefault(); f[f.length-1].focus(); }
+      else if (!e.shiftKey && document.activeElement === f[f.length-1]){ e.preventDefault(); f[0].focus(); }
+    }
+  });
+
+  /* ---- open-source tabs (same component as Technical Expertise) ---- */
+  var osBtns = Array.prototype.slice.call(document.querySelectorAll("[data-ostab]"));
+  var osActive = "packages";
+  function activateOs(name, focus){
+    if (["packages","demos","products"].indexOf(name) === -1) name = "packages";
+    osActive = name;
+    osBtns.forEach(function(b){
+      var sel = b.getAttribute("data-ostab") === name;
+      b.setAttribute("aria-selected", sel ? "true" : "false");
+      b.tabIndex = sel ? 0 : -1;
+      var panel = document.getElementById("panel-os-" + b.getAttribute("data-ostab"));
+      if (panel) panel.hidden = !sel;
+      if (sel && focus) b.focus();
+    });
+  }
+  osBtns.forEach(function(btn, idx){
+    btn.addEventListener("click", function(){
+      var name = btn.getAttribute("data-ostab");
+      activateOs(name, false);
+      if (history.pushState) history.pushState(null, "", "#opensource-" + name);
+    });
+    btn.addEventListener("keydown", function(e){
+      var rtl = document.documentElement.dir === "rtl", next = null;
+      if (e.key === "Home") next = 0;
+      else if (e.key === "End") next = osBtns.length - 1;
+      else if (e.key === "ArrowRight") next = idx + (rtl ? -1 : 1);
+      else if (e.key === "ArrowLeft") next = idx + (rtl ? 1 : -1);
+      if (next === null) return;
+      e.preventDefault();
+      next = (next + osBtns.length) % osBtns.length;
+      activateOs(osBtns[next].getAttribute("data-ostab"), true);
+      if (history.replaceState) history.replaceState(null, "", "#opensource-" + osActive);
+    });
+  });
+
+  /* ---- featured code tabs + copy ---- */
+  var codeBtns = Array.prototype.slice.call(document.querySelectorAll("[data-codetab]"));
+  var codeActive = "unsafe";
+  function activateCode(name, focus){
+    codeActive = name;
+    codeBtns.forEach(function(b){
+      var sel = b.getAttribute("data-codetab") === name;
+      b.setAttribute("aria-selected", sel ? "true" : "false");
+      b.tabIndex = sel ? 0 : -1;
+      var panel = document.getElementById("cp-" + b.getAttribute("data-codetab"));
+      if (panel) panel.hidden = !sel;
+      if (sel && focus) b.focus();
+    });
+    Array.prototype.forEach.call(document.querySelectorAll("[data-codenote]"), function(n){
+      n.hidden = n.getAttribute("data-codenote") !== name;
+    });
+  }
+  codeBtns.forEach(function(btn, idx){
+    btn.addEventListener("click", function(){ activateCode(btn.getAttribute("data-codetab"), false); });
+    btn.addEventListener("keydown", function(e){
+      var next = null;
+      if (e.key === "Home") next = 0;
+      else if (e.key === "End") next = codeBtns.length - 1;
+      else if (e.key === "ArrowRight") next = idx + 1;
+      else if (e.key === "ArrowLeft") next = idx - 1;
+      if (next === null) return;
+      e.preventDefault();
+      next = (next + codeBtns.length) % codeBtns.length;
+      activateCode(codeBtns[next].getAttribute("data-codetab"), true);
+    });
+  });
+  function copyText(text, btn){
+    function done(){
+      var old = btn.getAttribute("data-" + lang) || btn.textContent;
+      btn.textContent = lang === "ar" ? "تم النسخ ✓" : "Copied ✓";
+      setTimeout(function(){ btn.textContent = old; }, 2000);
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText)
+      navigator.clipboard.writeText(text).then(done, function(){});
+    else {
+      var ta = document.createElement("textarea");
+      ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0";
+      document.body.appendChild(ta); ta.select();
+      try { document.execCommand("copy"); done(); } catch (e) {}
+      document.body.removeChild(ta);
+    }
+  }
+  var codeCopy = document.getElementById("code-copy");
+  if (codeCopy) codeCopy.addEventListener("click", function(){
+    var code = document.getElementById("code-" + codeActive);
+    if (code) copyText(code.textContent.trim(), codeCopy);
+  });
+
+  /* ---- transaction guard simulator ---- */
+  var simStrategy = "inside", simTimers = [];
+  var SIM_TXT = {
+    en:{ start:"Start database transaction", order:"Create order (status: pending)",
+      insideHttp:"Http::post runs immediately — the request leaves the app",
+      register:"Register callback with DB::afterCommit — nothing sent yet",
+      guard:"Transaction Guard would flag this call inside the transaction",
+      rollback:"Transaction fails → database rolls back",
+      commit:"Transaction commits successfully",
+      escaped:"The HTTP request may already have been processed — rollback cannot pull it back",
+      skipped:"Callback discarded — HTTP request skipped, no external side effect",
+      sent:"Callback runs — HTTP request executed after commit",
+      sentInside:"HTTP request already executed before commit",
+      resBad:"Result: database rolled back, but the external side effect may remain.",
+      resGood:"Result: database rolled back and the HTTP request was skipped — no external side effect for this callback.",
+      resOk:"Result: order committed and the HTTP request executed." },
+    ar:{ start:"بدء معاملة قاعدة البيانات", order:"إنشاء الطلب (الحالة: pending)",
+      insideHttp:"يعمل Http::post فورًا — الطلب يغادر التطبيق",
+      register:"تسجيل callback مع DB::afterCommit — لم يُرسل شيء بعد",
+      guard:"حزمة Transaction Guard كانت سترصد هذا الطلب داخل المعاملة",
+      rollback:"تفشل المعاملة ← تتراجع قاعدة البيانات",
+      commit:"تنجح المعاملة وتُعتمد",
+      escaped:"طلب HTTP قد يكون عُولج بالفعل — الـ Rollback لا يستطيع إرجاعه",
+      skipped:"يُستبعد الـ callback — طلب HTTP يُتخطّى، بلا أثر جانبي خارجي",
+      sent:"يعمل الـ callback — طلب HTTP يُنفذ بعد الـ Commit",
+      sentInside:"طلب HTTP نُفذ بالفعل قبل الـ Commit",
+      resBad:"النتيجة: تراجعت قاعدة البيانات، لكن الأثر الجانبي الخارجي قد يبقى.",
+      resGood:"النتيجة: تراجعت قاعدة البيانات وتُخطّي طلب HTTP — لا أثر جانبي خارجي لهذا الـ callback.",
+      resOk:"النتيجة: اعتُمد الطلب ونُفذ طلب HTTP." }
+  };
+  function simSteps(outcome){
+    var t = SIM_TXT[lang], steps = [
+      { txt:t.start }, { txt:t.order }
+    ];
+    if (simStrategy === "inside"){
+      steps.push({ txt:t.insideHttp, cls:"bad" }, { txt:t.guard });
+      if (outcome === "rollback") steps.push({ txt:t.rollback }, { txt:t.escaped, cls:"bad" });
+      else steps.push({ txt:t.commit }, { txt:t.sentInside });
+    } else {
+      steps.push({ txt:t.register, cls:"good" });
+      if (outcome === "rollback") steps.push({ txt:t.rollback }, { txt:t.skipped, cls:"good" });
+      else steps.push({ txt:t.commit }, { txt:t.sent, cls:"good" });
+    }
+    return steps;
+  }
+  function renderSimIdle(){
+    var t = SIM_TXT[lang];
+    var steps = [t.start, t.order, simStrategy === "inside" ? t.insideHttp : t.register];
+    document.getElementById("sim-steps").innerHTML = steps.map(function(txt, i){
+      return '<li><span class="n">' + (i+1) + "</span><span>" + esc(txt) + "</span></li>";
+    }).join("");
+    document.getElementById("sim-result").textContent = "";
+  }
+  function runSim(outcome){
+    simTimers.forEach(clearTimeout); simTimers = [];
+    var steps = simSteps(outcome);
+    var list = document.getElementById("sim-steps");
+    list.innerHTML = steps.map(function(st, i){
+      return '<li data-cls="' + (st.cls || "") + '"><span class="n">' + (i+1) +
+        "</span><span>" + esc(st.txt) + "</span></li>";
+    }).join("");
+    document.getElementById("sim-result").textContent = "";
+    var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    var items = list.children;
+    steps.forEach(function(st, i){
+      var apply = function(){
+        items[i].classList.add("on");
+        if (st.cls) items[i].classList.add(st.cls);
+        if (i === steps.length - 1){
+          var t = SIM_TXT[lang];
+          document.getElementById("sim-result").textContent =
+            outcome === "success" ? t.resOk : (simStrategy === "inside" ? t.resBad : t.resGood);
+        }
+      };
+      if (reduce) apply();
+      else simTimers.push(setTimeout(apply, 450 * (i + 1)));
+    });
+  }
+  function setSimStrategy(name){
+    simStrategy = name;
+    document.getElementById("sim-inside").setAttribute("aria-pressed", name === "inside" ? "true" : "false");
+    document.getElementById("sim-after").setAttribute("aria-pressed", name === "after" ? "true" : "false");
+    simTimers.forEach(clearTimeout); simTimers = [];
+    renderSimIdle();
+  }
+  var simIn = document.getElementById("sim-inside");
+  if (simIn){
+    simIn.addEventListener("click", function(){ setSimStrategy("inside"); });
+    document.getElementById("sim-after").addEventListener("click", function(){ setSimStrategy("after"); });
+    document.getElementById("sim-rollback").addEventListener("click", function(){ runSim("rollback"); });
+    document.getElementById("sim-success").addEventListener("click", function(){ runSim("success"); });
+    document.getElementById("sim-reset").addEventListener("click", function(){ setSimStrategy(simStrategy); });
+    renderSimIdle();
+  }
+
+  /* ---- transliteration verified examples (from the package README) ---- */
+  var TRANSLIT = [
+    { input:"أمير", out:"Amir", note:"Transliterator::name('أمير') // \"Amir\" — not \"prince\"" },
+    { input:"أميرة", out:"Amira", note:"Transliterator::name('أميرة') // \"Amira\" — not \"princess\"" },
+    { input:"فاطمة", out:"Fatima", note:"Transliterator::name('فاطمة') // \"Fatima\"" },
+    { input:"محمد", out:"Mohammed", note:"Transliterator::name('محمد') // \"Mohammed\" (default style)" },
+    { input:"محمد · Gulf", out:"Mohammad", note:"Transliterator::name('محمد', style: 'gulf') // \"Mohammad\"" },
+    { input:"محمد · Egyptian", out:"Mohamed", note:"Transliterator::name('محمد', style: 'egyptian') // \"Mohamed\"" },
+    { input:"عبد الرحمن · ICAO", out:"ABDULRAHMAN", note:"Transliterator::name('عبد الرحمن', standard: 'icao') // \"ABDULRAHMAN\"" }
+  ];
+  var translitIdx = 0;
+  function renderTranslit(){
+    var chips = document.getElementById("translit-chips");
+    if (!chips) return;
+    chips.innerHTML = "";
+    TRANSLIT.forEach(function(ex, i){
+      var b = document.createElement("button");
+      b.type = "button"; b.className = "chip"; b.dir = "rtl"; b.textContent = ex.input;
+      b.setAttribute("aria-pressed", i === translitIdx ? "true" : "false");
+      b.addEventListener("click", function(){ translitIdx = i; renderTranslit(); });
+      chips.appendChild(b);
+    });
+    document.getElementById("translit-out").textContent = TRANSLIT[translitIdx].out;
+    document.getElementById("translit-note").textContent = TRANSLIT[translitIdx].note;
+  }
+  var trCopy = document.getElementById("translit-copy");
+  if (trCopy){
+    trCopy.addEventListener("click", function(){ copyText(TRANSLIT[translitIdx].out, trCopy); });
+    document.getElementById("translit-reset").addEventListener("click", function(){
+      translitIdx = 0; renderTranslit();
+    });
+    renderTranslit();
+  }
+
+  /* ---- Sakinah screenshot gallery (real screenshots only; add entries
+         here + the image file under assets/ to extend) ---- */
+  var SAKINAH_SHOTS = [
+    { src:"assets/sakinah-home.jpg", en:"Home", ar:"الرئيسية",
+      altEn:"Sakinah app home screen: next-prayer countdown, continue reading and memorization, and quick shortcuts",
+      altAr:"الشاشة الرئيسية لتطبيق سكينة: عدّاد الصلاة القادمة، وتتابع القراءة والحفظ، واختصارات سريعة" },
+    { src:"assets/sakinah-qibla.jpg", en:"Qibla compass", ar:"اتجاه القبلة",
+      altEn:"Sakinah qibla compass showing direction and distance to Makkah",
+      altAr:"بوصلة القبلة في سكينة تعرض الاتجاه والمسافة إلى مكة" },
+    { src:"assets/sakinah-tasbih.jpg", en:"Tasbih counter", ar:"المسبحة",
+      altEn:"Sakinah tasbih counter with daily totals and goals",
+      altAr:"مسبحة سكينة مع إجمالي اليوم والأهداف" },
+    { src:"assets/sakinah-names.jpg", en:"99 Names of Allah", ar:"أسماء الله الحسنى",
+      altEn:"Sakinah 99 Names of Allah with meanings",
+      altAr:"أسماء الله الحسنى في سكينة مع معانيها" },
+    { src:"assets/sakinah-seerah.jpg", en:"Prophetic biography", ar:"السيرة النبوية",
+      altEn:"Sakinah Prophetic biography timeline with 107 events",
+      altAr:"الخط الزمني للسيرة النبوية في سكينة مع 107 أحداث" },
+    { src:"assets/sakinah-zakat.jpg", en:"Zakat calculator", ar:"حاسبة الزكاة",
+      altEn:"Sakinah zakat calculator with nisab basis and currency options",
+      altAr:"حاسبة الزكاة في سكينة مع أساس النصاب وخيارات العملة" },
+    { src:"assets/sakinah-services.jpg", en:"All services", ar:"كل الخدمات",
+      altEn:"Sakinah all-services sheet: companion biographies, creed, wudu and prayer, Hajj and Umrah, zakat",
+      altAr:"قائمة كل خدمات سكينة: سير الصحابة، العقيدة، الوضوء والصلاة، الحج والعمرة، الزكاة" }
+  ];
+  var shotIdx = 0;
+  function renderShot(){
+    var img = document.getElementById("sakinah-shot");
+    if (!img) return;
+    var shot = SAKINAH_SHOTS[shotIdx];
+    img.src = shot.src;
+    img.alt = lang === "ar" ? shot.altAr : shot.altEn;
+    var cap = document.getElementById("sk-cap");
+    if (cap) cap.textContent = (lang === "ar" ? shot.ar : shot.en) +
+      " · " + (shotIdx + 1) + "/" + SAKINAH_SHOTS.length;
+    var prev = document.getElementById("sk-prev"), next = document.getElementById("sk-next");
+    if (prev) prev.disabled = SAKINAH_SHOTS.length < 2;
+    if (next) next.disabled = SAKINAH_SHOTS.length < 2;
+  }
+  function stepShot(d){
+    shotIdx = (shotIdx + d + SAKINAH_SHOTS.length) % SAKINAH_SHOTS.length;
+    renderShot();
+  }
+  var skPrev = document.getElementById("sk-prev");
+  if (skPrev){
+    skPrev.addEventListener("click", function(){ stepShot(-1); });
+    document.getElementById("sk-next").addEventListener("click", function(){ stepShot(1); });
+    document.getElementById("sk-full").addEventListener("click", function(){
+      var img = document.getElementById("sakinah-shot");
+      var wrap = document.createElement("div");
+      var big = document.createElement("img");
+      big.src = SAKINAH_SHOTS[shotIdx].src;
+      big.alt = img.alt;
+      big.style.cssText = "display:block;max-width:min(440px,100%);height:auto;margin:0 auto;border-radius:18px";
+      wrap.appendChild(big);
+      openZoom(wrap, document.getElementById("sk-full"));
+    });
+    var phone = document.querySelector(".sk-phone");
+    if (phone){
+      phone.setAttribute("tabindex", "0");
+      phone.setAttribute("aria-label", "Sakinah screenshots / لقطات سكينة");
+      phone.addEventListener("keydown", function(e){
+        var rtl = document.documentElement.dir === "rtl";
+        if (e.key === "ArrowRight"){ e.preventDefault(); stepShot(rtl ? -1 : 1); }
+        else if (e.key === "ArrowLeft"){ e.preventDefault(); stepShot(rtl ? 1 : -1); }
+      });
+      var touchX = null;
+      phone.addEventListener("touchstart", function(e){ touchX = e.touches[0].clientX; }, { passive:true });
+      phone.addEventListener("touchend", function(e){
+        if (touchX == null) return;
+        var dx = e.changedTouches[0].clientX - touchX;
+        touchX = null;
+        if (Math.abs(dx) > 40) stepShot(dx < 0 ? 1 : -1);
+      }, { passive:true });
+      phone.addEventListener("click", function(){
+        document.getElementById("sk-full").click();
+      });
+    }
+    renderShot();
+  }
+
+  /* ---- phase 4 hash routing ---- */
+  function routeOs(initial){
+    var hash = location.hash ? location.hash.slice(1) : "";
+    if (!hash) return;
+    if (hash.indexOf("project-") === 0 && projectById(hash.slice(8))){
+      activateOs("packages", false);
+      openProject(hash.slice(8), null, false);
+      return;
+    }
+    if (projState) closeProject(false);
+    var tab = null, scroll = true;
+    if (hash === "opensource-packages") tab = "packages";
+    else if (hash === "opensource-demos") tab = "demos";
+    else if (hash === "opensource-products" || hash === "product-sakinah" || hash === "sakinah") tab = "products";
+    else if (hash === "transaction-guard") tab = "packages";
+    else if (hash === "opensource"){ tab = osActive; }
+    else {
+      var target = document.getElementById(hash);
+      var panel = target && target.closest ? target.closest(".os-panel") : null;
+      if (panel){ tab = panel.id.replace("panel-os-", ""); scroll = !initial; }
+      else return;
+    }
+    activateOs(tab, false);
+    if (scroll){
+      var dest = document.getElementById(hash) || document.getElementById("opensource");
+      if (dest) dest.scrollIntoView();
+    }
+  }
+  window.addEventListener("hashchange", function(){ routeOs(false); });
+  window.addEventListener("popstate", function(){ routeOs(false); });
+
+  /* cross-links into demos/products from elsewhere on the page */
+  Array.prototype.forEach.call(document.querySelectorAll('a[href="#sakinah"], a[href="#transaction-guard"]'), function(a){
+    a.addEventListener("click", function(){
+      activateOs(a.getAttribute("href") === "#sakinah" ? "products" : "packages", false);
+    });
+  });
+
+  function renderPhase4(){
+    renderStats();
+    renderProjects();
+    renderShot();
+    renderTranslit();
+    if (simIn) renderSimIdle();
+  }
+  window.__p4Render = renderPhase4;
+  renderPhase4();
+  activateOs("packages", false);
+  routeOs(true);
+
+  /* Statistics from the locally generated JSON (repo workflow). Same-origin
+     file only — no external API calls; fallback values stay on any failure. */
+  if (window.fetch){
+    fetch("data/project-stats.json", { cache:"no-cache" })
+      .then(function(r){ if (!r.ok) throw new Error("no stats file"); return r.json(); })
+      .then(function(data){
+        if (data && data.projects && typeof data.projects === "object"){
+          stats = data;
+          renderStats();
+          renderProjects();
+        }
+      })
+      .catch(function(){ /* keep last-known fallback */ });
   }
 
 })();
