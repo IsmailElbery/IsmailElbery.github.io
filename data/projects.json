@@ -1,0 +1,176 @@
+{
+  "_adding_a_project": "Append one object to 'projects' (id, title, bilingual description, repository, package or null). The page count, cards and the stats workflow pick it up automatically; mirror the entry in the PROJECTS config in index.html.",
+  "projects": [
+    {
+      "id": "transaction-guard",
+      "featured": true,
+      "type": "package",
+      "category": "developer-tooling",
+      "title": {
+        "en": "Laravel Transaction Guard",
+        "ar": "Laravel Transaction Guard"
+      },
+      "description": {
+        "en": "Detect Laravel HTTP client calls made inside database transactions.",
+        "ar": "اكتشاف طلبات Laravel HTTP client داخل معاملات قاعدة البيانات."
+      },
+      "technologies": [
+        "PHP",
+        "Laravel"
+      ],
+      "repository": "IsmailElbery/laravel-transaction-guard",
+      "package": "ismailelbery/laravel-transaction-guard",
+      "hasDemo": true,
+      "demoId": "transaction-simulator"
+    },
+    {
+      "id": "arabic-search",
+      "featured": false,
+      "type": "package",
+      "category": "search-localization",
+      "title": {
+        "en": "Laravel Arabic Search",
+        "ar": "Laravel Arabic Search"
+      },
+      "description": {
+        "en": "Arabic-aware search handling spelling variations through normalization.",
+        "ar": "بحث واعٍ بالعربية يتعامل مع صور الكتابة عبر التطبيع."
+      },
+      "technologies": [
+        "PHP",
+        "Laravel",
+        "Eloquent",
+        "Arabic"
+      ],
+      "repository": "IsmailElbery/laravel-arabic-search",
+      "package": "ismailelbery/laravel-arabic-search",
+      "hasDemo": true,
+      "demoId": "arabic-search"
+    },
+    {
+      "id": "arabic-name-translit",
+      "featured": false,
+      "type": "package",
+      "category": "arabic-language-processing",
+      "title": {
+        "en": "Arabic Name Transliterator",
+        "ar": "Arabic Name Transliterator"
+      },
+      "description": {
+        "en": "Transliterates Arabic personal names into Latin script; never translates.",
+        "ar": "يحوّل الأسماء العربية إلى حروف لاتينية صوتيًا؛ لا يترجم أبدًا."
+      },
+      "technologies": [
+        "PHP",
+        "Arabic",
+        "Transliteration"
+      ],
+      "repository": "IsmailElbery/arabic-name-translit",
+      "package": "ismailelbery/arabic-name-translit",
+      "hasDemo": true,
+      "demoId": "transliteration"
+    },
+    {
+      "id": "api-performance-analyzer",
+      "featured": false,
+      "type": "package",
+      "category": "performance-profiling",
+      "title": {
+        "en": "Laravel API Performance Analyzer",
+        "ar": "Laravel API Performance Analyzer"
+      },
+      "description": {
+        "en": "Production-safe API profiler: slow endpoints, query/N+1 analysis, alerts.",
+        "ar": "محلّل أداء APIs آمن للإنتاج: endpoints بطيئة وتحليل استعلامات وN+1 وتنبيهات."
+      },
+      "technologies": [
+        "PHP",
+        "Laravel",
+        "Performance"
+      ],
+      "repository": "IsmailElbery/Laravel-API-Performance-Analyzer",
+      "package": "ismailelbery/api-performance-analyzer",
+      "hasDemo": false,
+      "demoId": null
+    },
+    {
+      "id": "laravel-ldap-sync",
+      "featured": false,
+      "type": "package",
+      "category": "enterprise-integration",
+      "title": {
+        "en": "Laravel LDAP Sync",
+        "ar": "Laravel LDAP Sync"
+      },
+      "description": {
+        "en": "Sync Active Directory users from multiple OUs into Eloquent.",
+        "ar": "مزامنة مستخدمي Active Directory من وحدات متعددة إلى Eloquent."
+      },
+      "technologies": [
+        "PHP",
+        "Laravel",
+        "LDAP"
+      ],
+      "repository": "IsmailElbery/laravel-ldap-sync",
+      "package": "ismailelbery/laravel-ldap-sync",
+      "hasDemo": false,
+      "demoId": null
+    },
+    {
+      "id": "pdf-watermark-service",
+      "featured": false,
+      "type": "tool",
+      "category": "document-processing",
+      "title": {
+        "en": "PDF Watermark Service",
+        "ar": "PDF Watermark Service"
+      },
+      "description": {
+        "en": "Apply watermarks to PDF documents.",
+        "ar": "تطبيق علامات مائية على مستندات PDF."
+      },
+      "technologies": [
+        "PDF",
+        "Documents"
+      ],
+      "repository": "IsmailElbery/pdf-watermark-service",
+      "package": null,
+      "hasDemo": false,
+      "demoId": null
+    },
+    {
+      "id": "pdf-question-generator",
+      "featured": false,
+      "type": "tool",
+      "category": "document-automation",
+      "title": {
+        "en": "PDF Question Generator",
+        "ar": "PDF Question Generator"
+      },
+      "description": {
+        "en": "Generate educational questions from PDF documents with AI.",
+        "ar": "توليد أسئلة تعليمية من مستندات PDF بالذكاء الاصطناعي."
+      },
+      "technologies": [
+        "PDF",
+        "AI",
+        "Education"
+      ],
+      "repository": "IsmailElbery/pdf-question-generator",
+      "package": null,
+      "hasDemo": false,
+      "demoId": null
+    }
+  ],
+  "liveProducts": [
+    {
+      "id": "sakinah",
+      "title": {
+        "en": "Sakinah — Qur'an & Sunnah",
+        "ar": "سكينة — قرآن وسنة"
+      },
+      "website": "https://sakinah.website/",
+      "googlePlay": "https://play.google.com/store/apps/details?id=website.sakinah.app"
+    }
+  ]
+}
