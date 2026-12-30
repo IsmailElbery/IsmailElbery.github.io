@@ -1228,6 +1228,54 @@ nav a{display:inline-flex;align-items:center}
 .feat-badges a{display:inline-flex;align-items:center;min-height:40px}
 .proj a,.proj-actions button,.job-link,.ach-rel a,.rel-link,.proj-more a,.fine a{
   display:inline-flex;align-items:center;min-height:44px}
+
+/* --- achievement flow diagrams in narrow cards ---
+   A 3-step flow cannot fit one row inside a phone-width card (or a
+   3-column desktop card): the last step used to wrap to a full-width
+   row under a dangling arrow, and the travelling dot landed on the
+   wrong box. Stack the steps vertically instead, in reading order,
+   whenever the chart itself is narrow — the container query covers
+   narrow desktop/tablet cards, the media query is the phone fallback.
+   Wide layouts (zoom view, 2-column cards) keep the horizontal flow. */
+.chart{container-type:inline-size}
+/* outcome toggle lives inside the flow, after Stage approvals; on a
+   wide row it takes its own first row, aligned to the end as before */
+.flow .wf-outcome{order:-1;flex:1 1 100%;justify-content:flex-end;margin-inline-start:0}
+/* travelling markers are positioned from the real step boxes (JS),
+   so they track the steps in both orientations and in RTL */
+.req-dot{left:calc(16% - 7px);inset-inline-start:auto;transition:left .65s var(--ease-standard),top .65s var(--ease-standard),background-color var(--motion-normal) ease,box-shadow var(--motion-normal) ease}
+html[dir="rtl"] .req-dot{left:calc(84% - 7px)}
+.packet{left:0;inset-inline-start:auto}
+/* keep the −30% label clear of the finish check at the 70% mark */
+.race-saved{justify-content:flex-end}
+.race-saved span{padding-inline-end:6px}
+/* legacy code wraps instead of clipping its longest line */
+.legacy-code{white-space:pre-wrap;overflow-wrap:anywhere}
+@media(max-width:680px){
+  .flow{flex-direction:column;flex-wrap:nowrap;gap:5px}
+  .flow .step{flex:none;min-width:0;width:100%;display:flex;flex-wrap:wrap;align-items:baseline;justify-content:center;gap:2px 8px;padding:9px 12px}
+  .flow .step small{margin-top:0}
+  .flow .sep{align-self:center;line-height:1;font-size:.85rem;transform:rotate(90deg)}
+  html[dir="rtl"] .flow .sep{transform:rotate(90deg)}
+  .flow .wf-outcome{order:0;flex:none;width:100%;justify-content:stretch;margin:3px 0}
+  .flow .wf-outcome button{flex:1 1 0}
+  .legacy-code{font-size:.6rem;padding:11px 10px}
+  .req-dot,html[dir="rtl"] .req-dot{left:calc(50% - 7px)}
+}
+@container(max-width:340px){
+  .flow{flex-direction:column;flex-wrap:nowrap;gap:5px}
+  .flow .step{flex:none;min-width:0;width:100%;display:flex;flex-wrap:wrap;align-items:baseline;justify-content:center;gap:2px 8px;padding:9px 12px}
+  .flow .step small{margin-top:0}
+  .flow .sep{align-self:center;line-height:1;font-size:.85rem;transform:rotate(90deg)}
+  html[dir="rtl"] .flow .sep{transform:rotate(90deg)}
+  .flow .wf-outcome{order:0;flex:none;width:100%;justify-content:stretch;margin:3px 0}
+  .flow .wf-outcome button{flex:1 1 0}
+  .legacy-code{font-size:.6rem;padding:11px 10px}
+  .hub{gap:8px}
+  .hub .core{width:92px;height:92px}
+  .hub .node{padding:8px 6px}
+  .req-dot,html[dir="rtl"] .req-dot{left:calc(50% - 7px)}
+}
 </style>
 <script type="application/ld+json">
 {
@@ -1522,11 +1570,12 @@ nav a{display:inline-flex;align-items:center}
             <span class="sep" aria-hidden="true">→</span>
             <div class="step lost"><span data-en="Lost / untracked" data-ar="ضائع / لا يمكن تتبعه">Lost / untracked</span></div>
           </div>
-          </div><div class="chart-pane" data-pane="after"><p class="flow-label after" style="margin-top:0" data-en="After — every step visible" data-ar="بعد — كل خطوة ظاهرة">After — every step visible</p><span class="wf-outcome" role="group" aria-label="Workflow outcome / نتيجة المسار"><button type="button" data-wf-outcome="approved" aria-pressed="true"><span data-en="Approved" data-ar="مقبول">Approved</span></button><button type="button" data-wf-outcome="rejected" aria-pressed="false"><span data-en="Rejected" data-ar="مرفوض">Rejected</span></button></span>
+          </div><div class="chart-pane" data-pane="after"><p class="flow-label after" style="margin-top:0" data-en="After — every step visible" data-ar="بعد — كل خطوة ظاهرة">After — every step visible</p>
           <div class="flow-wrap"><span class="req-dot" aria-hidden="true"></span><div class="flow">
             <div class="step done"><span data-en="Submitted" data-ar="تم التقديم">Submitted</span><small data-en="assigned by role" data-ar="مسؤول حسب الدور">assigned by role</small></div>
             <span class="sep" aria-hidden="true">→</span>
             <div class="step done"><span data-en="Stage approvals" data-ar="موافقات المراحل">Stage approvals</span><small>RBAC</small></div>
+            <span class="wf-outcome" role="group" aria-label="Workflow outcome / نتيجة المسار"><button type="button" data-wf-outcome="approved" aria-pressed="true"><span data-en="Approved" data-ar="مقبول">Approved</span></button><button type="button" data-wf-outcome="rejected" aria-pressed="false"><span data-en="Rejected" data-ar="مرفوض">Rejected</span></button></span>
             <span class="sep" aria-hidden="true">→</span>
             <div class="step done"><span data-en="Audited ✓" data-ar="موثّق ✓">Audited ✓</span><small data-en="full trail" data-ar="سجل كامل">full trail</small></div>
           </div></div>
@@ -3037,6 +3086,7 @@ foreach ($users as $user) {
     renderDemo();
     if (window.__p4Render) window.__p4Render();
     if (window.__p5Render) window.__p5Render();
+    if (window.__wfDotSync) window.__wfDotSync();
   }
   document.getElementById("btn-en").addEventListener("click", function(){ setLang("en"); });
   document.getElementById("btn-ar").addEventListener("click", function(){ setLang("ar"); });
@@ -3448,8 +3498,22 @@ foreach ($users as $user) {
   var zoomTrigger = null;
   function openZoom(node, trigger){
     zoomBody.innerHTML = "";
-    zoomBody.appendChild(node.cloneNode(true));
+    var clone = node.cloneNode(true);
+    zoomBody.appendChild(clone);
     zoom.hidden = false;
+    /* travelling markers carry pixel coordinates from the card layout;
+       re-place them on the clone's steps at the zoomed size */
+    var zDot = clone.querySelector(".req-dot");
+    var zPacket = clone.querySelector(".packet");
+    var zSteps = clone.querySelectorAll('[data-pane="after"] .flow .step');
+    if (zDot && zSteps.length){
+      var zi = zDot.dataset.step != null ? +zDot.dataset.step : 0;
+      if (zSteps[zi]){ zDot.style.transition = "none"; placeOnStep(zDot, zSteps[zi], zi, true); }
+    }
+    if (zPacket && zSteps.length && zPacket.dataset.step != null && zSteps[+zPacket.dataset.step]){
+      zPacket.style.transition = "none";
+      placeOnStep(zPacket, zSteps[+zPacket.dataset.step], +zPacket.dataset.step, false);
+    }
     zoomTrigger = trigger || null;
     zoomClose.focus();
   }
@@ -4453,6 +4517,22 @@ foreach ($users as $user) {
   raceFinal(); /* static final state by default; reset only when the race runs */
 
   /* ---- animated achievements ---- */
+  /* Position a travelling marker from the step's real box, so it tracks
+     the flow whether the steps run across (wide card) or stack
+     vertically (narrow card), in LTR and RTL alike. edge=true rides
+     the step's top border; otherwise the marker centres on the step. */
+  function placeOnStep(marker, step, index, edge){
+    if (!marker || !step) return;
+    marker.dataset.step = index;
+    var cx = step.offsetLeft + step.offsetWidth / 2;
+    if (edge){
+      marker.style.left = (cx - marker.offsetWidth / 2) + "px";
+      marker.style.top = (step.offsetTop - marker.offsetHeight / 2) + "px";
+    } else {
+      marker.style.left = cx + "px";
+      marker.style.top = (step.offsetTop + step.offsetHeight / 2) + "px";
+    }
+  }
   function playAch(id){
     var card = document.getElementById(id); if (!card) return;
     card.classList.remove("played");
@@ -4489,8 +4569,8 @@ foreach ($users as $user) {
           st.classList.add("current");
           if (packet && motionOK()){
             packet.style.opacity = "1";
-            packet.style.transition = "inset-inline-start 500ms ease, opacity 200ms ease";
-            packet.style.insetInlineStart = ((i + 0.5) / steps.length * 100) + "%";
+            packet.style.transition = "left 500ms ease, top 500ms ease, opacity 200ms ease";
+            placeOnStep(packet, st, i, false);
           }
           if (i === steps.length - 1) p5Later(function(){
             st.classList.remove("current");
@@ -4520,7 +4600,7 @@ foreach ($users as $user) {
     var dot = card.querySelector(".req-dot");
     if (!steps.length) return;
     steps.forEach(function(st){ st.classList.remove("current", "rejected", "done"); });
-    if (dot){ dot.className = "req-dot"; dot.style.insetInlineStart = "4%"; }
+    if (dot){ dot.className = "req-dot"; placeOnStep(dot, steps[0], 0, true); }
     card.classList.remove("played");
     var last = steps[steps.length - 1];
     var lastLabel = last.querySelector("span");
@@ -4528,7 +4608,7 @@ foreach ($users as $user) {
       p5Later(function(){
         steps.forEach(function(x){ x.classList.remove("current"); });
         if (i < steps.length - 1 || wfOutcome === "approved") st.classList.add("current");
-        if (dot) dot.style.insetInlineStart = ((i + 0.5) / steps.length * 100) + "%";
+        if (dot) placeOnStep(dot, st, i, true);
         if (i > 0) steps[i - 1].classList.add("done");
         if (i === steps.length - 1){
           p5Later(function(){
@@ -4557,6 +4637,27 @@ foreach ($users as $user) {
       var card = document.getElementById("ach-workflows");
       if (card){ setCardState(card, "after"); playWorkflowAch(card); }
     });
+  });
+  /* Keep the workflow dot on its step when the layout changes under it
+     (rotation/resize, language switch) instead of leaving it stranded
+     at coordinates from the previous layout. */
+  window.__wfDotSync = function(){
+    var card = document.getElementById("ach-workflows");
+    if (!card) return;
+    var dot = card.querySelector(".req-dot");
+    if (!dot || dot.dataset.step == null) return;
+    var steps = card.querySelectorAll('[data-pane="after"] .flow .step');
+    var step = steps[+dot.dataset.step];
+    if (!step || !step.offsetParent) return; /* after pane hidden: keep last spot */
+    dot.style.transition = "none";
+    placeOnStep(dot, step, +dot.dataset.step, true);
+    void dot.offsetWidth;
+    dot.style.transition = "";
+  };
+  var wfResizeTimer = null;
+  window.addEventListener("resize", function(){
+    clearTimeout(wfResizeTimer);
+    wfResizeTimer = setTimeout(function(){ window.__wfDotSync(); }, 120);
   });
   document.querySelectorAll("[data-replay]").forEach(function(btn){
     btn.addEventListener("click", function(){
