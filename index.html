@@ -142,6 +142,7 @@ section[id],footer[id],article[id],.job[id],.subsec[id]{scroll-margin-top:78px}
   .hero{padding:34px 0 30px}
 }
 .loc{font-family:"IBM Plex Mono",monospace;font-size:.85rem;color:var(--accent-ink);font-weight:600;letter-spacing:.02em}
+html[lang="ar"] .loc{letter-spacing:0;font-family:inherit}
 h1{font-size:clamp(2.4rem,6vw,4rem);line-height:1.08;margin:12px 0 20px;letter-spacing:-.02em}
 html[lang="ar"] h1{letter-spacing:0;line-height:1.25}
 .hero-intro{
@@ -739,7 +740,7 @@ html:not(.js) .case-explore{display:none}
 .modal-close:hover{border-color:var(--accent);color:var(--accent-ink)}
 .modal-close:focus-visible,.case-explore:focus-visible,.tab-btn:focus-visible,.show-more:focus-visible{outline:2px solid var(--php);outline-offset:2px}
 body.modal-open{overflow:hidden}
-@media(max-width:680px){.modal-overlay{padding:0}.modal-panel{border-radius:0;padding:20px 16px calc(20px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}}
+@media(max-width:820px){.modal-overlay{padding:0}.modal-panel{border-radius:0;padding:20px 16px calc(20px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}}
 /* expertise tabs */
 .tabs{display:flex;gap:6px;flex-wrap:wrap;border-bottom:1px solid var(--line);margin:0 0 22px;padding-bottom:0}
 .tab-btn{font:inherit;font-weight:600;font-size:.95rem;color:var(--muted);background:transparent;border:1px solid transparent;border-bottom:0;border-radius:10px 10px 0 0;padding:11px 16px;min-height:44px;cursor:pointer;position:relative}
@@ -3744,7 +3745,8 @@ foreach ($users as $user) {
   }};
   var stats = FALLBACK_STATS;
   function L(obj){ return obj ? (obj[lang] || obj.en || "") : ""; }
-  function fmt(n){ return n == null ? null : Number(n).toLocaleString(lang === "ar" ? "ar-EG" : "en-US"); }
+  /* Western (Latin) digits in both languages, matching the page copy */
+  function fmt(n){ return n == null ? null : Number(n).toLocaleString(lang === "ar" ? "ar-EG-u-nu-latn" : "en-US"); }
   function statOf(id){ return (stats.projects && stats.projects[id]) || {}; }
 
   function renderStats(){
@@ -4318,7 +4320,7 @@ foreach ($users as $user) {
     })
       .observe(modal, { attributes:true, attributeFilter:["hidden"] });
   }
-  function fmtNum(n){ return Number(n).toLocaleString(lang === "ar" ? "ar-EG" : "en-US"); }
+  function fmtNum(n){ return Number(n).toLocaleString(lang === "ar" ? "ar-EG-u-nu-latn" : "en-US"); }
 
   /* ---- hero PHP code typing (line by line, <=2s, no layout shift) ---- */
   (function typeCode(){
@@ -5001,9 +5003,22 @@ foreach ($users as $user) {
     var el = document.getElementById("stats-updated");
     if (!el) return;
     if (!stats.lastUpdated){ el.textContent = ""; return; }
-    var d = new Date(stats.lastUpdated + "T00:00:00");
-    var when = isNaN(d) ? stats.lastUpdated
-      : d.toLocaleDateString(lang === "ar" ? "ar-EG" : "en-GB", { day:"numeric", month:"short", year:"numeric" });
+    /* lastUpdated may be a date ("2026-12-27") or a datetime
+       ("2026-12-30T19:34"); take its calendar date either way, and
+       never show the raw value if it cannot be parsed */
+    var raw = String(stats.lastUpdated).trim();
+    var m = raw.match(/^(\d{4})-(\d{2})-(\d{2})(?:[T ].*)?$/);
+    var d = null;
+    if (m){
+      d = new Date(+m[1], +m[2] - 1, +m[3]);
+      if (d.getFullYear() !== +m[1] || d.getMonth() !== +m[2] - 1 || d.getDate() !== +m[3]) d = null;
+    }
+    if (!m){
+      var parsed = new Date(raw);
+      if (!isNaN(parsed)) d = parsed;
+    }
+    if (!d){ el.textContent = ""; return; }
+    var when = d.toLocaleDateString(lang === "ar" ? "ar-EG-u-nu-latn" : "en-GB", { day:"numeric", month:"short", year:"numeric" });
     el.textContent = (lang === "ar" ? "آخر تحديث للإحصائيات: " : "Statistics last updated: ") + when;
   }
   renderStatsUpdated();
