@@ -163,6 +163,7 @@ html[dir="rtl"] .hero-photo::before{transform:translate(-12px,12px)}
 }
 :root[data-theme="dark"] .hero-photo img{filter:brightness(.96)}
 .role{grid-area:role;align-self:end;font-size:clamp(1.1rem,2.6vw,1.45rem);font-weight:600;color:var(--php);margin:0}
+.role .nb{display:block}
 .lede{grid-area:lede;align-self:start;font-size:1.08rem;color:var(--muted);max-width:38em;margin:0}
 @media(max-width:760px){
   .hero-intro{grid-template-columns:auto 1fr;grid-template-rows:auto auto;grid-template-areas:"photo role" "lede lede";column-gap:18px;row-gap:16px;margin-bottom:20px}
@@ -741,6 +742,8 @@ html:not(.js) .case-explore{display:none}
 .modal-close:focus-visible,.case-explore:focus-visible,.tab-btn:focus-visible,.show-more:focus-visible{outline:2px solid var(--php);outline-offset:2px}
 body.modal-open{overflow:hidden}
 @media(max-width:820px){.modal-overlay{padding:0}.modal-panel{border-radius:0;padding:20px 16px calc(20px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}}
+/* small screens: the close button no longer floats beside the content (it left an empty strip); it overlays the top corner instead */
+@media(max-width:820px){.modal-panel>.modal-close{float:none;display:flex;margin-block:0 -44px;margin-inline:auto 0}.modal-panel .case>h3,.modal-panel .case>.where,.proj-modal>.cat,.proj-modal>h3{padding-inline-end:52px}}
 /* expertise tabs */
 .tabs{display:flex;gap:6px;flex-wrap:wrap;border-bottom:1px solid var(--line);margin:0 0 22px;padding-bottom:0}
 .tab-btn{font:inherit;font-weight:600;font-size:.95rem;color:var(--muted);background:transparent;border:1px solid transparent;border-bottom:0;border-radius:10px 10px 0 0;padding:11px 16px;min-height:44px;cursor:pointer;position:relative}
@@ -920,6 +923,8 @@ html.js .hero-anim-fade{animation:heroFade var(--motion-slow) var(--ease-out) bo
 .hero-badges span:hover{border-color:var(--php)}
 /* PHP code typing: lines occupy their final space from the start */
 .codecard pre .cl{display:block;min-height:1.6em}
+/* mobile: show the first lines only, fading out, so the card does not fill a screen before Achievements */
+@media(max-width:880px){.codecard pre{max-height:13em;overflow-y:hidden;-webkit-mask-image:linear-gradient(to bottom,#000 70%,transparent);mask-image:linear-gradient(to bottom,#000 70%,transparent)}}
 html.js .codecard pre .cl{opacity:0}
 html.js .codecard pre .cl.on{opacity:1;transition:opacity 120ms ease}
 .typing-cursor{display:inline-block;width:8px;height:1em;margin-inline-start:3px;vertical-align:-2px;background:var(--accent);animation:cursorBlink .7s steps(1) infinite}
@@ -1366,7 +1371,7 @@ html[dir="rtl"] .req-dot{left:calc(84% - 7px)}
           <figure class="hero-photo hero-anim-fade" style="--d:100ms">
             <picture><source srcset="assets/ismail-elbery.webp" type="image/webp"><img id="hero-img" src="assets/ismail-elbery.jpg" width="480" height="600" alt="Portrait of Ismail Elbery" fetchpriority="high" decoding="async"></picture>
           </figure>
-          <p class="role hero-anim" style="--d:80ms" data-en="Senior Backend Engineer | <span class=&quot;nb&quot;>Full-Stack Experience</span>" data-ar="Senior Backend Engineer | <span class=&quot;nb&quot;>Full-Stack Experience</span>">Senior Backend Engineer | <span class="nb">Full-Stack Experience</span></p>
+          <p class="role hero-anim" style="--d:80ms" data-en="<span class=&quot;nb&quot;>Senior Backend Engineer</span> <span class=&quot;nb&quot;>Full-Stack Experience</span>" data-ar="<span class=&quot;nb&quot;>مهندس Backend أول</span> <span class=&quot;nb&quot;>مع خبرة Full-Stack</span>"><span class="nb">Senior Backend Engineer</span> <span class="nb">Full-Stack Experience</span></p>
           <p class="lede hero-anim" style="--d:150ms" data-en="Senior Backend Engineer with 6+ years of experience building enterprise applications across government, finance, education, and logistics. Specialized in PHP, Laravel, scalable APIs, and system integrations, with hands-on Angular and Vue.js experience."
              data-ar="مهندس Backend أول بخبرة تزيد على 6 سنوات في بناء أنظمة مؤسسية في القطاعات الحكومية والمالية والتعليمية واللوجستية. متخصص في PHP وLaravel وواجهات برمجة قابلة للتوسع وتكاملات الأنظمة، مع خبرة عملية في Angular وVue.js.">Senior Backend Engineer with 6+ years of experience building enterprise applications across government, finance, education, and logistics. Specialized in PHP, Laravel, scalable APIs, and system integrations, with hands-on Angular and Vue.js experience.</p>
         </div>
@@ -1847,7 +1852,7 @@ foreach ($users as $user) {
       
         <p class="sim-badge"><span data-en="▶ Interactive Workflow" data-ar="▶ مسار تفاعلي">▶ Interactive Workflow</span></p>
         <div class="case-actions">
-        <button type="button" class="btn primary case-explore" data-case-open="case-massar" aria-haspopup="dialog"><span data-en="Explore Case Study" data-ar="استكشف دراسة الحالة">Explore Case Study</span><span aria-hidden="true">→</span></button>
+        <button type="button" class="btn primary case-explore" data-case-open="case-massar" aria-haspopup="dialog"><span data-en="Explore Case Study" data-ar="استكشف دراسة الحالة">Explore Case Study</span><span aria-hidden="true" data-en="→" data-ar="←">→</span></button>
         <button type="button" class="btn case-sim-btn" data-case-sim="case-massar" aria-haspopup="dialog" aria-label="Try the interactive workflow simulation" data-aria-en="Try the interactive workflow simulation" data-aria-ar="جرّب محاكاة مسار الموافقة التفاعلية"><span data-en="Try Simulation" data-ar="جرّب المحاكاة">Try Simulation</span><span aria-hidden="true">▶</span></button>
         <a class="case-permalink" href="#case-massar" data-en="Direct link to this case study" data-ar="رابط مباشر لدراسة الحالة">Direct link to this case study</a>
         </div>
@@ -1984,7 +1989,7 @@ foreach ($users as $user) {
       
         <p class="sim-badge"><span data-en="▶ Webhook Simulator" data-ar="▶ محاكي Webhook">▶ Webhook Simulator</span></p>
         <div class="case-actions">
-        <button type="button" class="btn primary case-explore" data-case-open="case-payment" aria-haspopup="dialog"><span data-en="Explore Case Study" data-ar="استكشف دراسة الحالة">Explore Case Study</span><span aria-hidden="true">→</span></button>
+        <button type="button" class="btn primary case-explore" data-case-open="case-payment" aria-haspopup="dialog"><span data-en="Explore Case Study" data-ar="استكشف دراسة الحالة">Explore Case Study</span><span aria-hidden="true" data-en="→" data-ar="←">→</span></button>
         <button type="button" class="btn case-sim-btn" data-case-sim="case-payment" aria-haspopup="dialog" aria-label="Try the payment webhook simulator" data-aria-en="Try the payment webhook simulator" data-aria-ar="جرّب محاكي Webhook الدفع"><span data-en="Try Simulation" data-ar="جرّب المحاكاة">Try Simulation</span><span aria-hidden="true">▶</span></button>
         <a class="case-permalink" href="#case-payment" data-en="Direct link to this case study" data-ar="رابط مباشر لدراسة الحالة">Direct link to this case study</a>
         </div>
@@ -2187,7 +2192,7 @@ foreach ($users as $user) {
       
         <p class="sim-badge"><span data-en="▶ Approval Simulator" data-ar="▶ محاكي الموافقة">▶ Approval Simulator</span></p>
         <div class="case-actions">
-        <button type="button" class="btn primary case-explore" data-case-open="case-meeting" aria-haspopup="dialog"><span data-en="Explore Case Study" data-ar="استكشف دراسة الحالة">Explore Case Study</span><span aria-hidden="true">→</span></button>
+        <button type="button" class="btn primary case-explore" data-case-open="case-meeting" aria-haspopup="dialog"><span data-en="Explore Case Study" data-ar="استكشف دراسة الحالة">Explore Case Study</span><span aria-hidden="true" data-en="→" data-ar="←">→</span></button>
         <button type="button" class="btn case-sim-btn" data-case-sim="case-meeting" aria-haspopup="dialog" aria-label="Try the meeting approval simulator" data-aria-en="Try the meeting approval simulator" data-aria-ar="جرّب محاكي موافقة الاجتماعات"><span data-en="Try Simulation" data-ar="جرّب المحاكاة">Try Simulation</span><span aria-hidden="true">▶</span></button>
         <a class="case-permalink" href="#case-meeting" data-en="Direct link to this case study" data-ar="رابط مباشر لدراسة الحالة">Direct link to this case study</a>
         </div>
@@ -3314,6 +3319,13 @@ foreach ($users as $user) {
   input.addEventListener("blur", function(){ document.body.classList.remove("kb"); });
 
   /* ---------- phase 3: durations ---------- */
+  /* Arabic count + noun: 1 سنة, 2 سنتان, 3-10 سنوات, 11+ سنة / 1 شهر, 2 شهران, 3-10 أشهر, 11+ شهرًا */
+  function arCount(n, one, two, few, many){
+    if (!n) return "";
+    if (n === 1) return one;
+    if (n === 2) return two;
+    return n + " " + (n <= 10 ? few : many);
+  }
   function renderDurations(){
     var ar = document.documentElement.lang === "ar";
     Array.prototype.forEach.call(document.querySelectorAll(".duration"), function(el){
@@ -3331,8 +3343,8 @@ foreach ($users as $user) {
       var y = Math.floor(months / 12), m = months % 12;
       var txt;
       if (ar){
-        txt = (y ? y + (y === 1 ? " سنة" : y === 2 ? " سنتان" : " سنوات") : "") +
-              (y && m ? " و" : "") + (m ? m + (m === 1 ? " شهر" : m === 2 ? " شهران" : " أشهر") : "");
+        txt = arCount(y, "سنة", "سنتان", "سنوات", "سنة") +
+              (y && m ? " و" : "") + arCount(m, "شهر", "شهران", "أشهر", "شهرًا");
       } else {
         txt = (y ? y + (y === 1 ? " yr" : " yrs") : "") +
               (y && m ? " " : "") + (m ? m + (m === 1 ? " mo" : " mos") : "");
@@ -3600,24 +3612,42 @@ foreach ($users as $user) {
     Array.prototype.forEach.call(navLinks, function(a){
       navById[a.getAttribute("href").slice(1)] = a;
     });
-    var navSpy = new IntersectionObserver(function(entries){
-      entries.forEach(function(en){
-        if (!en.isIntersecting) return;
-        Array.prototype.forEach.call(navLinks, function(a){
-          a.classList.remove("active");
-          a.removeAttribute("aria-current");
-        });
-        var link = navById[en.target.id];
-        if (link){
-          link.classList.add("active");
-          link.setAttribute("aria-current", "true");
-        }
+    /* The active link is the last section whose top has passed 40% of the
+       viewport; above the first section (the hero) no link is active.
+       The observer only marks sections whose top crosses that line. */
+    var navIds = Object.keys(navById);
+    var navCurrent;
+    function navSpyUpdate(){
+      var line = window.innerHeight * 0.4, current = null;
+      navIds.forEach(function(id){
+        var sec = document.getElementById(id);
+        if (sec && sec.getBoundingClientRect().top <= line) current = id;
       });
-    }, { rootMargin: "-30% 0px -60% 0px" });
-    Object.keys(navById).forEach(function(id){
+      if (current === navCurrent) return;
+      navCurrent = current;
+      Array.prototype.forEach.call(navLinks, function(a){
+        a.classList.remove("active");
+        a.removeAttribute("aria-current");
+      });
+      var link = current && navById[current];
+      if (link){
+        link.classList.add("active");
+        link.setAttribute("aria-current", "true");
+      }
+    }
+    var navSpy = new IntersectionObserver(navSpyUpdate, { rootMargin: "0px 0px -60% 0px" });
+    navIds.forEach(function(id){
       var sec = document.getElementById(id);
       if (sec) navSpy.observe(sec);
     });
+    var navSpyTick = false;
+    window.addEventListener("scroll", function(){
+      if (navSpyTick) return;
+      navSpyTick = true;
+      requestAnimationFrame(function(){ navSpyTick = false; navSpyUpdate(); });
+    }, { passive: true });
+    window.addEventListener("resize", navSpyUpdate);
+    navSpyUpdate();
   }
 
   /* ---------- phase 3: reading progress + back to top ---------- */
