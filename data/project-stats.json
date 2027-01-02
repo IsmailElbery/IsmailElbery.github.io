@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-30T19:34:07.424Z",
+  "lastUpdated": "2027-01-02T06:19:40.462Z",
   "projects": {
     "transaction-guard": {
       "stars": 0,
@@ -25,7 +25,7 @@
       "stars": 1,
       "forks": 0,
       "downloads": 24,
-      "monthlyDownloads": 8,
+      "monthlyDownloads": 7,
       "latestVersion": "v1.3.0",
       "license": "MIT",
       "ciStatus": "passing",
